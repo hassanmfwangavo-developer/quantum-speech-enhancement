@@ -41,7 +41,7 @@ def alignment_check(source, output):
             "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"}
 
 
-def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=False, factory=None):
+def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=False, factory=None, session_factory=None, control=None):
     if chunk_ms not in (2.5, 5.0, 10.0, 20.0) or not 0 < len(samples) <= 40000:
         raise ValueError("Causal measurement supports 2.5/5/10/20 ms chunks and <=5 seconds")
     cfg = config or PipelineConfig(model="rnnoise", fail_safe=False)
@@ -77,8 +77,9 @@ def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=Fals
         outputs.append(output)
         emitted += count
 
-    with StreamingSession(cfg, factory=factory) as session:
+    with (session_factory(cfg) if session_factory else StreamingSession(cfg, factory=factory)) as session:
         for start in range(0, len(samples), chunk_samples):
+            if control:control.check()
             end = min(start + chunk_samples, len(samples))
             ready_ms = end / 8
             if realtime:
@@ -89,6 +90,7 @@ def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=Fals
             out = session.process(raw[start * 2:end * 2])
             record(out, ready_ms, (perf_counter() - begin) * 1000)
         begin = perf_counter()
+        if control:control.check()
         out = session.flush()
         record(out, len(samples) / 8, (perf_counter() - begin) * 1000, flush=True)
         metadata = session.get_metadata()

@@ -21,7 +21,8 @@ class AudioPipeline:
     def __init__(self,config=None): self.config=config or PipelineConfig()
     def create_session(self): return StreamingSession(self.config)
 
-    def process_array(self,samples,sample_rate=8000):
+    def process_array(self,samples,sample_rate=8000,*,control=None):
+        if control: control.check()
         start=perf_counter(); audio=validate_array(samples,sample_rate,self.config)
         x=resample(audio.samples,sample_rate,8000)
         if self.config.model=='deepfilter':
@@ -29,7 +30,7 @@ class AudioPipeline:
             model=DeepFilterFile(self.config.model_path)
             dry=Preprocessor(self.config).process(x); fallback=False; warnings=[]
             begin=perf_counter()
-            try: wet=resample(model.process_audio(resample(dry,8000,48000)),48000,8000)[:len(x)]
+            try: wet=resample(model.process_audio(resample(dry,8000,48000),control=control),48000,8000)[:len(x)]
             except ModelUnavailable as exc:
                 if not self.config.fail_safe: raise
                 wet=dry; fallback=True; warnings.append(f"DeepFilterNet passthrough fallback: {exc}")
@@ -41,8 +42,12 @@ class AudioPipeline:
         else:
             with self.create_session() as session:
                 pcm=float_to_pcm(x); size=self.config.max_chunk_samples*2
-                chunks=[session.process(pcm[i:i+size]) for i in range(0,len(pcm),size)]
+                chunks=[]
+                for i in range(0,len(pcm),size):
+                    if control: control.check()
+                    chunks.append(session.process(pcm[i:i+size]))
                 chunks.append(session.flush()); y=pcm_to_float(b''.join(chunks)); info=session.get_metadata()
+        if control: control.check()
         seconds=perf_counter()-start; duration=len(x)/8000
         info.update({"status":"fallback" if info['fallback'] else "ok","input_sample_rate":sample_rate,"output_sample_rate":8000,
                      "input_samples":len(audio.samples),"output_samples":len(y),"duration_seconds":duration,

@@ -2,6 +2,8 @@ from .rnnoise import RNNoiseDenoiser
 from .dsp_fallback import Passthrough,DSPFallback
 from .onnx_engine import ONNXDenoiser
 from ..exceptions import ModelUnavailable
+from ..control import ProcessingControl,ProcessingTimeout,ProcessingCancelled
+import numpy as np
 
 
 def create_denoiser(config):
@@ -18,13 +20,18 @@ def model_inventory():
     for name in ("rnnoise","deepfilter"):
         try:
             if name=="rnnoise":
-                m=RNNoiseDenoiser(); info=m.get_metadata(); m.close()
+                m=RNNoiseDenoiser()
+                try:
+                    if not np.isfinite(m.process_frame(np.zeros(480,np.float32))).all(): raise ModelUnavailable("RNNoise probe returned invalid audio")
+                    info=m.get_metadata()
+                finally:m.close()
             else:
                 from .deepfilter import DeepFilterFile
-                info=DeepFilterFile().get_metadata()
-            result.append({**info,"available":True})
-        except ModelUnavailable as exc:
-            result.append({"name":name,"available":False,"reason":str(exc)})
-    result.extend([{"name":"passthrough","neural":False,"available":True},{"name":"dsp","neural":False,"available":True},
-                   {"name":"onnx","available":False,"reason":"Requires supplier manifest and compatible local model"}])
+                m=DeepFilterFile(); info=m.get_metadata()
+                if not np.isfinite(m.process_audio(np.zeros(480,np.float32),control=ProcessingControl(5))).all(): raise ModelUnavailable("DeepFilterNet probe returned invalid audio")
+            result.append({**info,"available":True,"ready":True,"verification":"actual local initialization and inference probe"})
+        except (ModelUnavailable,ProcessingTimeout,ProcessingCancelled) as exc:
+            result.append({"name":name,"available":False,"ready":False,"reason":str(exc)[:500]})
+    result.extend([{"name":"passthrough","neural":False,"available":True,"ready":True},{"name":"dsp","neural":False,"available":True,"ready":True},
+                   {"name":"onnx","available":False,"ready":False,"reason":"Requires supplier manifest and compatible local model"}])
     return result

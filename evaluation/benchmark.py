@@ -7,7 +7,7 @@ from audio_pipeline.ingestion import float_to_pcm
 from .latency import measure_causal_latency
 
 
-def benchmark(samples,model='rnnoise',repeats=2,output_prefix=None):
+def benchmark(samples,model='rnnoise',repeats=2,output_prefix=None,*,control=None):
     if not 1<=repeats<=3 or not 0<len(samples)<=40000:
         raise ValueError("Controlled benchmark: 1..3 repeats and <=5 seconds")
     import psutil
@@ -18,14 +18,16 @@ def benchmark(samples,model='rnnoise',repeats=2,output_prefix=None):
     cfg=PipelineConfig(model=model,fail_safe=False,max_chunk_samples=80)
     pipeline=AudioPipeline(cfg); timings=[]; file_timings=[]; frames=[]; memory=[]; infos=[]; resampling=[]; stream_seconds=[]
     try:
-        pipeline.process_array(samples)  # warmup excluded
+        pipeline.process_array(samples,control=control)  # warmup excluded
         cpu_before=proc.cpu_times(); start_total=perf_counter()
         for _ in range(repeats):
-            start=perf_counter(); result=pipeline.process_array(samples); file_timings.append(perf_counter()-start)
+            if control:control.check()
+            start=perf_counter(); result=pipeline.process_array(samples,control=control); file_timings.append(perf_counter()-start)
             with pipeline.create_session() as session:
                 pcm=float_to_pcm(samples)
                 stream_start=perf_counter()
                 for i in range(0,len(pcm),160):
+                    if control:control.check()
                     start=perf_counter(); session.process(pcm[i:i+160]); timings.append((perf_counter()-start)*1000)
                 session.flush(); stream_seconds.append(perf_counter()-stream_start)
                 infos.append(session.get_metadata()); frames.extend(session.frame_timings)
@@ -33,7 +35,7 @@ def benchmark(samples,model='rnnoise',repeats=2,output_prefix=None):
             memory.append(proc.memory_info().rss)
         wall=perf_counter()-start_total; cpu_after=proc.cpu_times()
         cpu_percent=100*((cpu_after.user+cpu_after.system)-(cpu_before.user+cpu_before.system))/wall
-        causal=measure_causal_latency(samples,cfg,10)
+        causal=measure_causal_latency(samples,cfg,10,control=control)
     finally:
         if original is not None: proc.cpu_affinity(original)
     duration=len(samples)/8000; latency=infos[-1]['latency']
