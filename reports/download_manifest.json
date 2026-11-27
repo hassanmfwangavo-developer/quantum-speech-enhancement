@@ -1,0 +1,32 @@
+[
+  {
+    "path": "models/deep-filter.exe",
+    "url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-pc-windows-msvc.exe",
+    "bytes": 26912256,
+    "sha256": "75e11fa16445f560cb6b021521ddb89e89270d13b83089705d98776f58fd7915"
+  },
+  {
+    "path": "samples/0_jackson_10.wav",
+    "url": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/recordings/0_jackson_10.wav",
+    "bytes": 10946,
+    "sha256": "d186e0a0702c926c1f562e9a7e90c8da54c71fbd0b305ed0e7bc009feb0d32a9"
+  },
+  {
+    "path": "samples/1_jackson_10.wav",
+    "url": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/recordings/1_jackson_10.wav",
+    "bytes": 9506,
+    "sha256": "2aedb361f345968a6db0510031ef8aedf617c8a6017ad579f6482c9ad15cf4cb"
+  },
+  {
+    "path": "samples/2_jackson_10.wav",
+    "url": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/recordings/2_jackson_10.wav",
+    "bytes": 8330,
+    "sha256": "225ae4803b93bbfcfc0e8dcb597b43858904c68fdeb58fb1cc975001cc918e76"
+  },
+  {
+    "path": "samples/FSDD_README.txt",
+    "url": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/README.md",
+    "bytes": 2632,
+    "sha256": "27dad915cd21a9b1445e45d9d251180037b1454c7e5605567a871c35e698b985"
+  }
+]

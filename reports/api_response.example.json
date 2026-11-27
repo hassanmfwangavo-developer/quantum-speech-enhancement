@@ -1,0 +1,20 @@
+{
+  "mock": true,
+  "note": "Frontend fixture only. Timing and identifier values are illustrative, not measured.",
+  "id": "00000000-0000-0000-0000-000000000000",
+  "audio_url": "/api/audio/result/00000000-0000-0000-0000-000000000000",
+  "metrics_url": "/api/audio/metrics/00000000-0000-0000-0000-000000000000",
+  "metadata": {
+    "status": "ok",
+    "model": {"name": "rnnoise", "neural": true, "version": "0.4.6"},
+    "output_sample_rate": 8000,
+    "output_channels": 1,
+    "output_bit_depth": 16,
+    "duration_seconds": 1.0,
+    "processing_seconds": null,
+    "real_time_factor": null,
+    "fallback": false,
+    "warnings": [],
+    "timing_status": "mock fixture; measured values unavailable"
+  }
+}

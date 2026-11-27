@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "snr_db": 4.999999704726783,
+    "si_sdr_db": 5.075644307360088,
+    "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+  },
+  "models": {
+    "rnnoise": {
+      "processing": {
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true
+        },
+        "input_samples": 21525,
+        "output_samples": 21525,
+        "fallback": false,
+        "warnings": [],
+        "frames": 273,
+        "processing_seconds": 0.53662940004142,
+        "inference_seconds": 0.3922820001607761,
+        "resampling_seconds": 0.061852100130636245,
+        "inference_ms_per_frame": 1.4369304035193262,
+        "latency": {
+          "frame_accumulation_max_ms": 10.0,
+          "model_delay_ms": 20.0,
+          "resampler_group_delay_ms": 2.5,
+          "fixed_signal_delay_ms": 22.5,
+          "worst_case_added_ms_excluding_compute": 32.5,
+          "status": "source-derived bound plus measured compute; device/network scheduling excluded",
+          "caller_chunk_duration_ms_max": 1000.0
+        },
+        "buffered_native_samples": 0,
+        "alignment_removed_samples": 180,
+        "status": "ok",
+        "input_sample_rate": 8000,
+        "output_sample_rate": 8000,
+        "duration_seconds": 2.690625,
+        "real_time_factor": 0.19944414403397726,
+        "throughput_x": 5.013935128772897,
+        "output_channels": 1,
+        "output_bit_depth": 16,
+        "output_path": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\samples\\development_rnnoise.wav",
+        "timing_status": "measured wall clock; initialization included"
+      },
+      "quality": {
+        "snr_db": 8.426170070294692,
+        "si_sdr_db": 7.773353542460915,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "snr_improvement_db": 3.426170365567909,
+      "interpretation": "development signal comparison only; no WER or multilingual preservation claim"
+    },
+    "deepfilter": {
+      "processing": {
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "fallback": false,
+        "warnings": [],
+        "inference_seconds": 1.1268644999945536,
+        "latency": {
+          "status": "file subprocess time includes launch, model load, resampling and I/O; streaming unavailable",
+          "worst_case_added_ms_excluding_compute": null
+        },
+        "status": "ok",
+        "input_sample_rate": 8000,
+        "output_sample_rate": 8000,
+        "input_samples": 21525,
+        "output_samples": 21525,
+        "duration_seconds": 2.690625,
+        "processing_seconds": 1.1348548000096343,
+        "real_time_factor": 0.4217811103403984,
+        "throughput_x": 2.370898021471256,
+        "output_channels": 1,
+        "output_bit_depth": 16,
+        "output_path": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\samples\\development_deepfilter.wav",
+        "timing_status": "measured wall clock; initialization included"
+      },
+      "quality": {
+        "snr_db": 9.279078545344381,
+        "si_sdr_db": 10.229780045579933,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "snr_improvement_db": 4.279078840617599,
+      "interpretation": "development signal comparison only; no WER or multilingual preservation claim"
+    },
+    "native_delay_check": {
+      "signal": "synthetic amplitude-varying random excitation, not speech",
+      "measured_peak_correlation_lag_samples": 960,
+      "sample_rate": 48000,
+      "declared_delay_samples": 960,
+      "method": "absolute cross-correlation peak; signal-dependent diagnostic, not full latency distribution"
+    },
+    "deepfilter_file_benchmark": {
+      "processing_seconds": 1.02172319998499,
+      "throughput_x": 2.6334187185330893,
+      "affinity_verified": true,
+      "latency": "streaming unavailable; includes launch, model load, resampling and file I/O"
+    }
+  },
+  "official_evaluation": "Pending; no Quantum recordings or ASR supplied"
+}

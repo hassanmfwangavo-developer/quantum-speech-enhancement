@@ -1,0 +1,204 @@
+[
+  {
+    "distribution": "annotated-types",
+    "installed_relative_source": "annotated_types-0.8.0.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\annotated-types_289bfef3a4_LICENSE"
+  },
+  {
+    "distribution": "anyio",
+    "installed_relative_source": "anyio-4.16.0.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\anyio_32557effed_LICENSE"
+  },
+  {
+    "distribution": "certifi",
+    "installed_relative_source": "certifi-2026.11.20.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\certifi_13fd68479b_LICENSE"
+  },
+  {
+    "distribution": "click",
+    "installed_relative_source": "click-8.5.1.dist-info/licenses/LICENSE.txt",
+    "notice_file": "docs\\licenses\\click_23ca1dcb09_LICENSE.txt"
+  },
+  {
+    "distribution": "colorama",
+    "installed_relative_source": "colorama-0.4.6.dist-info/licenses/LICENSE.txt",
+    "notice_file": "docs\\licenses\\colorama_9cbd6b2bca_LICENSE.txt"
+  },
+  {
+    "distribution": "fastapi",
+    "installed_relative_source": "fastapi-0.115.6.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\fastapi_cd03977295_LICENSE"
+  },
+  {
+    "distribution": "h11",
+    "installed_relative_source": "h11-0.16.0.dist-info/licenses/LICENSE.txt",
+    "notice_file": "docs\\licenses\\h11_39d084ff20_LICENSE.txt"
+  },
+  {
+    "distribution": "httpcore",
+    "installed_relative_source": "httpcore-1.0.9.dist-info/licenses/LICENSE.md",
+    "notice_file": "docs\\licenses\\httpcore_b6618d8dc7_LICENSE.md"
+  },
+  {
+    "distribution": "httpx",
+    "installed_relative_source": "httpx-0.28.1.dist-info/licenses/LICENSE.md",
+    "notice_file": "docs\\licenses\\httpx_1a79882f84_LICENSE.md"
+  },
+  {
+    "distribution": "idna",
+    "installed_relative_source": "idna-3.20.dist-info/licenses/LICENSE.md",
+    "notice_file": "docs\\licenses\\idna_d91c8e1dcc_LICENSE.md"
+  },
+  {
+    "distribution": "iniconfig",
+    "installed_relative_source": "iniconfig-2.3.1.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\iniconfig_20cee215ac_LICENSE"
+  },
+  {
+    "distribution": "numpy",
+    "installed_relative_source": "numpy-1.26.4.dist-info/LICENSE.txt",
+    "notice_file": "docs\\licenses\\numpy_43f4a8a35f_LICENSE.txt"
+  },
+  {
+    "distribution": "numpy",
+    "installed_relative_source": "numpy/core/include/numpy/random/LICENSE.txt",
+    "notice_file": "docs\\licenses\\numpy_e27e08074d_LICENSE.txt"
+  },
+  {
+    "distribution": "numpy",
+    "installed_relative_source": "numpy/ma/LICENSE",
+    "notice_file": "docs\\licenses\\numpy_ddfcf34665_LICENSE"
+  },
+  {
+    "distribution": "numpy",
+    "installed_relative_source": "numpy/random/LICENSE.md",
+    "notice_file": "docs\\licenses\\numpy_c21c93791a_LICENSE.md"
+  },
+  {
+    "distribution": "packaging",
+    "installed_relative_source": "packaging-26.4.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\packaging_73ee187193_LICENSE"
+  },
+  {
+    "distribution": "packaging",
+    "installed_relative_source": "packaging-26.4.dist-info/licenses/LICENSE.APACHE",
+    "notice_file": "docs\\licenses\\packaging_8b0f8c10ef_LICENSE.APACHE"
+  },
+  {
+    "distribution": "packaging",
+    "installed_relative_source": "packaging-26.4.dist-info/licenses/LICENSE.BSD",
+    "notice_file": "docs\\licenses\\packaging_f1c1b4dfdd_LICENSE.BSD"
+  },
+  {
+    "distribution": "pluggy",
+    "installed_relative_source": "pluggy-1.7.0.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\pluggy_d809fed97e_LICENSE"
+  },
+  {
+    "distribution": "psutil",
+    "installed_relative_source": "psutil-6.1.1.dist-info/LICENSE",
+    "notice_file": "docs\\licenses\\psutil_ec8e51f0c0_LICENSE"
+  },
+  {
+    "distribution": "pydantic",
+    "installed_relative_source": "pydantic-2.14.4.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\pydantic_6aff66a675_LICENSE"
+  },
+  {
+    "distribution": "pydantic_core",
+    "installed_relative_source": "pydantic_core-2.50.5.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\pydantic_core_322c2f79ca_LICENSE"
+  },
+  {
+    "distribution": "pyrnnoise",
+    "installed_relative_source": "pyrnnoise-0.4.6.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\pyrnnoise_2de44468fb_LICENSE"
+  },
+  {
+    "distribution": "pytest",
+    "installed_relative_source": "pytest-8.3.4.dist-info/LICENSE",
+    "notice_file": "docs\\licenses\\pytest_78d184294e_LICENSE"
+  },
+  {
+    "distribution": "python-multipart",
+    "installed_relative_source": "python_multipart-0.0.20.dist-info/licenses/LICENSE.txt",
+    "notice_file": "docs\\licenses\\python-multipart_8a9bb55696_LICENSE.txt"
+  },
+  {
+    "distribution": "scipy",
+    "installed_relative_source": "scipy-1.14.1.dist-info/LICENSE.txt",
+    "notice_file": "docs\\licenses\\scipy_c5182f577c_LICENSE.txt"
+  },
+  {
+    "distribution": "scipy",
+    "installed_relative_source": "scipy/_lib/_uarray/LICENSE",
+    "notice_file": "docs\\licenses\\scipy_1254351382_LICENSE"
+  },
+  {
+    "distribution": "scipy",
+    "installed_relative_source": "scipy/fft/_pocketfft/LICENSE.md",
+    "notice_file": "docs\\licenses\\scipy_260d69ad56_LICENSE.md"
+  },
+  {
+    "distribution": "scipy",
+    "installed_relative_source": "scipy/sparse/linalg/_eigen/arpack/COPYING",
+    "notice_file": "docs\\licenses\\scipy_02c7183ac6_COPYING"
+  },
+  {
+    "distribution": "scipy",
+    "installed_relative_source": "scipy/spatial/qhull_src/COPYING.txt",
+    "notice_file": "docs\\licenses\\scipy_1483038dd8_COPYING.txt"
+  },
+  {
+    "distribution": "starlette",
+    "installed_relative_source": "starlette-0.41.3.dist-info/licenses/LICENSE.md",
+    "notice_file": "docs\\licenses\\starlette_dbf3795a30_LICENSE.md"
+  },
+  {
+    "distribution": "typing_extensions",
+    "installed_relative_source": "typing_extensions-4.16.0.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\typing_extensions_2231b6c46c_LICENSE"
+  },
+  {
+    "distribution": "typing-inspection",
+    "installed_relative_source": "typing_inspection-0.4.5.dist-info/licenses/LICENSE",
+    "notice_file": "docs\\licenses\\typing-inspection_effd3d392c_LICENSE"
+  },
+  {
+    "distribution": "uvicorn",
+    "installed_relative_source": "uvicorn-0.34.0.dist-info/licenses/LICENSE.md",
+    "notice_file": "docs\\licenses\\uvicorn_0fe165ce32_LICENSE.md"
+  },
+  {
+    "distribution": "wheel",
+    "installed_relative_source": "wheel-0.45.1.dist-info/LICENSE.txt",
+    "notice_file": "docs\\licenses\\wheel_01b6e483e2_LICENSE.txt"
+  },
+  {
+    "distribution": "wheel",
+    "installed_relative_source": "wheel/vendored/packaging/LICENSE",
+    "notice_file": "docs\\licenses\\wheel_c51e8f2af5_LICENSE"
+  },
+  {
+    "distribution": "wheel",
+    "installed_relative_source": "wheel/vendored/packaging/LICENSE.APACHE",
+    "notice_file": "docs\\licenses\\wheel_86ef61eaef_LICENSE.APACHE"
+  },
+  {
+    "distribution": "wheel",
+    "installed_relative_source": "wheel/vendored/packaging/LICENSE.BSD",
+    "notice_file": "docs\\licenses\\wheel_70dcd7d50b_LICENSE.BSD"
+  },
+  {
+    "source": "official upstream",
+    "notice_file": "docs\\licenses\\DeepFilterNet_LICENSE-APACHE"
+  },
+  {
+    "source": "official upstream",
+    "notice_file": "docs\\licenses\\DeepFilterNet_LICENSE-MIT"
+  },
+  {
+    "source": "official upstream",
+    "notice_file": "docs\\licenses\\RNNoise_COPYING"
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "total": 46,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "seconds": 3.28,
+  "real_neural_tests": 2,
+  "mock_tests": 3,
+  "api_tests": 2,
+  "performance_tests": 1,
+  "environment": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.9",
+  "warnings": [
+    "audioop deprecated; project targets Python 3.11/3.12",
+    "Starlette TestClient uses deprecated AnyIO BlockingPortal alias"
+  ],
+  "passed": 46
+}

@@ -1,0 +1,47 @@
+{
+  "cli": [
+    {
+      "command": "--help",
+      "exit_code": 0
+    },
+    {
+      "command": "inspect",
+      "exit_code": 0
+    },
+    {
+      "command": "validate",
+      "exit_code": 0
+    },
+    {
+      "command": "models",
+      "exit_code": 0
+    },
+    {
+      "command": "enhance",
+      "exit_code": 0
+    },
+    {
+      "command": "batch",
+      "exit_code": 0
+    },
+    {
+      "command": "simulate",
+      "exit_code": 0
+    },
+    {
+      "command": "evaluate",
+      "exit_code": 0
+    },
+    {
+      "command": "benchmark",
+      "exit_code": 0
+    },
+    {
+      "command": "wer",
+      "exit_code": 0
+    }
+  ],
+  "private_evaluator": "mock text fixture only; aggregate script executed",
+  "localhost_uvicorn": "started, actual HTTP health returned ok, then process terminated",
+  "paid_services": false
+}
