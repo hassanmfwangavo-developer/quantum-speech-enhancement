@@ -12,6 +12,9 @@ class PipelineConfig:
     strict: bool = True
     fail_safe: bool = True
     max_seconds: float = 60.0
+    stream_max_seconds: float | None = None
+    timing_history_size: int = 1024
+    fallback_transition_ms: float = 20.0
     max_bytes: int = 8_000_000
     max_chunk_samples: int = 8000
     model_path: str | None = None
@@ -30,3 +33,9 @@ class PipelineConfig:
             raise AudioError("Invalid byte limit")
         if not isinstance(self.max_chunk_samples, int) or not 1 <= self.max_chunk_samples <= 8000:
             raise AudioError("Chunk limit must be 1..8000 telephone samples")
+        if self.stream_max_seconds is not None and (not math.isfinite(self.stream_max_seconds) or self.stream_max_seconds <= 0):
+            raise AudioError("stream_max_seconds must be positive or None for caller-managed lifetime")
+        if not isinstance(self.timing_history_size, int) or not 1 <= self.timing_history_size <= 10000:
+            raise AudioError("timing_history_size must be 1..10000")
+        if not math.isfinite(self.fallback_transition_ms) or not 0 <= self.fallback_transition_ms <= 100:
+            raise AudioError("fallback_transition_ms must be 0..100")

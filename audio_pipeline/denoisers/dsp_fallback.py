@@ -12,6 +12,8 @@ class DSPFallback(Passthrough):
     """Explicit non-neural, gentle fixed soft noise gate (no speech guarantee)."""
     name="dsp"
     def __init__(self):
+        self.reset()
+    def reset(self):
         self.level=0.0
     def process_frame(self, frame):
         level=float(np.sqrt(np.mean(frame**2)))

@@ -32,7 +32,7 @@ def test_resampler_alignment_and_tail():
 
 
 def test_reset_and_isolation_and_limits():
-    cfg=PipelineConfig(model='passthrough',max_seconds=1)
+    cfg=PipelineConfig(model='passthrough',max_seconds=1,stream_max_seconds=1)
     x=np.sin(np.arange(800)*.15).astype(np.float32)*.1;raw=float_to_pcm(x)
     a=AudioPipeline(cfg).create_session();b=AudioPipeline(cfg).create_session()
     first=a.process(raw)+a.flush()

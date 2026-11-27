@@ -1,0 +1,87 @@
+{
+  "affinity": [
+    0
+  ],
+  "affinity_verified": true,
+  "repeats": 3,
+  "warmups": 1,
+  "records": [
+    {
+      "chunk_ms": 2.5,
+      "reference_seconds": [
+        0.09205340000335127,
+        0.09871749999001622,
+        0.0920246000168845
+      ],
+      "polyphase_seconds": [
+        0.0445350999943912,
+        0.04452549997949973,
+        0.04684209998231381
+      ],
+      "speedup": 2.0808674154478473,
+      "max_absolute_error": 2.086162567138672e-07,
+      "rms_error": 1.516739542660872e-08,
+      "output_samples": 21525,
+      "filter_changed": false,
+      "group_delay_ms": 2.5
+    },
+    {
+      "chunk_ms": 5,
+      "reference_seconds": [
+        0.054495900054462254,
+        0.05087670002831146,
+        0.05137659999309108
+      ],
+      "polyphase_seconds": [
+        0.025651500036474317,
+        0.025502100004814565,
+        0.024893099965993315
+      ],
+      "speedup": 2.0612229072511306,
+      "max_absolute_error": 2.086162567138672e-07,
+      "rms_error": 1.516739542660872e-08,
+      "output_samples": 21525,
+      "filter_changed": false,
+      "group_delay_ms": 2.5
+    },
+    {
+      "chunk_ms": 10,
+      "reference_seconds": [
+        0.034120699972845614,
+        0.033471699978690594,
+        0.03219830000307411
+      ],
+      "polyphase_seconds": [
+        0.016069800010882318,
+        0.016022600000724196,
+        0.015786000003572553
+      ],
+      "speedup": 2.0842530227194995,
+      "max_absolute_error": 2.086162567138672e-07,
+      "rms_error": 1.516739542660872e-08,
+      "output_samples": 21525,
+      "filter_changed": false,
+      "group_delay_ms": 2.5
+    },
+    {
+      "chunk_ms": 20,
+      "reference_seconds": [
+        0.020249599998351187,
+        0.01990250003291294,
+        0.020824400009587407
+      ],
+      "polyphase_seconds": [
+        0.008952700009103864,
+        0.00957699998980388,
+        0.009375100024044514
+      ],
+      "speedup": 2.185161692278645,
+      "max_absolute_error": 2.086162567138672e-07,
+      "rms_error": 1.516739542660872e-08,
+      "output_samples": 21525,
+      "filter_changed": false,
+      "group_delay_ms": 2.5
+    }
+  ],
+  "method": "Same input, coefficients/filter lengths and thread settings, same core; alternating implementation order. Difference is polyphase execution and float32 arithmetic, not a shorter filter."
+}
