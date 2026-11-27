@@ -1,0 +1,18 @@
+{
+  "classification": "public development audio derivatives",
+  "source_manifest": "samples/manifest.json",
+  "source_noisy_audio": "samples/development_noisy.wav",
+  "language": "English digits",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Free Spoken Digit Dataset v1.0.10, Jackson, Jakobovski and contributors",
+  "modifications": "Phase 2 pipeline enhancement of the existing concatenated and synthetic-noise-mixed source",
+  "files": [
+    "samples/phase2_rnnoise.wav",
+    "samples/phase2_deepfilter.wav"
+  ],
+  "multilingual_preservation": "Pending; no new authentic multilingual recordings acquired",
+  "file_sha256": {
+    "samples/phase2_rnnoise.wav": "890176dc506c07cb9825c627723a6c2d137f4e0d398e00eb0df7fc5638c46ed6",
+    "samples/phase2_deepfilter.wav": "a83734dd7fbcbddaf2b392773f777ea30dd106fc22309b9e03f9d0bb76a2975e"
+  }
+}

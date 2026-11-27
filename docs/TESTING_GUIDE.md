@@ -1,32 +1,37 @@
-# Testing and independent evaluation
-
-On Windows run `scripts/test.ps1`. On Linux run `.venv/bin/python -m pytest --junitxml=reports/linux-test-results.xml`. Tests are deliberately separated by markers:
+# Testing and independent evaluation after Phase 2
 
 ```powershell
-.venv\Scripts\python -m pytest -m 'not neural and not performance'
-.venv\Scripts\python -m pytest -m neural
-.venv\Scripts\python -m pytest -m mock
-.venv\Scripts\python -m pytest -m performance
+.\scripts\setup.ps1
+.\scripts\test.ps1
+.venv\Scripts\python.exe -m pytest -m neural -q
+.venv\Scripts\python.exe -m pytest -m mock -q
+.venv\Scripts\python.exe -m pytest tests/test_phase2_api.py -q
+.venv\Scripts\python.exe -m pytest tests/test_latency.py -q
+.venv\Scripts\python.exe scripts/smoke_interfaces.py
+.venv\Scripts\python.exe scripts/phase2_benchmark.py
 ```
 
-Neural tests use actual local RNNoise and DeepFilterNet assets and fail if unavailable; they do not turn a missing engine into a successful mock test. DeepFilterNet is optional for deployment, so install its asset explicitly before running the complete neural suite. `mock` tests inject delayed/failing engines or a fake ONNX runtime and prove contract behavior only, not model compatibility. Performance tests are short; no sustained stress workload is included.
+The full suite requires both local native neural assets and Python 3.11. Missing real engines fail the actual neural tests rather than becoming successful mocks. Phase 2 results are in `reports/phase2/final-tests.xml`/`test_summary.json`; original Phase 1 evidence remains separate. Seven parametrized/marked cases execute real neural inference. Explicit mock markers and API injected providers/processors distinguish contract/failure/resource tests from neural acceptance. No actual supplier ONNX or ASR inference is claimed.
 
-`python scripts/verify_demo.py` rebuilds public before/after WAVs, verifies native RNNoise correlation delay, benchmarks RNNoise, records DeepFilterNet file throughput and produces waveform/spectrogram JSON. It uses only three English digit recordings and synthetic noise. Do not interpret it as a Swahili or startup ASR evaluation.
+New coverage: measured criterion classification, controlled sample/chunk timestamps and 2.5/5/10/20-ms arrivals; original-vs-polyphase FIR/phase/alias checks; five-minute cheap-engine state/memory test; aligned fallback envelope and DSP reset; provider wheel hash/exact-member extraction; owned model output buffers; health/readiness failure; request/upload concurrency; worker timeout/cancellation slot retention; aggregate metadata storage; upload timeout/disconnect; strict supplier hashes/shapes/types/state/path/resource constraints; owned subprocess kill/reap.
 
-Run `python cli.py benchmark --input samples/development_noisy.wav --model rnnoise --report reports/local_benchmark`. Each controlled run is at most 5 s, 1–3 repeats. CPU affinity is set and verified where supported, then restored. Environment thread limits are set by CLI/scripts. JSON includes source-derived model/resampler delay and frame accumulation separately from measured per-call compute; CSV includes the calls. Sampled RSS is not an OS high-water mark and no temperature measurement is performed.
+The extended-session test uses simulated PCM and an injected cheap engine, not five minutes of native neural stress. It checks persistent caller state, duration, bounded history/buffers and Python allocation peak under 2 MB; that is not a native RSS/production-load guarantee. Actual native isolation is covered separately on short inputs. Deprecation warnings remain visible for audioop and the selected Starlette/AnyIO test client.
 
-Run `python cli.py evaluate --input samples/development_rnnoise.wav --reference samples/development_clean.wav` only with aligned references. SNR compares absolute waveform error; SI-SDR fits scale and is labeled separately. No amplitude decrease or cleaner spectrogram constitutes proof of intelligibility. Delay alignment can be inspected with excitation correlation; perceptual/ASR preservation still needs real speech.
+`scripts/phase2_benchmark.py` loads the original Git commit read-only and measures both pipelines with identical data/config/core/threads/warmup and alternating order. Use the restored Git bundle for baseline access. File initialization, sustained streaming and model-only service are separate. `evaluation/resampling_benchmark.py` provides an independent original FIR oracle. Detailed causal definitions and empirical-versus-estimated status are in `LATENCY_METHODOLOGY.md`. Do not use P95 as a hard bound.
 
-For hypothesis-only WER, provide a private JSON list of `{reference, raw_hypothesis, enhanced_hypothesis}` and run `python cli.py wer --pairs <private-file>`. WER uses corpus error sums/reference words, Unicode casefold, punctuation-to-space and whitespace tokenization. It preserves Swahili/English words and numbers without translation or digit spelling. Code switching needs human-reviewed references and a fixed ASR/decoding configuration.
+Aligned audio scoring: `cli.py evaluate --input <ENHANCED_WAV> --reference <ALIGNED_CLEAN_WAV>`. SNR uses absolute waveform error; SI-SDR fits scale. Neither lower amplitude nor a cleaner spectrogram proves intelligibility. Active-region level checks and synthetic low-volume checks are labeled separately from real soft speech. No subjective listening panel was performed.
 
-Wilson's private evaluation script accepts a private JSON list. Each entry has `reference`, `split` (`noisy_test` or `clean_safety`), and either paired hypotheses or an `audio` path relative to the manifest with a local ASR model. Optional `key_details`, `raw_details`, `enhanced_details` are dictionaries of startup-defined fields. Details are compared exactly after the same normalization; no hallucinated labels or substring matching. Do not place real examples in this repository.
+For consented local data use `data/recording_kit/README.md`, invented prompt sheet and blank transcript/manifest templates. Record under ignored `data/local_development/`, review actual transcripts and document consent/license/provenance. No authentic multilingual recording is supplied by the kit. Keep official Quantum clips separate and locked; never tune/train/fine-tune on them.
+
+## Wilson's private aggregate evaluation
+
+Prepare a private JSON list with `reference`, `split` (`noisy_test`/`clean_safety`), and paired `raw_hypothesis`/`enhanced_hypothesis`, or an `audio` path plus an already-local ASR model. Optional `key_details`, `raw_details`, `enhanced_details` are dictionaries of actual startup-supplied field annotations, not invented labels.
 
 ```powershell
-.venv\Scripts\python scripts/evaluate_private.py --manifest <PRIVATE_MANIFEST> --output <PRIVATE_AGGREGATES_JSON> --confirm-authorized
-# Optional proxy ASR inference, using only existing model assets:
-.venv\Scripts\python scripts/evaluate_private.py --manifest <PRIVATE_MANIFEST> --asr-model-dir <LOCAL_CTRANSLATE2_MODEL> --language sw --output <PRIVATE_AGGREGATES_JSON> --confirm-authorized
+.venv\Scripts\python.exe scripts/evaluate_private.py --manifest <PRIVATE_MANIFEST> --output <PRIVATE_AGGREGATES_JSON> --confirm-authorized
+.venv\Scripts\python.exe scripts/evaluate_private.py --manifest <PRIVATE_MANIFEST> --asr-model-dir <LOCAL_CTRANSLATE2_MODEL> --language sw --output <PRIVATE_AGGREGATES_JSON> --confirm-authorized
 ```
 
-Run these commands on authorized private infrastructure. The script prints no references/hypotheses and writes aggregate metrics only. Faster-Whisper is optional, CPU int8 with one thread, `local_files_only=True`, fixed beam=5, temperature=0, VAD disabled for both raw/enhanced clips. With omitted language, per-clip detection can bias mixed-language comparisons; record this choice. A local Whisper result is a proxy until Quantum's production ASR is used.
+Run only on authorized private infrastructure. Export/share only approved aggregate scores; no recordings/transcripts are uploaded. Optional Faster-Whisper uses CPU int8, one thread, local-files-only, fixed beam=5/temperature=0, VAD disabled for both sides. It is a proxy until Quantum's actual recognizer is used. Automatic per-clip language detection can bias code-switch comparisons; record decoding/language settings identically.
 
-Freeze configuration before the independent final set. Report noisy WER relative change, clean WER degradation in percentage points, and key-detail accuracy change in percentage points. For baseline WER=0, relative improvement is undefined/null. Missing clean/detail subsets yield null, never a fabricated zero. Final success targets and adoption remain pending until Wilson supplies authorized aggregate results.
+WER uses corpus edit errors/reference words, Unicode casefold, punctuation-to-space and whitespace splitting; no translation, stemming or number spelling rewrite. Empty references are rejected; baseline WER zero makes relative reduction undefined/null. Clean WER degradation and key-detail change are percentage points. Missing clean/detail subsets remain null. Freeze configuration before the untouched official set and let Wilson decide acceptance/adoption. No WER/business/adoption result is fabricated here.

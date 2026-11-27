@@ -1,12 +1,19 @@
-# Local neural assets
+# Local CPU assets (excluded from Git/source archives)
 
-RNNoise: `python -m pip install --only-binary=:all: --no-deps pyrnnoise==0.4.6`.
-The Windows wheel is 13,263,771 bytes; PyPI SHA256:
-`f34c07815581e110a84e820e7abf452578ad6d2d8af4b4178e2541d247e2d634`.
-Our adapter uses its bundled `rnnoise.dll` through ctypes, without importing its audio/plotting frontend. Missing high-level dependencies reported by `pip check` are intentional; do not use this environment's `pyrnnoise` CLI.
+RNNoise is provisioned as a native library plus `runtime.json`, without installing the provider's unused frontend dependencies:
 
-DeepFilterNet: run `python scripts/fetch_deepfilter.py` explicitly. It retrieves the official 0.5.6 CPU executable with embedded model, no PyTorch or CUDA. Windows asset: 26,912,256 bytes; SHA256 `75e11fa16445f560cb6b021521ddb89e89270d13b83089705d98776f58fd7915`. Linux x86_64 asset: 36,417,296 bytes, hash must be recorded during Linux verification. Executable inference is file-only here. No Python DeepFilterNet wheel installation or stateful DeepFilterNet stream is claimed.
+```powershell
+.venv\Scripts\python.exe scripts/provision_rnnoise.py --download
+# Offline, using the pinned platform wheel already obtained:
+.venv\Scripts\python.exe scripts/provision_rnnoise.py --wheel <LOCAL_PLATFORM_PROVIDER_WHEEL>
+# Migration only: existing verified Windows 0.4.6 provider installation:
+.venv\Scripts\python.exe scripts/provision_rnnoise.py --from-installed
+```
 
-Sources: [RNNoise wheel](https://pypi.org/project/pyrnnoise/0.4.6/), [official DeepFilterNet release](https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6).
+The Windows 0.4.6 provider wheel is 13,263,771 bytes, SHA256 `f34c07815581e110a84e820e7abf452578ad6d2d8af4b4178e2541d247e2d634`. Its native DLL is 14,825,472 bytes, SHA256 `2ed431c1e2924d7f8c0e2b785d8f3a55a84b9cdda649b0e7a82392636244ec1d`. The script validates the wheel, extracts one exact library member into ignored local storage, checks native identity, records provenance and verifies actual inference. Existing installed-provider migration was verified without a download; a fresh verified-wheel extraction was also tested. After migration, setup removes only the provider distribution from this dedicated `.venv`, and `pip check` is clean.
 
-The code and model licensing distinction is recorded in `docs/THIRD_PARTY_LICENSES.md`. Assets and caches are excluded from Git and the source archive. ONNX manifest is an example contract, not an exported or trained model.
+Linux assets and hashes are pinned in `audio_pipeline/native_assets.py`; archive paths were inspected, but Linux inference remains pending. Local provisioning is not a model-license grant: RNNoise embedded-weight commercial/redistribution rights remain unclear. Do not put any uncertain asset into Git or share it without authorization. See `docs/MODEL_LICENSING_REVIEW.md`.
+
+DeepFilterNet: `python scripts/fetch_deepfilter.py` explicitly downloads an official 0.5.6 CPU executable with embedded DeepFilterNet3. Windows: 26,912,256 bytes, SHA256 `75e11fa16445f560cb6b021521ddb89e89270d13b83089705d98776f58fd7915`; Linux x86_64: 36,417,296 bytes, hash recorded during target verification. This is a file adapter with cancellation/deadline child cleanup, not a live Python DFN stream. No PyTorch/CUDA/FFmpeg is required.
+
+Sources: [pinned provider](https://pypi.org/project/pyrnnoise/0.4.6/), [official DeepFilterNet release](https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6). Supplier ONNX JSON is an example with a zero-hash placeholder, not an exported model. Actual artifacts and metadata must come from Claverfred and pass the model integration contract.

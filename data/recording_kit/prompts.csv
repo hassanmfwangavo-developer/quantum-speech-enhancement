@@ -1,0 +1,10 @@
+prompt_id,language,condition,speaking_rate,prompt_text,status
+sw_01,sw,normal,normal,"Naitwa Asha, nipo Dodoma, na ninahitaji taarifa za huduma.",invented recording prompt; no recording or transcript exists
+sw_02,sw,soft,slow,"Naomba unirudishie kiasi cha shilingi elfu kumi na tano.",invented recording prompt; fluent review required
+sw_03,sw,normal,faster,"Tafadhali thibitisha kama ombi langu limepokelewa leo.",invented recording prompt; fluent review required
+en_01,en,normal,normal,"My name is Asha. I am calling from Dodoma about my service request.",invented recording prompt; no recording or transcript exists
+en_02,en,soft,slow,"Please confirm the amount of fifteen thousand shillings.",invented recording prompt; no recording or transcript exists
+en_03,en,normal,faster,"Could you check whether my request was received today?",invented recording prompt; no recording or transcript exists
+mixed_01,sw-en,normal,normal,"Naitwa Asha, please check my account, nipo Dodoma.",invented prompt; use natural speaker phrasing and transcribe actual speech
+mixed_02,sw-en,soft,slow,"Naomba confirmation ya payment ya leo.",invented prompt; fluent review required
+mixed_03,sw-en,normal,faster,"Please call me kesho asubuhi ili tuangalie ombi langu.",invented prompt; fluent review required

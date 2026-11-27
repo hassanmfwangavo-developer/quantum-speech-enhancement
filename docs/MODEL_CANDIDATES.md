@@ -23,3 +23,7 @@ RNNoise's recurrent model is the default streaming candidate because its native 
 Sources: [official RNNoise C header](https://github.com/xiph/rnnoise/blob/main/include/rnnoise.h), [official RNNoise source](https://github.com/xiph/rnnoise/blob/main/src/denoise.c), [maintainer binding](https://github.com/pengzhendong/pyrnnoise), [pinned wheel](https://pypi.org/project/pyrnnoise/0.4.6/), [official DeepFilterNet documentation](https://github.com/Rikorose/DeepFilterNet), [0.5.6 release](https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6), [official Python requirements](https://github.com/Rikorose/DeepFilterNet/blob/main/DeepFilterNet/pyproject.toml), [model license clarification issue](https://github.com/xiph/rnnoise/issues/284).
 
 Hashes of actually used local binaries are recorded in `reports/model_assets.json`. Revalidate delay, safety and model identity after replacing either asset.
+
+## Phase 2 update
+
+The same verified RNNoise binary now runs from standalone hash-pinned local asset storage; pyrnnoise frontend packaging is no longer installed. `pip check` is clean. Actual 2.5/5/10/20-ms causal tests and a paced run confirm the current pipeline still does not meet 30 ms. Lower-delay legacy RNNoise source and GTCRN CPU streaming were investigated without installing more frameworks or adopting unverified assets; details and rights blockers are in `MODEL_LICENSING_REVIEW.md`. Historical Phase 1 rows above describe the original provisioning/investigation; current deployment follows `models/README.md`.

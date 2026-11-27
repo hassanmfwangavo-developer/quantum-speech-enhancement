@@ -11,3 +11,11 @@ Quantum's 50–200 consented clips are independent evaluation only. Keep them un
 Real customer recordings remain on Quantum Intelligence's servers. Wilson can run `scripts/evaluate_private.py` there against local ASR assets or startup-supplied paired hypotheses. It exports aggregate scores, not transcripts or recordings. Files it creates during local ASR enhancement are confined to a temporary directory and cleaned on completion. Crash-safe deletion, encrypted disk and access controls remain the private operator's responsibility.
 
 `.gitignore` excludes private dataset directories, audio outside the authorized samples directory, model caches, virtual environment, secrets, temporary outputs and work files. Before each commit review `git diff --cached --name-only`; before sharing inspect `git ls-files`. Do not rely solely on ignore patterns to classify arbitrary user data. API results exist in bounded expiring memory; framework upload spools may temporarily use disk and are closed immediately. Neither uploads nor transcripts should be logged. No private audio, transcripts or credentials have been supplied for this implementation.
+
+## Phase 2 development-data status
+
+No local multilingual recordings were available and no new authentic public clips were acquired. The FLEURS publisher card was reviewed (CC BY 4.0), but individual Swahili/English row/preview requests returned HTTP 500/501; no large archive/shard was downloaded to bypass that blocker. Mixed-language/soft-speech/conversational preservation and WER remain pending.
+
+`data/recording_kit/` contains invented prompts and blank reference/manifest templates only. Actual recordings, reviewed transcripts, consent and local comparisons belong under ignored `data/local_development/` or other approved private storage. `data/consented/` and `data/official_evaluation/` are also ignored. The official Quantum set must never be used for this development workflow, optimization, training or fine-tuning.
+
+Phase 2 audio examples are modified derivatives of the already licensed public digit fixture, with separate `samples/phase2_manifest.json`. Synthetic low-volume processing is not an authentic soft-speaking recording. No private audio/transcripts were received, uploaded or included in Git/source delivery.

@@ -1,27 +1,24 @@
-# Requirements traceability
+# Requirements traceability after Phase 2
 
-| ID | Implementation | Verification | Status / limits |
+| Requirement | Current implementation | Verification | Status / limit |
 |---|---|---|---|
-| FR01 ingestion | `audio_pipeline/ingestion.py` | `tests/test_audio.py`, end-to-end neural tests | WAV, arrays, PCM bytes and stream chunks implemented |
-| FR02 validation | `ingestion.py`, `config.py`, `exceptions.py` | malformed WAV, truncation, unsupported rates/channels, NaN, limits, silence/clipping tests | Strict and conversion modes; only documented PCM formats |
-| FR03 preprocessing | `preprocessing.py` | stream partition/isolation tests | Persistent gentle high-pass/DC rejection, fixed gain, clipping guard; no adaptive loudness control |
-| FR04 resampling | `resampling.py` | duration, stateful partition equivalence, alias rejection and impulse alignment tests | 8/16/48 kHz only; streaming filter delay explicitly reported |
-| FR05 simulation | `noise_simulation.py`, `scripts/verify_demo.py`, `samples/manifest.json` | `test_simulation_metrics.py`, generated development pairs | Synthetic environment approximations; G.711 and packet loss implemented; no real environmental dataset |
-| FR06 neural engines | `denoisers/rnnoise.py`, `deepfilter.py` | real local engine tests and demo report | RNNoise streaming; DeepFilterNet executable file adapter; Python DFN binding not installed; model selection provisional |
-| FR07 preservation | delayed wet/dry mix in `streaming.py`, gain/clipping guard | delayed fake engine alignment and fallback tests; public speech outputs | No intentional speech generation; language preservation/WER unverified |
-| FR08 replacement model | `denoisers/onnx_engine.py`, manifest, model guide | fake-runtime contract test only | Compatible actual ONNX model and CPU runtime verification pending |
-| FR09 streaming | `streaming.py` | partial frames, tail duration, random chunk boundaries, state isolation, reset/close, limits, actual RNNoise | RNNoise only for neural streaming; conservative total latency exceeds target |
-| FR10 reusable API | `pipeline.py`, public package exports | actual array/file/PCM and stream tests; CLI smoke | Structured measured/derived/unavailable fields |
-| FR11 CLI | `cli.py` | command smoke checks and parser help | inspect, validate, enhance, batch, simulate, models, benchmark, evaluate, transcript WER |
-| FR12 backend | `api/main.py` | `tests/test_api.py`, localhost server smoke | Local upload/download/metrics/benchmark, bounded memory, CORS; no frontend or streaming WebSocket |
-| PR01 latency <30 ms | `evaluation/benchmark.py` | one-core 10 ms chunk benchmark + source-derived fixed delays | See actual report; compute time alone is not total latency |
-| PR02 >=5x one core | benchmark affinity/thread configuration | actual benchmark report | Hardware/environment specific, no Linux claim |
-| PR03 >=20% WER reduction | `wer.py`, private evaluator | known-answer unit tests only | Official paired transcripts and ASR unavailable |
-| PR04 clean WER <=1 pp loss | private evaluator | scoring interface tests | Pending clean-safety dataset/ASR |
-| PR05 key details >=15 pp | `key_details.py`, private evaluator | known-answer scoring test | Pending startup reference annotations and hypotheses |
-| PR06 startup adoption | private evaluation interface | Wilson's private test | Pending startup decision |
-| GOV privacy | ignore rules, memory store, governance guide | tracked-file review; upload filename/cleanup tests | No private data received/uploaded |
-| OPS offline CPU | ctypes local library, executable and setup scripts | Python socket-disabled RNNoise test; local executable inference | Assets installed online once; Linux separately pending |
-| OPS history/delivery | local feature branch, commits, ZIP and bundle | Git status/log/bundle verification | No remote repository or push |
-
-Detailed counts and measured values are in `reports/TEST_REPORT.md`, `reports/BENCHMARK_REPORT.md` and `reports/IMPLEMENTATION_REPORT.md`; this matrix does not assign a completion percentage from file count.
+| FR01/02 ingestion/validation | ingestion/config/exceptions | original audio tests retained | WAV/array/PCM, strict/conversion/size/format/numeric/silence/clipping validated |
+| FR03 preprocessing | persistent high-pass/fixed gain | chunk/isolation/duration tests | no per-chunk loudness normalization |
+| FR04 stateful resampling | float32 causal upfirdn + offline polyphase | six conversion ratios, original FIR oracle, partition/phase/alias tests | same FIR design/length; about 2x faster resampling; no language-preservation proof |
+| FR05 development simulation | seeded noise/SNR, G.711, bandwidth/packet loss | original metrics/simulation tests | synthetic conditions explicitly labeled; no new authentic multilingual data |
+| FR06 neural engines | standalone pinned RNNoise; official DFN3 file process | seven neural-marked cases, real API/output checks | CPU/offline working; DFN streaming and lower-delay replacement pending |
+| FR07 preservation/fallback | aligned dry path, clipping guard, gain transition | injected transition test; actual signal-level comparisons | fallback is passthrough; multilingual/WER/listening pending |
+| FR08 future model | strict ONNX manifest/hash/runtime contract | original mock runtime + invalid contract/hash tests | real Claverfred artifact/runtime validation pending; no export/training |
+| FR09 long streaming | separate lifetime, bounded FIR/frame/dry/history state | five-minute cheap-engine test, native isolation and causal tests | caller-managed default lifetime; no hard scheduling/RSS guarantee |
+| FR10 Python API | clean_audio, file/array/PCM/session | original interfaces/format tests retained | 8 kHz mono PCM16 file/byte boundaries and exact sample counts |
+| FR11 CLI | nine commands/help | actual smoke script plus native benchmark command | all operational; WER only with real supplied references/hypotheses |
+| FR12 API | contract 1.1, bounded admission/jobs/results, readiness | original API tests + eight new resource/readiness cases | frontend local integration ready; public deployment/adoption not authorized |
+| P2 latency methodology | causal clocks/events, correlation, explicit classifier | known-delay oracle, actual RNNoise 2.5/5/10/20ms, paced run | <30ms Not achieved; estimates distinct from observed maxima |
+| P2 CPU throughput | polyphase, fewer concatenations, native buffers/pointers | paired original Git source and one-core benchmark | >=5x file/stream achieved locally; variability recorded |
+| P2 dependency cleanliness | verified native extraction without provider install | actual fresh wheel extraction/inference, setup, pip check | clean runtime dependencies; binary license question separate |
+| P2 API resources | pre-body admission, deadlines, cancellation slot retention | concurrent, timeout, cancellation, storage, disconnect tests | one expensive job/two uploads/eight requests; no hard native preemption |
+| P2 licensing | model/code/provider/audio review | upstream primary sources and asset hashes | RNNoise weight rights/provenance adoption blocker; DFN code/weights explicitly licensed |
+| P2 multilingual | public-source investigation + private recording kit | FLEURS retrieval failures recorded; blank templates/prompts | preservation/WER pending actual authorized data; official set untouched |
+| P2 Linux | updated pinned provisioner/setup/deployment guide | Linux wheel-member range inspection only | actual Linux execution pending; WSL inventory inaccessible |
+| Official WER / clean safety / key details | private aggregate evaluator | scoring-unit/fixture checks only | all official targets pending startup data, ASR, labels and Wilson acceptance |
+| History/privacy | original ancestors, local incremental commits, ignored assets/data | Git ancestor/status/remotes/archive/bundle checks | no remote/push; final commit/hash/count in Phase 2 delivery manifest |

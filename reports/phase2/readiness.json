@@ -1,0 +1,69 @@
+{
+  "health": {
+    "status": "ok",
+    "service_status": "available",
+    "version": "0.2.0",
+    "contract_version": "1.1",
+    "neural_ready": true,
+    "default_model_ready": true,
+    "readiness_age_seconds": 0.0,
+    "processing_busy": false,
+    "inference": "local CPU",
+    "storage": "bounded audio plus serialized metadata, max 8 results, TTL 600 seconds by default"
+  },
+  "models": {
+    "models": [
+      {
+        "name": "rnnoise",
+        "version": "0.4.6",
+        "neural": true,
+        "sample_rate": 48000,
+        "frame_size": 480,
+        "algorithmic_delay_ms": 20.0,
+        "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+        "streaming": true,
+        "asset_verified": true,
+        "provisioning": "standalone native asset",
+        "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification",
+        "available": true,
+        "ready": true,
+        "verification": "actual local initialization and inference probe"
+      },
+      {
+        "name": "deepfilter",
+        "version": "0.5.6",
+        "model": "embedded DeepFilterNet3",
+        "neural": true,
+        "sample_rate": 48000,
+        "frame_size": 480,
+        "streaming": false,
+        "algorithmic_delay_ms": 30.0,
+        "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified",
+        "available": true,
+        "ready": true,
+        "verification": "actual local initialization and inference probe"
+      },
+      {
+        "name": "passthrough",
+        "neural": false,
+        "available": true,
+        "ready": true
+      },
+      {
+        "name": "dsp",
+        "neural": false,
+        "available": true,
+        "ready": true
+      },
+      {
+        "name": "onnx",
+        "available": false,
+        "ready": false,
+        "reason": "Requires supplier manifest and compatible local model"
+      }
+    ],
+    "default": "rnnoise",
+    "contract_version": "1.1",
+    "selection_status": "provisional; speech/WER and RNNoise weight licensing review pending"
+  }
+}

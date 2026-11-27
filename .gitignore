@@ -15,6 +15,9 @@ models/*
 !models/README.md
 !models/*.example.json
 data/private*/
+data/local_development/
+data/consented/
+data/official_evaluation/
 private*/
 *.wav
 *.flac

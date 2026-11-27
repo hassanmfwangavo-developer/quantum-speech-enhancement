@@ -1,0 +1,228 @@
+{
+  "scope": "Existing English digits and synthetic noise only; multilingual/recognition evaluation pending",
+  "results": {
+    "rnnoise": {
+      "metadata": {
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "input_samples": 21525,
+        "output_samples": 21525,
+        "fallback": false,
+        "warnings": [],
+        "frames": 273,
+        "stream_lifetime_limit_seconds": null,
+        "timing_history_samples": 273,
+        "warning_history_samples": 0,
+        "output_kind": "processed",
+        "processing_seconds": 0.30077520001214,
+        "inference_seconds": 0.2637657995801419,
+        "resampling_seconds": 0.018957199587021023,
+        "inference_ms_per_frame": 0.9661750900371499,
+        "inference_timing_status": "Measured denoiser process_frame adapter call, including its conversions; excludes passthrough fallback and postprocessing",
+        "other_processing_seconds": 0.01443110080435872,
+        "latency": {
+          "frame_accumulation_max_ms": 10.0,
+          "model_delay_ms": 20.0,
+          "resampler_group_delay_ms": 2.5,
+          "fixed_signal_delay_ms": 22.5,
+          "worst_case_added_ms_excluding_compute": 32.5,
+          "legacy_bound_assumption": "Fixed signal delay + one frame interval, assuming frame-aligned input chunks; caller batching and scheduling excluded",
+          "arbitrary_chunk_bound_ms_excluding_compute": 1032.5,
+          "hard_worst_case_guaranteed": false,
+          "status": "Derived signal/frame components; actual caller batching and output availability require timestamped measurement",
+          "caller_chunk_duration_ms_max": 1000.0
+        },
+        "buffered_native_samples": 0,
+        "alignment_removed_samples": 180,
+        "status": "ok",
+        "input_sample_rate": 8000,
+        "output_sample_rate": 8000,
+        "duration_seconds": 2.690625,
+        "real_time_factor": 0.11178636934249106,
+        "throughput_x": 8.945634480141315,
+        "output_channels": 1,
+        "output_bit_depth": 16,
+        "output_path": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\work\\phase2\\rnnoise.wav",
+        "timing_status": "measured wall clock; initialization included"
+      },
+      "reference": {
+        "snr_db": 8.426155072063144,
+        "si_sdr_db": 7.773335182641895,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "output": {
+        "samples": 21525,
+        "duration_seconds": 2.690625,
+        "rms": 0.06439118794893842,
+        "peak": 0.41156005859375,
+        "clipping_rate": 0.0
+      }
+    },
+    "deepfilter": {
+      "metadata": {
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "fallback": false,
+        "warnings": [],
+        "inference_seconds": 0.6258075999794528,
+        "latency": {
+          "status": "file subprocess time includes launch, model load, resampling and I/O; streaming unavailable",
+          "worst_case_added_ms_excluding_compute": null
+        },
+        "status": "ok",
+        "input_sample_rate": 8000,
+        "output_sample_rate": 8000,
+        "input_samples": 21525,
+        "output_samples": 21525,
+        "duration_seconds": 2.690625,
+        "processing_seconds": 0.6277066000038758,
+        "real_time_factor": 0.2332939744497564,
+        "throughput_x": 4.286437325947165,
+        "output_channels": 1,
+        "output_bit_depth": 16,
+        "output_path": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\work\\phase2\\deepfilter.wav",
+        "timing_status": "measured wall clock; initialization included"
+      },
+      "reference": {
+        "snr_db": 9.279078545344381,
+        "si_sdr_db": 10.229780045579933,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "output": {
+        "samples": 21525,
+        "duration_seconds": 2.690625,
+        "rms": 0.055604075741454595,
+        "peak": 0.3354113698005676,
+        "clipping_rate": 0.0
+      }
+    }
+  },
+  "clean_and_low_volume_checks": {
+    "clean": {
+      "gain": 1.0,
+      "synthetic_condition": false,
+      "language": "English digits only",
+      "models": {
+        "rnnoise": {
+          "reference_metrics": {
+            "snr_db": 13.05451667213935,
+            "si_sdr_db": 12.8346042004873,
+            "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+          },
+          "input": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.07143131344807757,
+            "peak": 0.44903564453125,
+            "clipping_rate": 0.0
+          },
+          "output": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.06981362977850641,
+            "peak": 0.413726806640625,
+            "clipping_rate": 0.0
+          },
+          "reference_active_region_level_change_db": -0.2141115219784273,
+          "interpretation": "Descriptive waveform level change on reference-active samples, not a WER or phoneme-preservation result"
+        },
+        "deepfilter": {
+          "reference_metrics": {
+            "snr_db": 15.133664747530704,
+            "si_sdr_db": 16.150401502345527,
+            "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+          },
+          "input": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.07143131344807757,
+            "peak": 0.44903564453125,
+            "clipping_rate": 0.0
+          },
+          "output": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.06461436827068878,
+            "peak": 0.39221876859664917,
+            "clipping_rate": 0.0
+          },
+          "reference_active_region_level_change_db": -0.8745760376735883,
+          "interpretation": "Descriptive waveform level change on reference-active samples, not a WER or phoneme-preservation result"
+        }
+      }
+    },
+    "synthetic_low_volume": {
+      "gain": 0.1,
+      "synthetic_condition": true,
+      "language": "English digits only",
+      "models": {
+        "rnnoise": {
+          "reference_metrics": {
+            "snr_db": 13.317557969695176,
+            "si_sdr_db": 13.120418868927242,
+            "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+          },
+          "input": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.007143131469685909,
+            "peak": 0.04490356519818306,
+            "clipping_rate": 0.0
+          },
+          "output": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.0070474857901224415,
+            "peak": 0.0418701171875,
+            "clipping_rate": 0.0
+          },
+          "reference_active_region_level_change_db": -0.13228403034281253,
+          "interpretation": "Descriptive waveform level change on reference-active samples, not a WER or phoneme-preservation result"
+        },
+        "deepfilter": {
+          "reference_metrics": {
+            "snr_db": 4.1653917487395224,
+            "si_sdr_db": 3.971579077452457,
+            "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+          },
+          "input": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.007143131469685909,
+            "peak": 0.04490356519818306,
+            "clipping_rate": 0.0
+          },
+          "output": {
+            "samples": 21525,
+            "duration_seconds": 2.690625,
+            "rms": 0.0038090678269945303,
+            "peak": 0.02776656672358513,
+            "clipping_rate": 0.0
+          },
+          "reference_active_region_level_change_db": -5.465493385379517,
+          "interpretation": "Descriptive waveform level change on reference-active samples, not a WER or phoneme-preservation result"
+        }
+      }
+    }
+  }
+}

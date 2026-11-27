@@ -1,0 +1,11 @@
+{
+  "tests": 91,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "passed": 91,
+  "seconds": 5.714,
+  "neural_marked_actual_inference_tests": 7,
+  "explicitly_mock_marked_cases": 10,
+  "baseline_tests": 46
+}

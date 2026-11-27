@@ -1,0 +1,11 @@
+{
+  "status": "template only; no recordings or authentic transcripts",
+  "privacy_classification": "private consented development",
+  "split": "development",
+  "official_quantum_evaluation_data": false,
+  "files": [],
+  "required_per_file_fields": ["clip_id", "relative_audio_path", "sha256", "sample_rate", "language", "anonymous_speaker_id", "reference_transcript", "transcript_reviewer", "consent_record_id", "license_or_permission_scope", "condition", "speaking_rate", "split"],
+  "reference_transcript_rule": "Human-review actual speech; never treat prompt text as a transcript automatically",
+  "training_or_fine_tuning": false,
+  "external_upload_permission": false
+}

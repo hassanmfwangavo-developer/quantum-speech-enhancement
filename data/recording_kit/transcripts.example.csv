@@ -1,0 +1,2 @@
+clip_id,audio_path,language,speaker_id,split,reference_transcript,consent_confirmed,usage_scope,recording_condition,speaking_rate,key_details_json
+not_recorded,audio/sw/replace.wav,sw,speaker_001,development,,false,internal development only,normal,normal,{}

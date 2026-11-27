@@ -1,31 +1,27 @@
-# Linux CPU deployment (pending execution)
+# Linux CPU deployment — execution pending
 
-Linux was not available for this implementation session. Commands below require verification on the target server; Windows results must not be represented as Linux results. Use a normal user, Python 3.11 and adequate free space. No GPU/CUDA, VM, paid service or administrator operation is required by the application.
+No authorized accessible Linux runtime was available. Read-only WSL inventory returned `Wsl/E_ACCESSDENIED`; no WSL, Docker, VM, compiler or system package was installed. Windows verification is not Linux verification. Archive member names of both pinned Linux native-provider wheels were inspected with 128-KiB range reads; that validates packaging paths only, not inference or ABI support.
+
+On an existing authorized Linux machine, use a normal user and Python 3.11:
 
 ```sh
 sh scripts/setup.sh
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 RAYON_NUM_THREADS=1
-.venv/bin/python -m pytest --junitxml=reports/linux-test-results.xml
+.venv/bin/python -m pip check
 .venv/bin/python cli.py models
+.venv/bin/python scripts/fetch_deepfilter.py  # explicit optional official x86_64 CPU file engine
+.venv/bin/python -m pytest --junitxml=reports/phase2/linux-tests.xml
 .venv/bin/python cli.py enhance --input samples/development_noisy.wav --output outputs/enhanced.wav --model rnnoise
-.venv/bin/python cli.py benchmark --input samples/development_noisy.wav --model rnnoise --report reports/linux_benchmark
+.venv/bin/python cli.py benchmark --input samples/development_noisy.wav --model rnnoise --report reports/phase2/linux_benchmark
 sh scripts/run.sh
 ```
 
-Optional DeepFilterNet: `.venv/bin/python scripts/fetch_deepfilter.py`, which obtains the official x86_64 musl executable. Record and independently verify its hash during server acceptance; only the Windows hash was verified here. Other architectures need an appropriate official asset and their own compatibility verification. RNNoise's wheel has separate Linux x86_64/aarch64 builds; wheel availability alone is not a deployment test.
+`setup.sh` creates/reuses `.venv`, installs the verified dependency declarations, downloads/extracts only a pinned ~13.3 MB RNNoise native-provider wheel if no asset exists, installs this project editably, verifies inference and runs `pip check`. The frontend provider distribution is not installed. Linux x86_64/aarch64 platform assets have distinct hashes in `audio_pipeline/native_assets.py`; exact native hashes are computed after verified extraction. Cross-platform package compatibility, CPU instructions and actual server performance remain pending. Other architectures require their own verified provisioner, not a guessed binary.
 
-For offline provisioning, use an internet-connected machine with matching Python, platform and architecture to download pinned dependencies into a wheelhouse. Download pyrnnoise separately with `--no-deps`. Transfer only approved public assets using your own process. Install with `--no-index --find-links=<wheelhouse>`; install the RNNoise wheel with `--no-deps`. Save hashes and license notices. Inference makes no network requests. Do not expect a Windows wheelhouse to install on Linux.
+For offline provisioning, obtain matching CPython 3.11 Linux wheels on an approved connected machine using `pip download --only-binary=:all: -r requirements-verified.txt`. Separately obtain the pinned provider wheel **without installing it**, then run `scripts/provision_rnnoise.py --wheel <LOCAL_PLATFORM_WHEEL>`. Install dependencies with `--no-index --find-links=<WHEELHOUSE>`, then this source with `--no-deps --no-build-isolation`. Provision the optional official DeepFilterNet Linux executable separately and record its hash. A Windows wheelhouse/DLL does not install or run as a Linux asset.
 
-```python
-from audio_pipeline import AudioPipeline, PipelineConfig, clean_audio
-clean_audio('input.wav', 'enhanced.wav', model='rnnoise', fail_safe=False)
-pipeline = AudioPipeline(PipelineConfig(model='rnnoise', fail_safe=True))
-with pipeline.create_session() as session:
-    # Feed 160-byte / 10 ms little-endian PCM16 mono chunks from your backend.
-    cleaned_pcm = session.process(chunk)
-    tail = session.flush()  # once at EOS; forward it too
-```
+The native provisioner keeps binary/manifest under ignored `models/rnnoise/`; inference reads only local assets. `QUANTUM_RNNOISE_LIBRARY` and `QUANTUM_DEEPFILTER_BINARY` permit explicit approved local paths. Custom binaries require their own delay, identity and licensing verification. RNNoise model-weight rights remain unresolved; do not deploy commercially or redistribute uncertain weights without owner clarification. DeepFilterNet upstream explicitly licenses code and weights, but this adapter is file-only.
 
-Insert the resulting telephone PCM before the existing ASR. Allocate a fresh session per caller. Preserve call ordering and implement backend backpressure. The current package processes audio; it contains no SIP/VoIP integration or deployment authorization. The maximum call duration is bounded by configuration; rotate sessions only at a deliberate call boundary, not every chunk.
+Integrate before existing ASR with `clean_audio()` or one `pipeline.create_session()` per caller. Feed ordered PCM16 mono 8 kHz chunks, forward all returned bytes plus `flush()` tail, and close on cancellation. File duration and stream lifetime are separate; configure `stream_max_seconds` if the backend needs a caller lifetime policy. Preserve backpressure and the native model state, not per-chunk reinitialization.
 
-Run Wilson's private evaluation locally using `docs/TESTING_GUIDE.md`. Production adoption, WER targets, multilingual preservation, echo handling, concurrency/load behavior and server resource limits remain acceptance work for Quantum Intelligence.
+The local API has bounded request admission, processing deadlines and result storage; it still requires separate production authentication, resource/load acceptance and authorized deployment. Run aggregate private evaluation only on Quantum infrastructure, using the untouched official set after configuration freeze. Share only approved aggregate results. No production deployment or adoption is claimed.
