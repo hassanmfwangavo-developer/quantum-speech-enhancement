@@ -148,7 +148,10 @@ class StreamingSession:
                 "latency":{"frame_accumulation_max_ms":frame_ms,"model_delay_ms":model['algorithmic_delay_ms'],
                   "resampler_group_delay_ms":1000*(self.up.delay_seconds+self.down.delay_seconds),
                   "fixed_signal_delay_ms":fixed_ms,"worst_case_added_ms_excluding_compute":fixed_ms+frame_ms,
-                  "status":"source-derived bound plus measured compute; device/network scheduling excluded",
+                  "legacy_bound_assumption":"Fixed signal delay + one frame interval, assuming frame-aligned input chunks; caller batching and scheduling excluded",
+                  "arbitrary_chunk_bound_ms_excluding_compute":fixed_ms+frame_ms+self.config.max_chunk_samples/8,
+                  "hard_worst_case_guaranteed":False,
+                  "status":"Derived signal/frame components; actual caller batching and output availability require timestamped measurement",
                   "caller_chunk_duration_ms_max":self.config.max_chunk_samples/8},
                 "buffered_native_samples":len(self.native),"alignment_removed_samples":self.alignment_samples}
 

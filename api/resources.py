@@ -32,7 +32,10 @@ class BodyLimit:
                 return await JSONResponse({'detail':'Request exceeds byte limit'},413)(scope,receive,send)
             body=bytearray(); deadline=monotonic()+self.read_timeout
             while True:
-                try:msg=await asyncio.wait_for(receive(),timeout=max(.001,deadline-monotonic()))
+                remaining=deadline-monotonic()
+                if remaining<=0:
+                    return await JSONResponse({'detail':'Upload deadline exceeded'},408)(scope,receive,send)
+                try:msg=await asyncio.wait_for(receive(),timeout=remaining)
                 except asyncio.TimeoutError:
                     return await JSONResponse({'detail':'Upload deadline exceeded'},408)(scope,receive,send)
                 if msg['type']=='http.disconnect':return
