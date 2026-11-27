@@ -77,7 +77,10 @@ def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=Fals
         outputs.append(output)
         emitted += count
 
+    initialization_started=perf_counter()
     with (session_factory(cfg) if session_factory else StreamingSession(cfg, factory=factory)) as session:
+        initialization_ms=(perf_counter()-initialization_started)*1000
+        origin=perf_counter()
         for start in range(0, len(samples), chunk_samples):
             if control:control.check()
             end = min(start + chunk_samples, len(samples))
@@ -100,6 +103,7 @@ def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=Fals
     maximum = capture["max_ms"] if capture else None
     verified = alignment["verified"] and not metadata["fallback"]
     return {"chunk_ms": chunk_ms, "input_samples": len(samples), "output_samples": emitted,
+            "session_initialization_ms":initialization_ms,
             "clock": "real wall clock with scheduled arrivals" if realtime else "controlled arrivals + measured serialized service time",
             "latency_from_sample_capture": capture,
             "latency_from_source_chunk_ready": distribution(live_chunk),

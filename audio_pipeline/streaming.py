@@ -1,6 +1,7 @@
 """One stateful session per caller. A session is synchronous, not thread safe."""
 from time import perf_counter
 from collections import deque
+from math import sqrt
 import numpy as np
 from .config import PipelineConfig
 from .denoisers import create_denoiser
@@ -40,6 +41,7 @@ class StreamingSession:
         self.last_wet_gain=1.0; self.transition_position=0; self.transition_length=0
         self.received=0; self.emitted=0; self.closed=False
         self.frame_count=0; self.inference_seconds=0.; self.frame_timings=deque(maxlen=self.config.timing_history_size)
+        self.inference_frame_count=0
         self.resampling_seconds=0.; self.processing_seconds=0.
         return self
 
@@ -63,11 +65,15 @@ class StreamingSession:
                 joined=np.concatenate((self.dry_history,frame))
                 dry=joined[:size].copy(); self.dry_history[:]=joined[size:]
             start=perf_counter()
+            engine_elapsed=0.
             if self.fallback:
                 wet=dry
             else:
                 try:
-                    wet=self.engine.process_frame(frame)
+                    try:wet=self.engine.process_frame(frame)
+                    finally:
+                        engine_elapsed=perf_counter()-start
+                        self.inference_frame_count+=1
                     if wet.shape!=frame.shape or not np.isfinite(wet).all():
                         raise AudioError("Denoiser returned invalid samples")
                 except Exception as exc:
@@ -83,10 +89,10 @@ class StreamingSession:
                 self.transition_position+=size
             elif not self.fallback:
                 dry_energy=float(dry@dry)
-                self.last_wet_gain=float(np.clip(np.sqrt(float(wet@wet)/dry_energy),.05,1.)) if dry_energy>1e-12 else 1.
-            elapsed=perf_counter()-start; self.inference_seconds+=elapsed; self.frame_count+=1
+                self.last_wet_gain=min(1.,max(.05,sqrt(max(0.,float(wet@wet))/dry_energy))) if dry_energy>1e-12 else 1.
+            self.inference_seconds+=engine_elapsed; self.frame_count+=1
             # Bounded diagnostic history, not one item for every lifetime frame.
-            self.frame_timings.append(elapsed*1000)
+            self.frame_timings.append(engine_elapsed*1000)
             mix=self.config.wet*wet+(1-self.config.wet)*dry
             start=perf_counter(); y=self.down.process(mix); self.resampling_seconds+=perf_counter()-start
             if self.to_discard:
@@ -106,8 +112,9 @@ class StreamingSession:
         if not n: return b''
         start=perf_counter(); x=pcm_to_float(pcm_chunk)
         self.received+=n; y=self._run(self.pre.process(x)); self.emitted+=len(y)
+        out=float_to_pcm(y)
         self.processing_seconds+=perf_counter()-start
-        return float_to_pcm(y)
+        return out
 
     def flush(self) -> bytes:
         if self.closed: return b''
@@ -121,9 +128,10 @@ class StreamingSession:
         if len(y)<needed:
             self.close(); raise AudioError("Insufficient drained audio; invalid model delay contract")
         y=y[:needed]; self.emitted+=len(y)
-        self.processing_seconds+=perf_counter()-start
+        out=float_to_pcm(y)
         self.close()
-        return float_to_pcm(y)
+        self.processing_seconds+=perf_counter()-start
+        return out
 
     def get_metadata(self):
         model=self.engine.get_metadata(); frame_ms=1000*self.engine.frame_size/self.engine.sample_rate
@@ -134,7 +142,9 @@ class StreamingSession:
                 "timing_history_samples":len(self.frame_timings),"warning_history_samples":len(self.warnings),
                 "output_kind":"passthrough fallback (not enhanced)" if self.fallback else "processed",
                 "processing_seconds":self.processing_seconds,"inference_seconds":self.inference_seconds,
-                "resampling_seconds":self.resampling_seconds,"inference_ms_per_frame":1000*self.inference_seconds/max(1,self.frame_count),
+                "resampling_seconds":self.resampling_seconds,"inference_ms_per_frame":1000*self.inference_seconds/max(1,self.inference_frame_count),
+                "inference_timing_status":"Measured denoiser process_frame adapter call, including its conversions; excludes passthrough fallback and postprocessing",
+                "other_processing_seconds":max(0.,self.processing_seconds-self.inference_seconds-self.resampling_seconds),
                 "latency":{"frame_accumulation_max_ms":frame_ms,"model_delay_ms":model['algorithmic_delay_ms'],
                   "resampler_group_delay_ms":1000*(self.up.delay_seconds+self.down.delay_seconds),
                   "fixed_signal_delay_ms":fixed_ms,"worst_case_added_ms_excluding_compute":fixed_ms+frame_ms,

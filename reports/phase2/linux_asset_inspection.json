@@ -1,0 +1,26 @@
+[
+  {
+    "platform": [
+      "Linux",
+      "x86_64"
+    ],
+    "provider_bytes": 13280211,
+    "provider_sha256": "60a4819f4f1d1160c853846c3f88dd33d4378fd0cd1b273a35067a62a02a12ce",
+    "native_member": "pyrnnoise-0.4.6.data/purelib/pyrnnoise/librnnoise.so",
+    "archive_member_range_verified": true,
+    "inference_verified": false,
+    "downloaded_range_bytes": 131072
+  },
+  {
+    "platform": [
+      "Linux",
+      "aarch64"
+    ],
+    "provider_bytes": 13267268,
+    "provider_sha256": "30f5246645b7f9a48ee98a6fcf711876b576dc1c63eaf03afee864bcb61623c0",
+    "native_member": "pyrnnoise-0.4.6.data/purelib/pyrnnoise/librnnoise.so",
+    "archive_member_range_verified": true,
+    "inference_verified": false,
+    "downloaded_range_bytes": 131072
+  }
+]
