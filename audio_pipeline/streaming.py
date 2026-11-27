@@ -92,7 +92,7 @@ class StreamingSession:
         start=perf_counter()
         # Drain FIRs and model overlap/lookahead, padding only once at EOS.
         frame_phone=int(np.ceil(self.engine.frame_size*8000/self.engine.sample_rate))
-        y=self._run(np.zeros(self.alignment_samples+2*frame_phone,np.float32))
+        y=self._run(self.pre.process(np.zeros(self.alignment_samples+2*frame_phone,np.float32)))
         needed=self.received-self.emitted
         if len(y)<needed:
             self.close(); raise AudioError("Insufficient drained audio; invalid model delay contract")

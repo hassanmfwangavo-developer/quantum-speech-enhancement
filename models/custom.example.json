@@ -1,0 +1,15 @@
+{
+  "name": "supplier-waveform-model",
+  "version": "replace-with-version",
+  "model_path": "custom.onnx",
+  "sample_rate": 16000,
+  "frame_size": 160,
+  "input_name": "audio",
+  "input_shape": [1, 160],
+  "output_name": "enhanced",
+  "output_shape": [1, 160],
+  "delay_samples": 0,
+  "states": [
+    {"input_name": "state_in", "output_name": "state_out", "shape": [1, 64]}
+  ]
+}

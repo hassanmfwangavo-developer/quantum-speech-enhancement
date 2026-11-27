@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 import subprocess
 import tempfile
+import wave
 import numpy as np
 from ..exceptions import ModelUnavailable
 from ..ingestion import write_wav, read_wav
@@ -32,7 +33,13 @@ class DeepFilterFile:
             files=list((root/"out").glob("*.wav"))
             if proc.returncode or len(files)!=1:
                 raise ModelUnavailable(f"DeepFilterNet failed ({proc.returncode}): {proc.stderr[-500:]}")
-            y=read_wav(files[0],PipelineConfig(strict=False,max_seconds=600,max_bytes=100_000_000)).samples
+            # Internal padded output may be slightly longer than the public
+            # duration limit; validate it against the bounded padded input.
+            with wave.open(str(files[0]),'rb') as wav:
+                if (wav.getframerate(),wav.getnchannels(),wav.getsampwidth())!=(48000,1,2) or wav.getnframes()>len(x)+1920:
+                    raise ModelUnavailable("Unexpected DeepFilterNet WAV format/size")
+                raw=wav.readframes(wav.getnframes())
+            y=np.frombuffer(raw,dtype='<i2').astype(np.float32)/32768
             if len(y)<len(x):
                 raise ModelUnavailable("DeepFilterNet output shorter than input after delay compensation")
             return y[:len(x)]

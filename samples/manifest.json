@@ -1,0 +1,63 @@
+{
+  "files": [
+    {
+      "path": "0_jackson_10.wav",
+      "source": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/recordings/0_jackson_10.wav",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Free Spoken Digit Dataset; Jackson; Jakobovski and contributors",
+      "language": "English",
+      "sample_rate": 8000,
+      "transcript": "zero",
+      "transcript_provenance": "digit label from filename, not independently reviewed verbatim annotation",
+      "classification": "public",
+      "split": "development (upstream train-split clip)",
+      "bytes": 10946,
+      "sha256": "d186e0a0702c926c1f562e9a7e90c8da54c71fbd0b305ed0e7bc009feb0d32a9"
+    },
+    {
+      "path": "1_jackson_10.wav",
+      "source": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/recordings/1_jackson_10.wav",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Free Spoken Digit Dataset; Jackson; Jakobovski and contributors",
+      "language": "English",
+      "sample_rate": 8000,
+      "transcript": "one",
+      "transcript_provenance": "digit label from filename, not independently reviewed verbatim annotation",
+      "classification": "public",
+      "split": "development (upstream train-split clip)",
+      "bytes": 9506,
+      "sha256": "2aedb361f345968a6db0510031ef8aedf617c8a6017ad579f6482c9ad15cf4cb"
+    },
+    {
+      "path": "2_jackson_10.wav",
+      "source": "https://raw.githubusercontent.com/Jakobovski/free-spoken-digit-dataset/v1.0.10/recordings/2_jackson_10.wav",
+      "license": "CC-BY-SA-4.0",
+      "attribution": "Free Spoken Digit Dataset; Jackson; Jakobovski and contributors",
+      "language": "English",
+      "sample_rate": 8000,
+      "transcript": "two",
+      "transcript_provenance": "digit label from filename, not independently reviewed verbatim annotation",
+      "classification": "public",
+      "split": "development (upstream train-split clip)",
+      "bytes": 8330,
+      "sha256": "225ae4803b93bbfcfc0e8dcb597b43858904c68fdeb58fb1cc975001cc918e76"
+    }
+  ],
+  "source_file_count": 3,
+  "development_only": true,
+  "simulation": {
+    "seed": 42,
+    "kind": "synthetic traffic-like shaped noise",
+    "requested_snr_db": 5,
+    "common_gain": 1.0,
+    "noise": "synthetic or caller-supplied; source must be declared"
+  },
+  "derivatives": {
+    "development_clean.wav": "three source clips concatenated with silence and common headroom scaling",
+    "development_noisy.wav": "5 dB synthetic noise mixture",
+    "development_rnnoise.wav": "RNNoise enhanced derivative",
+    "development_deepfilter.wav": "DeepFilterNet enhanced derivative"
+  },
+  "derivative_license": "CC-BY-SA-4.0",
+  "not_representative_of": "Swahili, code-switching, conversations or Quantum private data"
+}
