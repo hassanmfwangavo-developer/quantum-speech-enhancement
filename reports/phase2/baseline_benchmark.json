@@ -1,0 +1,58 @@
+{
+  "model": "rnnoise",
+  "model_metadata": {
+    "name": "rnnoise",
+    "version": "0.4.6",
+    "neural": true,
+    "sample_rate": 48000,
+    "frame_size": 480,
+    "algorithmic_delay_ms": 20.0,
+    "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+    "streaming": true
+  },
+  "audio_duration_seconds": 2.690625,
+  "repeats": 3,
+  "environment": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python": "3.11.9",
+    "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+    "logical_cpus": 12,
+    "affinity_verified": true,
+    "core": 0,
+    "thread_env": {
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "RAYON_NUM_THREADS": "1"
+    }
+  },
+  "file_processing_seconds_mean": 0.32289536667910096,
+  "real_time_factor": 0.12000756949745914,
+  "throughput_x": 8.332807706943624,
+  "stream_call": {
+    "mean_ms": 1.1697958025184494,
+    "min_ms": 0.14729995746165514,
+    "max_ms": 1.9737000111490488,
+    "median_ms": 1.133150013629347,
+    "p95_ms": 1.4174300245940683,
+    "p99_ms": 1.6426549933385104
+  },
+  "inference_frame_ms_mean": 0.8874569004782509,
+  "resampling_seconds_mean": 0.04558320038874323,
+  "latency_components": {
+    "frame_accumulation_max_ms": 10.0,
+    "model_delay_ms": 20.0,
+    "resampler_group_delay_ms": 2.5,
+    "fixed_signal_delay_ms": 22.5,
+    "worst_case_added_ms_excluding_compute": 32.5,
+    "status": "source-derived bound plus measured compute; device/network scheduling excluded",
+    "caller_chunk_duration_ms_max": 10.0
+  },
+  "added_latency_bound_with_p95_compute_ms": 33.91743002459407,
+  "latency_target": "Not achieved",
+  "throughput_target": "Achieved",
+  "sampled_rss_peak_bytes": 96862208,
+  "rss_note": "max sampled process RSS, not OS high-water mark; includes imports",
+  "cpu_process_percent": 98.94959868527266,
+  "method": "Warmup excluded; one-core affinity verified when supported; 10ms PCM calls, no sleeps; source-derived fixed delay plus measured compute. No device/network/load scheduling validation."
+}
