@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=65"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantum-speech-enhancement"
+version = "0.1.0"
+description = "Offline CPU telephone speech enhancement prototype"
+requires-python = ">=3.11,<3.13"
+dependencies = ["numpy==1.26.4", "scipy==1.14.1"]
+
+[project.optional-dependencies]
+api = ["fastapi==0.115.6", "uvicorn==0.34.0", "python-multipart==0.0.20"]
+test = ["pytest==8.3.4", "httpx==0.28.1", "psutil==6.1.1"]
+onnx = ["onnxruntime>=1.20,<2"]
+asr = ["faster-whisper>=1.1,<2"]
+
+[project.scripts]
+quantum-audio = "cli:main"
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[tool.setuptools.packages.find]
+include = ["audio_pipeline*", "api*", "evaluation*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = ["neural: actual neural inference using locally installed assets", "performance: short controlled performance checks", "mock: injected fake denoiser or runtime"]
