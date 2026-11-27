@@ -1,0 +1,123 @@
+"""One stateful session per caller. A session is synchronous, not thread safe."""
+from time import perf_counter
+import numpy as np
+from .config import PipelineConfig
+from .denoisers import create_denoiser
+from .denoisers.dsp_fallback import Passthrough
+from .exceptions import AudioError,ModelUnavailable,SessionClosed
+from .ingestion import pcm_to_float,float_to_pcm
+from .preprocessing import Preprocessor
+from .resampling import StreamingResampler
+
+
+class StreamingSession:
+    def __init__(self,config=None,factory=None):
+        self.config=config or PipelineConfig()
+        self.factory=factory or create_denoiser
+        self.reset()
+
+    def reset(self):
+        if hasattr(self,'engine'): self.engine.close()
+        self.warnings=[]; self.fallback=False
+        try:
+            self.engine=self.factory(self.config)
+        except ModelUnavailable as exc:
+            # DeepFilterNet must never quietly pretend to be a streaming engine.
+            if not self.config.fail_safe or self.config.model=='deepfilter': raise
+            self.engine=Passthrough(); self.fallback=True
+            self.warnings.append(f"NEURAL UNAVAILABLE: explicit passthrough fallback: {exc}")
+        self.pre=Preprocessor(self.config)
+        self.up=StreamingResampler(8000,self.engine.sample_rate)
+        self.down=StreamingResampler(self.engine.sample_rate,8000)
+        delay=(self.up.delay_seconds+self.down.delay_seconds)*8000+self.engine.delay_samples*8000/self.engine.sample_rate
+        if abs(delay-round(delay))>1e-6: raise AudioError("Total fixed delay must align to telephone samples")
+        self.alignment_samples=round(delay)
+        self.to_discard=self.alignment_samples
+        self.native=np.empty(0,np.float32)
+        self.dry_history=np.zeros(self.engine.delay_samples,np.float32)
+        self.received=0; self.emitted=0; self.closed=False
+        self.frame_count=0; self.inference_seconds=0.; self.frame_timings=[]
+        self.resampling_seconds=0.; self.processing_seconds=0.
+        return self
+
+    def _run(self,x):
+        start=perf_counter(); self.native=np.concatenate((self.native,self.up.process(x)))
+        self.resampling_seconds+=perf_counter()-start
+        outputs=[]; size=self.engine.frame_size
+        while len(self.native)>=size:
+            frame=self.native[:size]; self.native=self.native[size:]
+            # Delay the dry path by exactly the engine's waveform delay.
+            joined=np.concatenate((self.dry_history,frame))
+            dry=joined[:size].copy(); self.dry_history=joined[size:].copy()
+            start=perf_counter()
+            if self.fallback:
+                wet=dry
+            else:
+                try:
+                    wet=self.engine.process_frame(frame)
+                    if wet.shape!=frame.shape or not np.isfinite(wet).all():
+                        raise AudioError("Denoiser returned invalid samples")
+                except Exception as exc:
+                    if not self.config.fail_safe:
+                        self.close(); raise
+                    self.fallback=True; self.warnings.append(f"Runtime passthrough fallback: {type(exc).__name__}: {exc}")
+                    wet=dry
+            elapsed=perf_counter()-start; self.inference_seconds+=elapsed; self.frame_count+=1
+            # Bounded diagnostic history, not one item for every lifetime frame.
+            if len(self.frame_timings)<10000: self.frame_timings.append(elapsed*1000)
+            mix=self.config.wet*wet+(1-self.config.wet)*dry
+            start=perf_counter(); y=self.down.process(mix); self.resampling_seconds+=perf_counter()-start
+            if self.to_discard:
+                skip=min(self.to_discard,len(y)); y=y[skip:]; self.to_discard-=skip
+            outputs.append(np.clip(y,-1,32767/32768))
+        return np.concatenate(outputs) if outputs else np.empty(0,np.float32)
+
+    def process(self,pcm_chunk: bytes) -> bytes:
+        if self.closed: raise SessionClosed("Session is flushed/closed; call reset()")
+        if not isinstance(pcm_chunk,bytes): raise AudioError("Streaming requires little-endian int16 PCM bytes")
+        if len(pcm_chunk)%2: raise AudioError("Chunk splits an int16 sample")
+        n=len(pcm_chunk)//2
+        if n>self.config.max_chunk_samples: raise AudioError("Streaming chunk exceeds configured limit")
+        if self.received+n>int(self.config.max_seconds*8000): raise AudioError("Session exceeds configured duration limit; rotate caller session")
+        if not n: return b''
+        start=perf_counter(); x=pcm_to_float(pcm_chunk)
+        self.received+=n; y=self._run(self.pre.process(x)); self.emitted+=len(y)
+        self.processing_seconds+=perf_counter()-start
+        return float_to_pcm(y)
+
+    def flush(self) -> bytes:
+        if self.closed: return b''
+        if not self.received:
+            self.close(); return b''
+        start=perf_counter()
+        # Drain FIRs and model overlap/lookahead, padding only once at EOS.
+        frame_phone=int(np.ceil(self.engine.frame_size*8000/self.engine.sample_rate))
+        y=self._run(np.zeros(self.alignment_samples+2*frame_phone,np.float32))
+        needed=self.received-self.emitted
+        if len(y)<needed:
+            self.close(); raise AudioError("Insufficient drained audio; invalid model delay contract")
+        y=y[:needed]; self.emitted+=len(y)
+        self.processing_seconds+=perf_counter()-start
+        self.close()
+        return float_to_pcm(y)
+
+    def get_metadata(self):
+        model=self.engine.get_metadata(); frame_ms=1000*self.engine.frame_size/self.engine.sample_rate
+        fixed_ms=self.alignment_samples/8
+        return {"model":model,"input_samples":self.received,"output_samples":self.emitted,
+                "fallback":self.fallback,"warnings":self.warnings.copy(),"frames":self.frame_count,
+                "processing_seconds":self.processing_seconds,"inference_seconds":self.inference_seconds,
+                "resampling_seconds":self.resampling_seconds,"inference_ms_per_frame":1000*self.inference_seconds/max(1,self.frame_count),
+                "latency":{"frame_accumulation_max_ms":frame_ms,"model_delay_ms":model['algorithmic_delay_ms'],
+                  "resampler_group_delay_ms":1000*(self.up.delay_seconds+self.down.delay_seconds),
+                  "fixed_signal_delay_ms":fixed_ms,"worst_case_added_ms_excluding_compute":fixed_ms+frame_ms,
+                  "status":"source-derived bound plus measured compute; device/network scheduling excluded",
+                  "caller_chunk_duration_ms_max":self.config.max_chunk_samples/8},
+                "buffered_native_samples":len(self.native),"alignment_removed_samples":self.alignment_samples}
+
+    def close(self):
+        self.closed=True; self.engine.close()
+        self.native=np.empty(0,np.float32); self.dry_history=np.empty(0,np.float32)
+
+    def __enter__(self): return self
+    def __exit__(self,*args): self.close()

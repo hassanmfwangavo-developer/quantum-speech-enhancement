@@ -1,0 +1,38 @@
+"""Optional official Rust executable adapter: whole-file only, not streaming."""
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import numpy as np
+from ..exceptions import ModelUnavailable
+from ..ingestion import write_wav, read_wav
+from ..config import PipelineConfig
+
+
+class DeepFilterFile:
+    def __init__(self,path=None):
+        suffix=".exe" if os.name=="nt" else ""
+        self.path=Path(path or os.environ.get("QUANTUM_DEEPFILTER_BINARY",Path(__file__).resolve().parents[2]/"models"/("deep-filter"+suffix)))
+        if not self.path.is_file():
+            raise ModelUnavailable("Install official deep-filter 0.5.6 binary; see models/README.md")
+
+    def get_metadata(self):
+        return {"name":"deepfilter","version":"0.5.6","model":"embedded DeepFilterNet3", "neural":True,
+                "sample_rate":48000,"frame_size":480,"streaming":False,"algorithmic_delay_ms":30.0,
+                "algorithmic_delay_status":"derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"}
+
+    def process_audio(self,x):
+        with tempfile.TemporaryDirectory(prefix="quantum-df-") as temp:
+            # The official -D option removes 1440 leading samples without
+            # replacing the tail. Supply 4 hops of zero context before slicing.
+            root=Path(temp); write_wav(root/"input.wav",np.pad(x,(0,1920)),48000)
+            env=os.environ.copy(); env.update({"OMP_NUM_THREADS":"1","RAYON_NUM_THREADS":"1"})
+            proc=subprocess.run([str(self.path.resolve()),"-D","-o",str(root/"out"),str(root/"input.wav")],
+                                capture_output=True,text=True,timeout=120,env=env,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
+            files=list((root/"out").glob("*.wav"))
+            if proc.returncode or len(files)!=1:
+                raise ModelUnavailable(f"DeepFilterNet failed ({proc.returncode}): {proc.stderr[-500:]}")
+            y=read_wav(files[0],PipelineConfig(strict=False,max_seconds=600,max_bytes=100_000_000)).samples
+            if len(y)<len(x):
+                raise ModelUnavailable("DeepFilterNet output shorter than input after delay compensation")
+            return y[:len(x)]
