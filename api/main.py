@@ -18,9 +18,6 @@ from evaluation.audio_metrics import comparison_data
 from evaluation.benchmark import benchmark
 
 
-class PayloadTooLarge(Exception): pass
-
-
 class BodyLimit:
     def __init__(self,app,limit): self.app,self.limit=app,limit
     async def __call__(self,scope,receive,send):
@@ -31,16 +28,25 @@ class BodyLimit:
                 return await JSONResponse({'detail':'Request exceeds byte limit'},413)(scope,receive,send)
         except ValueError:
             return await JSONResponse({'detail':'Invalid Content-Length'},400)(scope,receive,send)
-        seen=0
-        async def limited_receive():
-            nonlocal seen
+        # Check the bounded body before invoking multipart parsing. Rejecting
+        # midway through a parser could strand its temporary upload spool.
+        body=bytearray()
+        while True:
             msg=await receive()
-            seen+=len(msg.get('body',b''))
-            if seen>self.limit: raise PayloadTooLarge()
-            return msg
-        try: await self.app(scope,limited_receive,send)
-        except PayloadTooLarge:
-            await JSONResponse({'detail':'Request exceeds byte limit'},413)(scope,receive,send)
+            if msg['type']=='http.disconnect': return
+            chunk=msg.get('body',b'')
+            if len(body)+len(chunk)>self.limit:
+                return await JSONResponse({'detail':'Request exceeds byte limit'},413)(scope,receive,send)
+            body.extend(chunk)
+            if not msg.get('more_body',False): break
+        delivered=False
+        async def bounded_receive():
+            nonlocal delivered
+            if not delivered:
+                delivered=True
+                return {'type':'http.request','body':bytes(body),'more_body':False}
+            return await receive()
+        await self.app(scope,bounded_receive,send)
 
 
 class ResultStore:

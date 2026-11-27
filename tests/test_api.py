@@ -34,3 +34,9 @@ def test_limits_and_storage_eviction():
     with TestClient(create_app(max_upload=128)) as client:
         assert client.post('/api/audio/inspect',files={'file':('x.wav',bytes(200))}).status_code==413
         assert client.post('/api/audio/inspect',content=bytes(70000),headers={'Content-Type':'application/octet-stream'}).status_code==413
+        # No Content-Length: enforce the cap while receiving multipart chunks.
+        def oversized():
+            yield b'--testboundary\r\nContent-Disposition: form-data; name="file"; filename="x.wav"\r\nContent-Type: audio/wav\r\n\r\n'
+            for _ in range(18): yield bytes(4096)
+            yield b'\r\n--testboundary--\r\n'
+        assert client.post('/api/audio/inspect',content=oversized(),headers={'Content-Type':'multipart/form-data; boundary=testboundary'}).status_code==413
