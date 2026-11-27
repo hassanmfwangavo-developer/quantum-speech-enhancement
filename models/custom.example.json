@@ -2,6 +2,8 @@
   "name": "supplier-waveform-model",
   "version": "replace-with-version",
   "model_path": "custom.onnx",
+  "model_type": "waveform",
+  "model_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
   "sample_rate": 16000,
   "frame_size": 160,
   "input_name": "audio",
