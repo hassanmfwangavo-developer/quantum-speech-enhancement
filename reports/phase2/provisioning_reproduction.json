@@ -1,0 +1,17 @@
+{
+  "wheel_sha256": "f34c07815581e110a84e820e7abf452578ad6d2d8af4b4178e2541d247e2d634",
+  "wheel_bytes": 13263771,
+  "fresh_local_destination": true,
+  "native": {
+    "provider": "pyrnnoise",
+    "provider_version": "0.4.6",
+    "filename": "rnnoise.dll",
+    "native_sha256": "2ed431c1e2924d7f8c0e2b785d8f3a55a84b9cdda649b0e7a82392636244ec1d",
+    "native_bytes": 14825472,
+    "provider_wheel_sha256": "f34c07815581e110a84e820e7abf452578ad6d2d8af4b4178e2541d247e2d634",
+    "provider_url": "https://files.pythonhosted.org/packages/e3/a0/d15da42873e1a8474c9147de59845345ba91e495e6a2f505dfd30d39cfde/pyrnnoise-0.4.6-py3-none-win_amd64.whl",
+    "model_weight_license": "Unclear upstream; local testing only, redistribution/adoption review blocked"
+  },
+  "actual_inference": true,
+  "provider_distribution_installed": false
+}
