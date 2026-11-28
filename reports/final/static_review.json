@@ -1,0 +1,13 @@
+{
+  "platform": "Windows; no accessible authorized Linux runtime",
+  "shell_source_review": "completed; script paths, quoting, offline behavior, trap/restoration and CPU controls inspected",
+  "bash_static_parser": "Attempted existing Git Bash; MSYS initialization returned access denied before parsing. Not passed. No system changes attempted.",
+  "linux_execution": "Pending startup server",
+  "demo_audio_vs_actual_http_sha256": {
+    "rnnoise": true,
+    "deepfilter": true
+  },
+  "new_python_syntax": "Parsed evaluation/scripts/handoff modules",
+  "handoff_json": "Parsed all",
+  "markdown_relative_links": "No missing local targets in new handoff/final reports and README"
+}

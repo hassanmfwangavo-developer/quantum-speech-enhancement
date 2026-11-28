@@ -1,0 +1,8 @@
+{
+  "status": "Template only; no human review performed",
+  "model_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "fixture_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "consented_or_licensed": false,
+  "speech_preserved": false,
+  "instructions": "Listen to actual clean/noisy and enhanced speech, including soft speech and words/details. Store reviewer identity and detailed notes privately. Do not assert approval without that review."
+}

@@ -1,0 +1,12 @@
+{
+  "latest_full_regression": {
+    "tests": "106",
+    "failures": "0",
+    "errors": "0",
+    "skipped": "0",
+    "time": "6.245"
+  },
+  "changed_after_previous_smoke": "Supplier acceptance explicitly requires startup license approval; preflight remains non-acceptance. Full suite passed again. Pipeline/HTTP implementation and benchmark code paths unchanged.",
+  "prior_smoke_evidence": "verification.json and regression.txt retain their own earlier run; actual HTTP in handoff/frontend/verified",
+  "private_host_identifier": "Removed irrelevant JUnit hostname attribute from exported generated XML; test outcomes/assertions unchanged"
+}

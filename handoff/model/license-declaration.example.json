@@ -1,0 +1,13 @@
+{
+  "model_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "model_version": "REPLACE_WITH_IMMUTABLE_VERSION",
+  "weight_license": "Pending",
+  "code_license": "Pending",
+  "weight_source_url": "https://REPLACE_WITH_AUTHORITATIVE_SOURCE",
+  "training_data_rights": "Pending",
+  "binary_redistribution_rights": false,
+  "commercial_use_rights": false,
+  "supplier_reviewed": false,
+  "startup_approved": false,
+  "startup_legal_review": "Pending; declaration alone is not license evidence"
+}

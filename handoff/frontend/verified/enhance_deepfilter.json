@@ -1,0 +1,39 @@
+{
+  "id": "d84f5679-23d1-4f9b-a017-4fe89f16a269",
+  "audio_url": "/api/audio/result/d84f5679-23d1-4f9b-a017-4fe89f16a269",
+  "metrics_url": "/api/audio/metrics/d84f5679-23d1-4f9b-a017-4fe89f16a269",
+  "metadata": {
+    "model": {
+      "name": "deepfilter",
+      "version": "0.5.6",
+      "model": "embedded DeepFilterNet3",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "streaming": false,
+      "algorithmic_delay_ms": 30.0,
+      "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+    },
+    "fallback": false,
+    "warnings": [],
+    "inference_seconds": 0.62038100004429,
+    "latency": {
+      "status": "file subprocess time includes launch, model load, resampling and I/O; streaming unavailable",
+      "worst_case_added_ms_excluding_compute": null
+    },
+    "status": "ok",
+    "input_sample_rate": 8000,
+    "output_sample_rate": 8000,
+    "input_samples": 21525,
+    "output_samples": 21525,
+    "duration_seconds": 2.690625,
+    "processing_seconds": 0.6225520000443794,
+    "real_time_factor": 0.23137821139860792,
+    "throughput_x": 4.321928127784017,
+    "output_channels": 1,
+    "output_bit_depth": 16,
+    "output_path": null,
+    "timing_status": "measured wall clock; initialization included"
+  },
+  "contract_version": "1.1"
+}

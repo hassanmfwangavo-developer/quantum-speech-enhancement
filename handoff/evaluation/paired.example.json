@@ -1,0 +1,10 @@
+{
+  "purpose": "official_evaluation",
+  "engine_artifact_sha256": "REPLACE_WITH_ACTUAL_REVIEWED_ENGINE_SHA256",
+  "frozen_config": {"model": "rnnoise", "wet": 0.8, "highpass_hz": 40.0, "gain_db": 0.0},
+  "private_freeze_record": {"commit": "fill privately", "ASR_version_settings": "fill privately", "dataset_locked": false},
+  "records": [
+    {"clean_audio": "audio/clip001_clean.wav", "noisy_audio": "audio/clip001_noisy.wav", "reference": "",
+     "transcript_verified": false, "hypotheses": {}, "key_details": {}, "raw_details": {}, "enhanced_details": {}}
+  ]
+}

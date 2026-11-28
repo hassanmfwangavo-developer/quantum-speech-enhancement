@@ -4,7 +4,15 @@ Real-Time AI-Based Speech Enhancement System for Telephone Voice Applications ·
 
 Telephone noise, low-volume callers and network artifacts can damage downstream recognition. This offline CPU prototype cleans 8 kHz mono PCM16 audio before the existing ASR, without generating replacement speech. Swahili/English/code-switch preservation and official recognition improvement remain objectives requiring independent data.
 
-## Phase 2 result
+## Final Phase3 delivery
+
+**106tests passed,0failed/errors/skipped.** Actual RNNoise streaming andDeepFilterNet3file inference remain verified. Final one-core file**7.562x**,stream**7.650x**; controlled10ms maximum**35.673ms**,paced10ms maximum**46.097ms**. **Strict30ms is not achieved; finite5x throughput is achieved.** Defaults/FIR/model architecture unchanged; no speed gain is inferred solely from run-to-run variation.
+
+New: consented recording importer, frozen paired evaluator with aggregateJSON/CSV/Markdown, supplier acceptance gate, explicitCLIwetmix, patched compatibleAPIdependencies and verified team handoffs. Start at [final implementation report](FINAL_IMPLEMENTATION_REPORT.md), [master handoff](handoff/README.md), [acceptance](reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](reports/FINAL_BENCHMARK_REPORT.md) and [presentation guide](docs/DEVELOPER_PRESENTATION_GUIDE.md).
+
+Representative multilingual/soft-speech WER, official startup evaluation, actual supplierONNX/ASR, Linux execution and RNNoiseweight rights remain external gates. APIcontract1.1/service0.2.0 is preserved. See exact owner/actions in the acceptance report.
+
+## Historical Phase 2 result
 
 **91 tests passed; no failures/errors/skips.** Both RNNoise streaming and DeepFilterNet3 file inference still run. The paired one-core run measured file throughput **6.90x → 7.46x** and sustained streaming **6.71x → 7.82x**. Resampling alone measured about 2x faster with unchanged FIR design/length and float32 rounding. Results vary by environment; earlier intermediate-run results are retained.
 
@@ -61,8 +69,8 @@ Each caller needs a separate session; do not share one concurrently or reset per
 .venv\Scripts\python.exe cli.py simulate --input samples/0_jackson_10.wav --output outputs/noisy.wav --noise traffic --snr 5 --seed 42 --codec alaw --bandlimit
 .venv\Scripts\python.exe cli.py evaluate --input samples/phase2_rnnoise.wav --reference samples/development_clean.wav
 .venv\Scripts\python.exe cli.py wer --pairs <PRIVATE_PAIRED_HYPOTHESES_JSON>
-.venv\Scripts\python.exe cli.py benchmark --input samples/development_noisy.wav --model rnnoise --report reports/phase2/local_benchmark
-.venv\Scripts\python.exe scripts/phase2_benchmark.py
+.venv\Scripts\python.exe cli.py benchmark --input samples/development_noisy.wav --model rnnoise --report work/local_benchmark
+.venv\Scripts\python.exe scripts/final_benchmark.py
 ```
 
 `--convert` on inspect/validate/enhance/batch enables the documented PCM conversion. Noise traffic/crowd/wind approximations are synthetic; G.711 A/μ-law, low level, bandwidth and basic packet-loss simulation are implemented. No full datasets or ASR models are downloaded automatically.

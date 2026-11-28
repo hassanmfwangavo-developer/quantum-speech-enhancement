@@ -23,3 +23,8 @@ DeepFilterNet's official Windows executable hash remains `75e11fa16445f560cb6b02
 * Current RNNoise retains actual working stateful CPU inference; DeepFilterNet retains actual file inference. A lower-latency candidate requires an explicitly licensed artifact, compatible native/CPU runtime, known delay/state contract and the same causal/quality tests before replacement. Faster frame computation cannot remove model lookahead.
 
 The team should obtain a model-specific rights/provenance statement from the relevant owner before adoption, or choose an artifact with an explicit compatible weight license. No external message, issue comment, source/model upload or remote Git action was performed. Project source-license selection remains Quantum/project-owner work.
+
+
+## Final Phase3 handoff
+
+Current implementation/evidence supersedes historical counts/timings above: [final implementation](../FINAL_IMPLEMENTATION_REPORT.md), [acceptance](../reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](../reports/FINAL_BENCHMARK_REPORT.md), [team handoff](../handoff/README.md). Final suite106passed,0failures/errors/skips; actualHTTP and both neural engines verified. Strict30ms not achieved; representative/official WER, actual supplier model/ASR and Linux execution pending. RNNoiseweight rights remain unresolved. [Final investigation](../reports/final/LATENCY_AND_LICENSING.md) and [dependency/security review](../reports/final/SECURITY_AND_DEPENDENCIES.md) record current primary-source checks, patchedAPIdependencies and exact limitations. Use the new handoff paired evaluator for JSON/CSV/Markdown; the legacy JSON-list evaluator remains compatible.

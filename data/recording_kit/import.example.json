@@ -1,0 +1,6 @@
+{
+  "purpose": "development",
+  "status": "Template only; fill actual consent, recording and human transcript review",
+  "records": [{"id": "sw_s01_normal_001", "audio": "audio/sw/sw_s01_normal_001.wav", "language": "sw",
+               "reference": "", "transcript_verified": false, "consent": false, "split": "development"}]
+}

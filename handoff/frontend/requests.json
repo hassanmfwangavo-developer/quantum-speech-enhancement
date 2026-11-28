@@ -1,0 +1,9 @@
+{
+  "base_url": "http://127.0.0.1:8000",
+  "multipart_field": "file",
+  "enhance": {"method": "POST", "path": "/api/audio/enhance?model=rnnoise&wet=0.8", "file_reference": "../../samples/development_noisy.wav"},
+  "inspect": {"method": "POST", "path": "/api/audio/inspect", "file_reference": "../../samples/development_noisy.wav"},
+  "benchmark": {"method": "POST", "path": "/api/audio/benchmark?model=rnnoise", "file_reference": "../../samples/development_noisy.wav"},
+  "result": {"method": "GET", "path": "use returned audio_url"},
+  "metrics": {"method": "GET", "path": "use returned metrics_url"}
+}

@@ -1,0 +1,159 @@
+{
+  "regression": {
+    "tests": 106,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 106
+  },
+  "pip_check": "No broken requirements found.",
+  "cli": [
+    {
+      "arguments": [
+        "--help"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "inspect",
+        "--input",
+        "samples/development_noisy.wav"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "validate",
+        "--input",
+        "samples/development_noisy.wav"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "models"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "enhance",
+        "--input",
+        "samples/development_noisy.wav",
+        "--output",
+        "work/final-verification/rnnoise.wav",
+        "--model",
+        "rnnoise"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "enhance",
+        "--input",
+        "samples/development_noisy.wav",
+        "--output",
+        "work/final-verification/deepfilter.wav",
+        "--model",
+        "deepfilter",
+        "--wet",
+        ".5"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "batch",
+        "--input",
+        "samples",
+        "--output",
+        "work/final-verification/batch",
+        "--model",
+        "passthrough"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "simulate",
+        "--input",
+        "samples/0_jackson_10.wav",
+        "--output",
+        "work/final-verification/sim.wav",
+        "--noise",
+        "pink",
+        "--snr",
+        "3",
+        "--codec",
+        "ulaw",
+        "--loss",
+        ".01"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "evaluate",
+        "--input",
+        "samples/phase2_rnnoise.wav",
+        "--reference",
+        "samples/development_clean.wav"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "benchmark",
+        "--input",
+        "samples/0_jackson_10.wav",
+        "--model",
+        "passthrough",
+        "--report",
+        "work/final-verification/cli-benchmark",
+        "--repeats",
+        "1"
+      ],
+      "exit_code": 0
+    },
+    {
+      "arguments": [
+        "wer",
+        "--pairs",
+        "work/final-verification/pairs.json"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "output_wavs": [
+    {
+      "file": "rnnoise.wav",
+      "sample_count": 21525,
+      "format": "8000Hz mono PCM16",
+      "sha256": "890176dc506c07cb9825c627723a6c2d137f4e0d398e00eb0df7fc5638c46ed6"
+    },
+    {
+      "file": "deepfilter.wav",
+      "sample_count": 21525,
+      "format": "8000Hz mono PCM16",
+      "sha256": "3f23bad9e20608f864f255c8a461cfe9f10f017ffae4d1aca9635277004f4d58"
+    }
+  ],
+  "offline_neural": [
+    {
+      "engine": "rnnoise",
+      "samples": 21525,
+      "fallback": false,
+      "neural": true
+    },
+    {
+      "engine": "deepfilter",
+      "samples": 21525,
+      "fallback": false,
+      "neural": true
+    }
+  ],
+  "offline_scope": "Python socket.connect and urllib.urlopen denied during real RNNoise/DeepFilterNet processing; no OS-level network sandbox of native libraries claimed",
+  "legacy_evaluator": "Executed on synthetic unit text only, not actual ASR or official WER",
+  "onnx_asr_multilingual_linux": "Actual inference/data/platform verification pending; not counted as skipped applicable tests"
+}

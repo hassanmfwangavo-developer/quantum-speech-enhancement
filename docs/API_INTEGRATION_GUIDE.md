@@ -45,3 +45,8 @@ Waveforms are <=400 min/max envelope bins, not playable PCM. Spectrograms are fr
 Default CORS permits only `http://localhost:5173` and `http://127.0.0.1:5173`; `QUANTUM_CORS_ORIGINS` accepts explicit comma-separated origins and rejects wildcard. Scripts bind localhost with one worker. Contract fixture `reports/phase2/api_response.example.json` has a clearly mocked ID/URLs and recorded public-fixture metadata; it is not a live stored result. Hassani can begin local frontend integration now, with readiness/fallback/error handling; production deployment remains a separate authorized task.
 
 RNNoise metadata `version=0.4.6` identifies the verified native-provider release for compatibility; it is not an attested trained-weight version. Use the pinned binary hash for this implementation identity and retain the separate unresolved trained-model provenance/license status.
+
+
+## Final Phase3 handoff
+
+Current implementation/evidence supersedes historical counts/timings above: [final implementation](../FINAL_IMPLEMENTATION_REPORT.md), [acceptance](../reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](../reports/FINAL_BENCHMARK_REPORT.md), [team handoff](../handoff/README.md). Final suite106passed,0failures/errors/skips; actualHTTP and both neural engines verified. Strict30ms not achieved; representative/official WER, actual supplier model/ASR and Linux execution pending. RNNoiseweight rights remain unresolved. [Final investigation](../reports/final/LATENCY_AND_LICENSING.md) and [dependency/security review](../reports/final/SECURITY_AND_DEPENDENCIES.md) record current primary-source checks, patchedAPIdependencies and exact limitations. Use the new handoff paired evaluator for JSON/CSV/Markdown; the legacy JSON-list evaluator remains compatible.

@@ -142,3 +142,4 @@ def test_supplier_preflight_does_not_claim_dummy_artifact_inference(tmp_path):
     vectors = save(tmp_path / "vectors.json", {"model_sha256": digest, "input_frames": [[0]*4, [.1]*4], "expected_output_frames": [[0]*4, [0]*4]})
     report = accept(manifest, license_path, vectors, preflight=True)
     assert report["accepted"] is False and report["runtime"] == "Pending" and "Preflight only" in report["status"]
+    assert report["startup_license_approval"] is False

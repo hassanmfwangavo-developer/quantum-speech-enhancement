@@ -1,0 +1,16 @@
+{
+  "detail": [
+    {
+      "type": "literal_error",
+      "loc": [
+        "query",
+        "model"
+      ],
+      "msg": "Input should be 'auto', 'rnnoise', 'deepfilter', 'passthrough' or 'dsp'",
+      "input": "unknown",
+      "ctx": {
+        "expected": "'auto', 'rnnoise', 'deepfilter', 'passthrough' or 'dsp'"
+      }
+    }
+  ]
+}

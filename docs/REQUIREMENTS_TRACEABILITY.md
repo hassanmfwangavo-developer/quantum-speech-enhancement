@@ -22,3 +22,8 @@
 | P2 Linux | updated pinned provisioner/setup/deployment guide | Linux wheel-member range inspection only | actual Linux execution pending; WSL inventory inaccessible |
 | Official WER / clean safety / key details | private aggregate evaluator | scoring-unit/fixture checks only | all official targets pending startup data, ASR, labels and Wilson acceptance |
 | History/privacy | original ancestors, local incremental commits, ignored assets/data | Git ancestor/status/remotes/archive/bundle checks | no remote/push; final commit/hash/count in Phase 2 delivery manifest |
+
+
+## Final Phase3 handoff
+
+Current implementation/evidence supersedes historical counts/timings above: [final implementation](../FINAL_IMPLEMENTATION_REPORT.md), [acceptance](../reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](../reports/FINAL_BENCHMARK_REPORT.md), [team handoff](../handoff/README.md). Final suite106passed,0failures/errors/skips; actualHTTP and both neural engines verified. Strict30ms not achieved; representative/official WER, actual supplier model/ASR and Linux execution pending. RNNoiseweight rights remain unresolved. [Final investigation](../reports/final/LATENCY_AND_LICENSING.md) and [dependency/security review](../reports/final/SECURITY_AND_DEPENDENCIES.md) record current primary-source checks, patchedAPIdependencies and exact limitations. Use the new handoff paired evaluator for JSON/CSV/Markdown; the legacy JSON-list evaluator remains compatible.

@@ -27,3 +27,19 @@ Copy `transcripts.example.csv` and `manifest.example.json` into the ignored fold
 Quantum Intelligence's official 50–200 clips belong to a different, locked independent evaluation set on its authorized infrastructure. Never move them into this development kit or use them for training, fine-tuning, augmentation, optimization, model selection or repeated tuning. No such recordings were accessed during Phase 2.
 
 Multilingual preservation, clean-speech WER and startup recognition targets remain pending. Once suitable authorized data and local ASR/hypotheses exist, use the private aggregate evaluator from `docs/TESTING_GUIDE.md`. Signal scores or a tiny prompt set alone cannot establish language safety.
+
+## Final collection and import procedure
+
+File naming: `<language>_<anonymous-speaker>_<normal|soft>_<slow|normal|fast>_<take>.wav`, for example `sw_s01_soft_slow_001.wav`. No real names, phone numbers or customer IDs in paths. Use the existing invented prompt sheet; add fictional digits/amounts/places where needed, and have a fluent reviewer check natural code switching. Record5–12s at a consistent mouth distance without clipping; retain the recorder's original PCM file. Do not auto-normalize quiet speech into loud speech before testing preservation.
+
+Clean/noisy procedure: first record quiet clean speech with consent. To create **sample-aligned** noisy development audio, add separately licensed/consented environmental noise to that same waveform and record noise level/seed/provenance. A second spoken take in a noisy room is an unpaired recording; it cannot be used as an aligned clean reference for SNR/SI-SDR. Capture actual soft speaking and different rates separately. Do not record bystanders or replay private calls. Do not replace the real transcript with the prompt if the speaker deviated.
+
+Keep originals, original recorder metadata, private consent records, actual listened-to transcripts and fixed development splits. Copy `metadata.example.csv` and `import.example.json` into ignored `data/local_development/`; fill every record, set consent/verification true only after real permission and listening. The older descriptive `manifest.example.json` documents collection fields; `import.example.json` is the executable importer schema.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/import_recordings.py --manifest data/local_development/import.json --destination data/local_development/imported --confirm-authorized
+```
+
+Supported conversion: integerPCM8/16/24/32 WAV, mono/stereo,8/16/48kHz, <=60s and <=8MB per file. The importer downmixes/resamples and writes mono8kPCM16. It preserves a byte-identical original, source/output hashes, actual transcript and validation metadata per accepted ID; it never overwrites an existing record. Reports use row numbers/counts without transcripts/paths. Malformed, escaping, unconsented, unverified or official-split records are rejected. An exit code2 means rejected records or an invalid manifest; review the private report. Originals are untouched. Files and reports stay ignored and local.
+
+After import, freeze a representative selection and compare original, RNNoise and DeepFilterNet outputs at identical settings. Review normal/soft and Sw/en/mixed speech independently, including actual important details. Use real reference transcripts and the paired evaluator when hypotheses exist. Do not choose settings from the locked official set. Representative multilingual preservation and WER remain pending until this collection actually exists.

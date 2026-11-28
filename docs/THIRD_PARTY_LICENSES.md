@@ -7,3 +7,8 @@ RNNoise library code is BSD-3-Clause; pyrnnoise provider packaging is Apache-2.0
 DeepFilterNet upstream explicitly dual-licenses code and weights MIT/Apache-2.0. The official executable is obtained separately; deployment must retain applicable notices for it and its runtime dependencies. FSDD source speech/modified audio derivatives are CC BY-SA 4.0, attributed to Free Spoken Digit Dataset v1.0.10, Jackson, Jakobovski and contributors. See the original and Phase 2 sample manifests. Invented recording prompts are not authentic source recordings or reference transcripts.
 
 No ONNX/ASR model was obtained and no future teammate artifact is assigned a license on its owner's behalf. Project application source licensing remains the project owner's decision. This delivery does not grant rights to private customer data or unresolved pretrained weights.
+
+
+## Final Phase3 handoff
+
+Current implementation/evidence supersedes historical counts/timings above: [final implementation](../FINAL_IMPLEMENTATION_REPORT.md), [acceptance](../reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](../reports/FINAL_BENCHMARK_REPORT.md), [team handoff](../handoff/README.md). Final suite106passed,0failures/errors/skips; actualHTTP and both neural engines verified. Strict30ms not achieved; representative/official WER, actual supplier model/ASR and Linux execution pending. RNNoiseweight rights remain unresolved. [Final investigation](../reports/final/LATENCY_AND_LICENSING.md) and [dependency/security review](../reports/final/SECURITY_AND_DEPENDENCIES.md) record current primary-source checks, patchedAPIdependencies and exact limitations. Use the new handoff paired evaluator for JSON/CSV/Markdown; the legacy JSON-list evaluator remains compatible.

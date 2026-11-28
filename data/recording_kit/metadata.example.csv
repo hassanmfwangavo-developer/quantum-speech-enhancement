@@ -1,0 +1,2 @@
+recording_id,anonymous_speaker_id,language,condition,speaking_rate,source_sample_rate,channels,bit_depth,device,room,noise_source,clean_pair_id,consent_record_id,permission_scope,recorded_date,transcript_reviewer,sha256,split
+,,,,,,,,,,,,,,,,,,development

@@ -1,0 +1,8 @@
+{
+  "status": "Template only; supplier must provide real model-bound sequential vectors",
+  "model_sha256": "REPLACE_WITH_ACTUAL_SHA256",
+  "absolute_tolerance": 0.00001,
+  "input_frames": [],
+  "expected_output_frames": [],
+  "instructions": "Provide 2..32 complete native waveform frames including nonzero recurrent-state evolution; no placeholder output vectors"
+}

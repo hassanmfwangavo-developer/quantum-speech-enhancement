@@ -46,6 +46,7 @@ def accept(manifest, license_path, vectors_path, *, preflight=False, speech_path
         raise AudioError("Need 2..32 finite normalized frames with same-size expected outputs and tolerance <=0.001")
     result = {"model_sha256": spec["model_sha256"], "model_version": spec["version"], "manifest_integrity": "Verified",
               "license_declaration": "Supplier declaration validated; startup must review source evidence independently",
+              "startup_license_approval": license_spec.get("startup_approved") is True,
               "runtime": "Pending", "latency": "Pending", "speech_preservation": "Pending", "accepted": False}
     if preflight:
         return {**result, "status": "Preflight only; actual model inference and acceptance pending"}
@@ -91,7 +92,7 @@ def accept(manifest, license_path, vectors_path, *, preflight=False, speech_path
                        "file_throughput_x": throughput, "cpu_affinity": process.cpu_affinity(),
                        "latency": "Achieved on finite <=10ms caller runs" if valid else "Not achieved or unverified",
                        "speech_preservation": "Human review supplied for this fixture only; representative multilingual/official evaluation still required",
-                       "accepted": valid and throughput >= 5 and rss <= 512_000_000,
+                       "accepted": valid and throughput >= 5 and rss <= 512_000_000 and license_spec.get("startup_approved") is True,
                        "status": "Finite supplier acceptance only; startup license and official evaluation gates remain independent"})
         return result
     finally:

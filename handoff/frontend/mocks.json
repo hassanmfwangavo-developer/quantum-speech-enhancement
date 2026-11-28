@@ -1,0 +1,9 @@
+{
+  "classification": "MOCK CONTRACT EXAMPLES ONLY; not captured live responses",
+  "upload_timeout": {"status": 408, "body": {"detail": "Upload deadline exceeded"}},
+  "processing_timeout": {"status": 504, "body": {"detail": "Processing deadline exceeded"}},
+  "disconnected": {"status": 499, "body": {"detail": "Caller disconnected; processing cancellation requested"}},
+  "model_unavailable": {"status": 503, "body": {"detail": "Required local model asset is unavailable"}},
+  "expired_result": {"status": 404, "body": {"detail": "Result expired or unknown"}},
+  "fallback_metadata_fragment": {"status": "fallback", "fallback": true, "model": {"name": "passthrough", "neural": false}, "warnings": ["Illustrative missing-neural fallback; actual warning text varies"]}
+}

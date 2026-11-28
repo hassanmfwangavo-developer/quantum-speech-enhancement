@@ -1,0 +1,116 @@
+{
+  "transport": "Actual localhost HTTP to Uvicorn; no TestClient or injected engine",
+  "events": [
+    {
+      "case": "health",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "models",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "inspect",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "enhance_rnnoise",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "metrics_rnnoise",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "enhance_deepfilter",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "metrics_deepfilter",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "benchmark",
+      "status": 200,
+      "expected": 200,
+      "verified": true
+    },
+    {
+      "case": "error_unknown_result",
+      "status": 404,
+      "expected": 404,
+      "verified": true
+    },
+    {
+      "case": "error_malformed_wav",
+      "status": 422,
+      "expected": 422,
+      "verified": true
+    },
+    {
+      "case": "error_model",
+      "status": 422,
+      "expected": 422,
+      "verified": true
+    },
+    {
+      "case": "error_wet",
+      "status": 422,
+      "expected": 422,
+      "verified": true
+    },
+    {
+      "case": "error_size",
+      "status": 413,
+      "expected": 413,
+      "verified": true
+    },
+    {
+      "case": "error_busy",
+      "status": 429,
+      "expected": 429,
+      "verified": true
+    }
+  ],
+  "outputs": [
+    {
+      "engine": "rnnoise",
+      "samples": 21525,
+      "bytes": 43094,
+      "sha256": "890176dc506c07cb9825c627723a6c2d137f4e0d398e00eb0df7fc5638c46ed6",
+      "format": "8000 Hz mono PCM16 WAV"
+    },
+    {
+      "engine": "deepfilter",
+      "samples": 21525,
+      "bytes": 43094,
+      "sha256": "a83734dd7fbcbddaf2b392773f777ea30dd106fc22309b9e03f9d0bb76a2975e",
+      "format": "8000 Hz mono PCM16 WAV"
+    }
+  ],
+  "cors_allowed_and_denied_verified": true,
+  "parallel_statuses": [
+    429,
+    200,
+    429,
+    429
+  ],
+  "timeouts_expiration_cancellation_fallback": "Deterministic contract tests and separately marked mocks; not forced on the real default server",
+  "sample": "CC BY-SA 4.0 FSDD English digit derivative; no private/official data",
+  "api_version": "0.2.0",
+  "contract_version": "1.1"
+}
