@@ -19,6 +19,7 @@ def main(argv=None):
         cmd=commands.add_parser(name); cmd.add_argument('--input',required=True)
         if name in ('enhance','batch','simulate'): cmd.add_argument('--output',required=True)
         if name in ('enhance','batch','benchmark'): cmd.add_argument('--model',default='auto' if name!='benchmark' else 'rnnoise')
+        if name in ('enhance','batch'): cmd.add_argument('--wet',type=float,default=.8,help='Neural mix, 0..1; lower retains more original noise and speech')
         if name in ('inspect','validate','enhance','batch'): cmd.add_argument('--convert',action='store_true')
         if name=='simulate':
             cmd.add_argument('--noise',choices=['white','pink','wind','traffic','crowd'],default='traffic')
@@ -34,7 +35,7 @@ def main(argv=None):
         if args.command=='models': output={'models':model_inventory()}
         elif args.command=='wer': output=paired_wer(json.loads(Path(args.pairs).read_text(encoding='utf-8')))
         elif args.command in ('enhance','batch'):
-            cfg=PipelineConfig(model=args.model,strict=not args.convert)
+            cfg=PipelineConfig(model=args.model,strict=not args.convert,wet=args.wet)
             if args.command=='enhance': output=AudioPipeline(cfg).process_file(args.input,args.output).metadata
             else:
                 files=sorted(Path(args.input).glob('*.wav'))

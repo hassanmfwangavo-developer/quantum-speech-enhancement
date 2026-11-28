@@ -79,8 +79,8 @@ class RNNoiseDenoiser(Denoiser):
         return self
 
     def process_frame(self, frame):
-        if not self.state or np.shape(frame)!=(480,):
-            raise AudioError("RNNoise requires an open state and exactly 480 samples")
+        if not self.state or np.shape(frame)!=(480,) or not np.isfinite(frame).all() or np.any(np.abs(frame)>4):
+            raise AudioError("RNNoise requires an open state and 480 finite normalized samples (FIR overshoot bounded to 4)")
         np.multiply(frame,32768,out=self._input)
         self.last_vad=float(self.lib.rnnoise_process_frame(self.state,self._output_ptr,self._input_ptr))
         return self._output/32768
