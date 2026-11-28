@@ -5,7 +5,8 @@ fast offline loop happens to run. Measured service time is serialized onto that
 timeline. Optional real-time mode also includes observed scheduling lateness.
 """
 from dataclasses import replace
-from time import perf_counter, sleep
+from time import perf_counter_ns, sleep
+import gc
 import numpy as np
 from scipy.signal import correlate, correlation_lags
 from audio_pipeline import PipelineConfig
@@ -48,55 +49,89 @@ def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=Fals
     chunk_samples = round(chunk_ms * 8)
     cfg = replace(cfg, max_chunk_samples=max(cfg.max_chunk_samples, chunk_samples))
     raw = float_to_pcm(samples)
-    events, outputs, live_capture, live_chunk = [], [], [], []
-    all_capture = []
-    finish_ms = 0.0
-    emitted = 0
-    origin = perf_counter()
+    events, outputs, arrivals = [], [], []
+    emitted = virtual_finish = 0
+    gc_events = []; gc_started = {}
+    origin = perf_counter_ns()
 
-    def record(output, ready_ms, elapsed_ms, flush=False):
-        nonlocal finish_ms, emitted
-        if realtime:
-            finish_ms = (perf_counter() - origin) * 1000
-        else:
-            finish_ms = max(ready_ms, finish_ms) + elapsed_ms
-        count = len(output) // 2
-        first = emitted
-        indices = np.arange(first, first + count)
-        capture_ms = (indices + 1) / 8
-        # Original source chunk becoming available, distinct from capture time.
-        source_chunk_ms = np.minimum(np.ceil((indices + 1) / chunk_samples) * chunk_samples, len(samples)) / 8
-        capture_delays = finish_ms - capture_ms
-        all_capture.extend(capture_delays.tolist())
-        if not flush:
-            live_capture.extend(capture_delays.tolist())
-            live_chunk.extend((finish_ms - source_chunk_ms).tolist())
-        events.append({"input_ready_ms": ready_ms, "output_available_ms": finish_ms,
-                       "processing_ms": elapsed_ms, "source_output_start_sample": first,
-                       "output_samples": count, "flush": flush})
-        outputs.append(output)
-        emitted += count
+    def observe_gc(phase, info):
+        generation = info['generation']; now = perf_counter_ns()
+        if phase == 'start': gc_started[generation] = now
+        elif generation in gc_started and len(gc_events) < 100:
+            began = gc_started.pop(generation)
+            gc_events.append({'generation': generation, 'start_relative_ns': began-origin, 'duration_ns': now-began})
 
-    initialization_started=perf_counter()
-    with (session_factory(cfg) if session_factory else StreamingSession(cfg, factory=factory)) as session:
-        initialization_ms=(perf_counter()-initialization_started)*1000
-        origin=perf_counter()
-        for start in range(0, len(samples), chunk_samples):
-            if control:control.check()
-            end = min(start + chunk_samples, len(samples))
-            ready_ms = end / 8
-            if realtime:
-                wait = origin + ready_ms / 1000 - perf_counter()
-                if wait > 0:
-                    sleep(wait)
-            begin = perf_counter()
-            out = session.process(raw[start * 2:end * 2])
-            record(out, ready_ms, (perf_counter() - begin) * 1000)
-        begin = perf_counter()
-        if control:control.check()
-        out = session.flush()
-        record(out, len(samples) / 8, (perf_counter() - begin) * 1000, flush=True)
-        metadata = session.get_metadata()
+    def totals(session):
+        return (getattr(session, 'inference_seconds', 0.), getattr(session, 'resampling_seconds', 0.))
+
+    def record(session, output, end, began, returned, before, *, flush=False, sleep_requested=0, sleep_return=None, backlog=0, harness=0):
+        nonlocal emitted, virtual_finish
+        duration = returned-began; ready = end*125_000
+        available = returned-origin if realtime else max(ready, virtual_finish)+duration
+        actual_arrival = began-origin if realtime else max(ready, virtual_finish)
+        virtual_finish = available
+        after = totals(session)
+        inference = max(0., (after[0]-before[0])*1000)
+        resampling = max(0., (after[1]-before[1])*1000)
+        count = len(output)//2
+        events.append({'input_ready_ms': ready/1e6, 'output_available_ms': available/1e6,
+                       'processing_ms': duration/1e6, 'source_output_start_sample': emitted,
+                       'output_samples': count, 'flush': flush,
+                       'intended_arrival_relative_ns': ready, 'actual_arrival_relative_ns': actual_arrival,
+                       'return_relative_ns': available, 'processing_duration_ns': duration,
+                       'scheduler_lateness_ms': max(0, actual_arrival-ready)/1e6,
+                       'sleep_requested_ms': sleep_requested/1e6,
+                       'sleep_deadline_overshoot_ms': max(0, sleep_return-(origin+ready))/1e6 if sleep_requested and sleep_return is not None else 0.,
+                       'previous_return_backlog_ms': backlog/1e6, 'harness_between_calls_ms': harness/1e6,
+                       'adapter_service_ms': inference, 'resampling_ms': resampling,
+                       'other_processing_ms': max(0., duration/1e6-inference-resampling),
+                       'buffered_native_samples_after': len(getattr(session, 'native', ()))})
+        if not flush: arrivals.append(actual_arrival)
+        outputs.append(output); emitted += count
+
+    initialization_started = perf_counter_ns()
+    gc.callbacks.append(observe_gc)
+    try:
+        with (session_factory(cfg) if session_factory else StreamingSession(cfg, factory=factory)) as session:
+            initialization_ms = (perf_counter_ns()-initialization_started)/1e6
+            gc_events.clear(); gc_started.clear()
+            origin = previous_return = perf_counter_ns()
+            for start in range(0, len(samples), chunk_samples):
+                if control: control.check()
+                end = min(start+chunk_samples, len(samples)); deadline = origin+end*125_000
+                before_wait = perf_counter_ns(); requested = max(0, deadline-before_wait) if realtime else 0
+                backlog = max(0, previous_return-deadline) if realtime else 0
+                harness = before_wait-previous_return
+                if realtime:
+                    # Absolute deadlines were already used in Phase2. Keep them; never accumulate relative sleeps.
+                    # No spin or global timer changes. Early wakeups sleep again until the same deadline.
+                    while (remaining := deadline-perf_counter_ns()) > 0:
+                        sleep(remaining/1e9)
+                wake = perf_counter_ns(); before = totals(session)
+                began = perf_counter_ns(); out = session.process(raw[start*2:end*2]); returned = perf_counter_ns()
+                record(session, out, end, began, returned, before, sleep_requested=requested, sleep_return=wake, backlog=backlog, harness=harness)
+                previous_return = returned
+            if control: control.check()
+            before = totals(session); began = perf_counter_ns(); out = session.flush(); returned = perf_counter_ns()
+            record(session, out, len(samples), began, returned, before, flush=True)
+            metadata = session.get_metadata()
+    finally:
+        gc.callbacks.remove(observe_gc)
+    # Compute sample-level statistics after the timed stream, rather than allocate lists/arrays
+    # between paced callbacks. All return timestamps above remain the actual observed values.
+    live_capture, live_chunk, actual_chunk, all_capture = [], [], [], []
+    arrival_times = np.asarray(arrivals)/1e6
+    for event in events:
+        indices = np.arange(event['source_output_start_sample'], event['source_output_start_sample']+event['output_samples'])
+        capture = (indices+1)/8
+        source_chunk = np.minimum(np.ceil((indices+1)/chunk_samples)*chunk_samples, len(samples))/8
+        delays = event['output_available_ms']-capture
+        all_capture.extend(delays.tolist())
+        if not event['flush']:
+            live_capture.extend(delays.tolist())
+            live_chunk.extend((event['output_available_ms']-source_chunk).tolist())
+            chunk_indices = indices//chunk_samples
+            actual_chunk.extend((event['output_available_ms']-arrival_times[chunk_indices]).tolist())
     output = pcm_to_float(b"".join(outputs))
     alignment = alignment_check(pcm_to_float(raw), output)
     capture = distribution(live_capture)
@@ -107,8 +142,16 @@ def measure_causal_latency(samples, config=None, chunk_ms=10.0, *, realtime=Fals
             "clock": "real wall clock with scheduled arrivals" if realtime else "controlled arrivals + measured serialized service time",
             "latency_from_sample_capture": capture,
             "latency_from_source_chunk_ready": distribution(live_chunk),
+            "latency_from_actual_source_chunk_arrival": distribution(actual_chunk),
             "latency_including_eos": distribution(all_capture),
             "processing": distribution([e["processing_ms"] for e in events if not e["flush"]]),
+            "scheduler_lateness": distribution([e['scheduler_lateness_ms'] for e in events if not e['flush']]),
+            "sleep_deadline_overshoot": distribution([e['sleep_deadline_overshoot_ms'] for e in events if not e['flush']]),
+            "previous_return_backlog": distribution([e['previous_return_backlog_ms'] for e in events if not e['flush']]),
+            "harness_between_calls": distribution([e['harness_between_calls_ms'] for e in events if not e['flush']]),
+            "gc_pauses": gc_events,
+            "first_live_output_event": next((e for e in events if e['output_samples'] and not e['flush']), None),
+            "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
             "alignment": alignment, "events": events, "session": metadata,
             "latency_target": classify_latency(maximum, verified=verified),
             "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",

@@ -1,0 +1,139 @@
+{
+  "commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+  "tree": "544ec1cd1aaeda208fe7b61b14e54ecd7222437c",
+  "files": [
+    {
+      "path": "AUTHORS",
+      "git_blob": "7cd8b9be6de90010f6c31b1b3bd2bea8aa64fce7",
+      "sha256": "348b0956050157b718a11e1464633619b709b19b45172f336cef2205aa0cec63",
+      "bytes": 37
+    },
+    {
+      "path": "CMakeLists.txt",
+      "git_blob": "eaa0200a179ec12c534e4a13a24289473ac2efdc",
+      "sha256": "2360cf0bf432b7f02ddec0a732f5507ec9128410de8617965bba36b88bdc4e21",
+      "bytes": 981
+    },
+    {
+      "path": "COPYING",
+      "git_blob": "01ea4b1a2ac025fd9daa73a031b06c01fc57ed81",
+      "sha256": "e2f59ff41d9d03adc3dcf3deff170f8c8cf4a6eb4a9b174762a7656d23200ffa",
+      "bytes": 1581
+    },
+    {
+      "path": "Makefile.am",
+      "git_blob": "735d17a3ab52a0e01298bd039983481311c582d5",
+      "sha256": "18088ccf769b9554c5cdec25b6d158a86133f57e22a634aff5ee6edf7c68eecd",
+      "bytes": 3731
+    },
+    {
+      "path": "include/rnnoise.h",
+      "git_blob": "511a9768c539d57650e84659ba5770c0628ef325",
+      "sha256": "d845921f856e1985891ee41ab744c7d029be2dab45206cf427cae11f735f3bd4",
+      "bytes": 2367
+    },
+    {
+      "path": "src/_kiss_fft_guts.h",
+      "git_blob": "17392b3e90977b74049049b7fa01a9f8cb0fc093",
+      "sha256": "0214dfe2aabb3b81d88fe814b8253fc2ec6da12bbbc98e08c1011a5bd60e3b29",
+      "bytes": 6010
+    },
+    {
+      "path": "src/arch.h",
+      "git_blob": "52de62334b71a7d07fac3daa4ae6c104d63d0718",
+      "sha256": "1686a3ca5817bb7d99049a1801c6ab3a7e91a5d0a6804b1c1cafb36e5eeb62f8",
+      "bytes": 7628
+    },
+    {
+      "path": "src/celt_lpc.c",
+      "git_blob": "f2ede0bc0861f1fba7a9c16770d8a5b9850a69b3",
+      "sha256": "2dfc97b9546f7b03b3cba126f897fdb7ca5e8f471657649fb5a0d4e481ba87ff",
+      "bytes": 7778
+    },
+    {
+      "path": "src/celt_lpc.h",
+      "git_blob": "34e0ff99353804ba5719b5febfaa9ecdbd4a89c0",
+      "sha256": "7729cea359579ad962c8b50d0e3b9ff9203a3e6a549040e2440e4f4722805c03",
+      "bytes": 2040
+    },
+    {
+      "path": "src/common.h",
+      "git_blob": "5005bfffcb0a69cd5a97e4ad3226ec590286b143",
+      "sha256": "fa6069db8f7fd18d79d5bea55cded6f9019570b2886908323270d07225c7c0ce",
+      "bytes": 1232
+    },
+    {
+      "path": "src/denoise.c",
+      "git_blob": "53bb8030376462802d59dd7e79e24eff3cc0000f",
+      "sha256": "73685aa8caf01c84f5529cceb61febe9f3503105a6f1f5a6a795f240331cb3b7",
+      "bytes": 18230
+    },
+    {
+      "path": "src/kiss_fft.c",
+      "git_blob": "46e4fa075fb21a0d5275b9625ceebdbb786a8b37",
+      "sha256": "af6cec78add524de17dc0231876b4a8340000371119df4f9c9aa88a4299966c6",
+      "bytes": 16963
+    },
+    {
+      "path": "src/kiss_fft.h",
+      "git_blob": "b2fe9a4776b010bb360d1145ad82e94241bb8fd1",
+      "sha256": "ae7f295d1eebb0d19312934de91659b1e852fc8bb433402d4b3146037cb32f0a",
+      "bytes": 6352
+    },
+    {
+      "path": "src/opus_types.h",
+      "git_blob": "71808266655a1502105ea4c68f15e8ff0be932e4",
+      "sha256": "e2c1075e26567b8d57706d2f0042e36d5d440721fc3fd27a6fce9f0fc8a31557",
+      "bytes": 4954
+    },
+    {
+      "path": "src/pitch.c",
+      "git_blob": "fc832d1fd6b31ba1dbd598d0c0235346d73a3ebb",
+      "sha256": "81975206075417f51be6a36f01e17f45c6146490cc65e0d7dee23f1a0dead92c",
+      "bytes": 14141
+    },
+    {
+      "path": "src/pitch.h",
+      "git_blob": "9bd31b49ee8fbd0c1557f88f4c7c791eca49e954",
+      "sha256": "f6939f0b88052506cbe7b1d6b4afd4ead41bedbab80183ec0c4672df0bfae9c2",
+      "bytes": 4682
+    },
+    {
+      "path": "src/rnn.c",
+      "git_blob": "d36b550698983d11d8f89fd4f94db722c1dbdc09",
+      "sha256": "c6c343a607490996501fad948a7ef651b9a0c570a9b214b0901c63b226169dbb",
+      "bytes": 5898
+    },
+    {
+      "path": "src/rnn.h",
+      "git_blob": "3481285071b2c2ec05b5094887cbb354464d6168",
+      "sha256": "69f64f0fa4485b37d0a5d4d481bf7a5e1dbb24db1a5eb0c44593da59a703bc91",
+      "bytes": 2058
+    },
+    {
+      "path": "src/rnn_data.c",
+      "git_blob": "22c53165e48de3c3d9020e35bc6d37c9d38b90dd",
+      "sha256": "7b90ed18f065a34597d80b4c00e140a7c5eb6380ef8c9c6bf265384c944ae708",
+      "bytes": 425119
+    },
+    {
+      "path": "src/rnn_data.h",
+      "git_blob": "f2186fe076a02aebdd9c4ee0cb05d07370c9c461",
+      "sha256": "e756aad79f6f0710cd1fa4abfd9db3da693e92ac3a3a90051e2c969578452653",
+      "bytes": 545
+    },
+    {
+      "path": "src/rnn_reader.c",
+      "git_blob": "2a031db118d34274bc77ff7e8b8def3de16bab7a",
+      "sha256": "8e6cbb1e0ecdfcf800765fc5685d4fb1d239f104b6e7be94a4b71a3d5d8f6bd1",
+      "bytes": 5192
+    },
+    {
+      "path": "src/tansig_table.h",
+      "git_blob": "c76f844a72f428eb0c1abf87f399acc8074118ca",
+      "sha256": "835fcdf08d5b92e249fbe9ba6cdd9758688a5fdf134efb9da0e42989e8c18b8a",
+      "bytes": 2304
+    }
+  ],
+  "manifest_scope": "Hashes/paths only; upstream weight source is obtained explicitly into ignored work and not redistributed."
+}

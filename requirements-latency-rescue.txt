@@ -1,0 +1,9 @@
+# Comparison-only CPU environment; main runtime requirements are unchanged.
+# Install in an isolated Python3.11 venv after disk/RAM/network approval.
+# No model download occurs as part of pip installation.
+numpy==1.26.4
+scipy==1.14.1
+psutil==6.1.1
+onnxruntime==1.32.0
+flatbuffers==25.12.19
+protobuf==7.36.2

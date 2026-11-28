@@ -1,4 +1,5 @@
 from .rnnoise import RNNoiseDenoiser
+from .rnnoise_legacy import LegacyRNNoiseDenoiser
 from .dsp_fallback import Passthrough,DSPFallback
 from .onnx_engine import ONNXDenoiser
 from ..exceptions import ModelUnavailable
@@ -9,6 +10,7 @@ import numpy as np
 def create_denoiser(config):
     if config.model in ("auto","rnnoise"):
         return RNNoiseDenoiser(config.model_path)
+    if config.model=='rnnoise_legacy':return LegacyRNNoiseDenoiser(config.model_path)
     if config.model=="passthrough": return Passthrough()
     if config.model=="dsp": return DSPFallback()
     if config.model=="onnx": return ONNXDenoiser(config.model_path)
@@ -17,10 +19,10 @@ def create_denoiser(config):
 
 def model_inventory():
     result=[]
-    for name in ("rnnoise","deepfilter"):
+    for name in ("rnnoise","deepfilter","rnnoise_legacy"):
         try:
-            if name=="rnnoise":
-                m=RNNoiseDenoiser()
+            if name in ("rnnoise","rnnoise_legacy"):
+                m=RNNoiseDenoiser() if name=='rnnoise' else LegacyRNNoiseDenoiser()
                 try:
                     if not np.isfinite(m.process_frame(np.zeros(480,np.float32))).all(): raise ModelUnavailable("RNNoise probe returned invalid audio")
                     info=m.get_metadata()

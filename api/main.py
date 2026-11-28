@@ -98,7 +98,7 @@ def create_app(max_upload=8_000_000,store=None,*,processing_timeout=20,max_uploa
                 'storage':'bounded audio plus serialized metadata, max 8 results, TTL 600 seconds by default'}
 
     @app.get('/api/models')
-    async def models(): return {'models':await readiness(),'default':'rnnoise','contract_version':'1.1','selection_status':'provisional; speech/WER and RNNoise weight licensing review pending'}
+    async def models(): return {'models':await readiness(),'default':'rnnoise','contract_version':'1.1','selection_status':'Modern RNNoise baseline retained; explicit rnnoise_legacy low-delay development option. Speech/WER and exact weight rights review remain pending.'}
 
     @app.post('/api/audio/inspect')
     async def inspect(file:UploadFile=File(...)):
@@ -106,7 +106,7 @@ def create_app(max_upload=8_000_000,store=None,*,processing_timeout=20,max_uploa
         return {'metadata':audio.metadata,'warnings':audio.warnings,'comparison':comparison_data(audio.samples)}
 
     @app.post('/api/audio/enhance')
-    async def enhance(request:Request,file:UploadFile=File(...),model:Literal['auto','rnnoise','deepfilter','passthrough','dsp']='auto',wet:float=.8):
+    async def enhance(request:Request,file:UploadFile=File(...),model:Literal['auto','rnnoise','rnnoise_legacy','deepfilter','passthrough','dsp']='auto',wet:float=.8):
         audio=await load(file); config=PipelineConfig(model=model,wet=wet,fail_safe=True)
         def job(control):
             result=process(config,audio.samples,control)
@@ -118,7 +118,7 @@ def create_app(max_upload=8_000_000,store=None,*,processing_timeout=20,max_uploa
         return {'id':key,'audio_url':f'/api/audio/result/{key}','metrics_url':f'/api/audio/metrics/{key}','metadata':result.metadata,'contract_version':'1.1'}
 
     @app.post('/api/audio/benchmark')
-    async def measure(request:Request,file:UploadFile=File(...),model:Literal['rnnoise','passthrough','dsp']='rnnoise'):
+    async def measure(request:Request,file:UploadFile=File(...),model:Literal['rnnoise','rnnoise_legacy','passthrough','dsp']='rnnoise'):
         audio=await load(file)
         if len(audio.samples)>40000: raise HTTPException(422,'Benchmark limited to five seconds')
         return await jobs.execute(lambda control:benchmark(audio.samples,model,1,control=control),request)

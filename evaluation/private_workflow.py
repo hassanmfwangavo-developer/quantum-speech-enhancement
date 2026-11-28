@@ -40,15 +40,16 @@ def evaluate(manifest, *, process_audio=False, asr=None, measure_latency=False):
     if not isinstance(settings, dict) or not settings.get("model"):
         raise AudioError("A frozen model configuration is required")
     cfg = PipelineConfig(**{**settings, "fail_safe": False, "strict": True})
-    if cfg.model not in ("rnnoise", "deepfilter", "onnx"):
+    if cfg.model not in ("rnnoise", "rnnoise_legacy", "deepfilter", "onnx"):
         raise AudioError("Frozen evaluation requires an explicit neural engine")
     artifact_sha = spec.get("engine_artifact_sha256")
     if not isinstance(artifact_sha, str) or not re.fullmatch("[0-9a-f]{64}", artifact_sha) or artifact_sha == "0" * 64:
         raise AudioError("Freeze the exact engine artifact SHA256 as well as its configuration")
     if process_audio or asr is not None:
-        if cfg.model == "rnnoise":
+        if cfg.model in ("rnnoise","rnnoise_legacy"):
             from audio_pipeline.denoisers.rnnoise import RNNoiseDenoiser
-            engine = RNNoiseDenoiser(cfg.model_path)
+            from audio_pipeline.denoisers.rnnoise_legacy import LegacyRNNoiseDenoiser
+            engine = (RNNoiseDenoiser if cfg.model=='rnnoise' else LegacyRNNoiseDenoiser)(cfg.model_path)
             try: actual_sha = hashlib.sha256(engine.path.read_bytes()).hexdigest()
             finally: engine.close()
         elif cfg.model == "deepfilter":
