@@ -4,13 +4,13 @@ Real-Time AI-Based Speech Enhancement System for Telephone Voice Applications ·
 
 Telephone noise, low-volume callers and network artifacts can damage downstream recognition. This offline CPU prototype cleans 8 kHz mono PCM16 audio before the existing ASR, without generating replacement speech. Swahili/English/code-switch preservation and official recognition improvement remain objectives requiring independent data.
 
-## Final Phase3 delivery
+## Final Phase 3 delivery
 
-**106tests passed,0failed/errors/skipped.** Actual RNNoise streaming andDeepFilterNet3file inference remain verified. Final one-core file**7.562x**,stream**7.650x**; controlled10ms maximum**35.673ms**,paced10ms maximum**46.097ms**. **Strict30ms is not achieved; finite5x throughput is achieved.** Defaults/FIR/model architecture unchanged; no speed gain is inferred solely from run-to-run variation.
+**106 tests passed,0 failed/errors/skipped.** Actual RNNoise streaming andDeepFilterNet3 file inference remain verified. Final one-core file**7.562 x**, stream**7.650 x**; controlled 10 ms maximum**35.673 ms**, paced 10 ms maximum**46.097 ms**. **Strict 30 ms is not achieved; finite 5 x throughput is achieved.** Defaults/FIR/model architecture unchanged; no speed gain is inferred solely from run-to-run variation.
 
-New: consented recording importer, frozen paired evaluator with aggregateJSON/CSV/Markdown, supplier acceptance gate, explicitCLIwetmix, patched compatibleAPIdependencies and verified team handoffs. Start at [final implementation report](FINAL_IMPLEMENTATION_REPORT.md), [master handoff](handoff/README.md), [acceptance](reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](reports/FINAL_BENCHMARK_REPORT.md) and [presentation guide](docs/DEVELOPER_PRESENTATION_GUIDE.md).
+New: consented recording importer, frozen paired evaluator with aggregate JSON/CSV/Markdown, supplier acceptance gate, explicitCLIwetmix, patched compatibleAPIdependencies and verified team handoffs. Start at [final implementation report](FINAL_IMPLEMENTATION_REPORT.md), [master handoff](handoff/README.md), [acceptance](reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](reports/FINAL_BENCHMARK_REPORT.md) and [presentation guide](docs/DEVELOPER_PRESENTATION_GUIDE.md).
 
-Representative multilingual/soft-speech WER, official startup evaluation, actual supplierONNX/ASR, Linux execution and RNNoiseweight rights remain external gates. APIcontract1.1/service0.2.0 is preserved. See exact owner/actions in the acceptance report.
+Representative multilingual/soft-speech WER, official startup evaluation, actual supplier ONNX/ASR, Linux execution and RNNoiseweight rights remain external gates. API contract 1.1/service 0.2.0 is preserved. See exact owner/actions in the acceptance report.
 
 ## Historical Phase 2 result
 

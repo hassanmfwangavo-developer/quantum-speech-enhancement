@@ -4,7 +4,7 @@ Gloria's CPU pipeline, CLI and backend are implemented. The working neural engin
 
 | Owner | Start here | Required next input |
 |---|---|---|
-| Hassani Mfwangavo | [frontend](frontend/README.md), OpenAPI, actual HTTP responses, fetch example | Connect the dashboard and show fallback/readiness/metric distinctions |
+| Hassani Mfwangavo | [frontend](frontend/README.md), Open API, actual HTTP responses, fetch example | Connect the dashboard and show fallback/readiness/metric distinctions |
 | Claverfred Mhidze | [model](model/README.md), manifest/license/vector templates, acceptance script | Explicitly licensed low-delay CPU model and real test vectors |
 | Wilson Mathias Magesa | [evaluation](evaluation/README.md), [acceptance report](../reports/FINAL_ACCEPTANCE_REPORT.md) | Private paired evaluation/production ASR, license and adoption decisions |
 | Gloria Beneth Mbilinyi | [demo](demo/README.md), [presentation guide](../docs/DEVELOPER_PRESENTATION_GUIDE.md), [deployment](deployment/README.md) | Collect consented development speech; coordinate target-server execution |
