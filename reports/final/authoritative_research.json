@@ -1,0 +1,603 @@
+{
+  "review_date": "2026-11-28",
+  "sources": [
+    {
+      "label": "starlette_advisories",
+      "url": "https://api.github.com/repos/Kludex/starlette/security-advisories",
+      "status": "retrieved",
+      "data": [
+        {
+          "ghsa_id": "GHSA-jp82-jpqv-5vv3",
+          "summary": "Unvalidated request path concatenated into authority poisons request.url.hostname",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-jp82-jpqv-5vv3",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "Starlette"
+              },
+              "vulnerable_version_range": "< 1.3.0",
+              "patched_versions": "1.3.0",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-x746-7m8f-x49c",
+          "summary": "Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-x746-7m8f-x49c",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": "< 1.1.0",
+              "patched_versions": "1.1.0",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-82w8-qh3p-5jfq",
+          "summary": "request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-82w8-qh3p-5jfq",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": ">= 0.4.1, <1.3.1",
+              "patched_versions": "1.3.1",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-86qp-5c8j-p5mr",
+          "summary": "Missing Host header validation poisons request.url.path, bypassing path-based security checks",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-86qp-5c8j-p5mr",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": "<=1.0.0",
+              "patched_versions": "1.0.1",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-wqp7-x3pw-xc5r",
+          "summary": "SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-wqp7-x3pw-xc5r",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": "< 1.1.0",
+              "patched_versions": "1.1.0",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-7f5h-v6xp-fcq8",
+          "summary": "O(n^2) DoS via Range header merging in `starlette.responses.FileResponse`",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-7f5h-v6xp-fcq8",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "Starlette"
+              },
+              "vulnerable_version_range": ">=0.39.0,<= 0.49.0",
+              "patched_versions": "0.49.1",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-2c2j-9gv5-cj73",
+          "summary": "Possible denial-of-service vector when parsing large files in multipart forms",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-2c2j-9gv5-cj73",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": "<0.47.1",
+              "patched_versions": "0.47.2",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-f96h-pmfr-66vw",
+          "summary": "Denial of service (DoS) via multipart/form-data",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-f96h-pmfr-66vw",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": "<0.39.2",
+              "patched_versions": "0.40.0",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-v5gw-mw7f-84px",
+          "summary": "Path traversal vulnerability  in StaticFiles",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-v5gw-mw7f-84px",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": ">=0.13.5",
+              "patched_versions": "0.27.0",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-74m5-2c7w-9w3x",
+          "summary": "MultipartParser DOS with too many fields or files",
+          "html_url": "https://github.com/Kludex/starlette/security/advisories/GHSA-74m5-2c7w-9w3x",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "starlette"
+              },
+              "vulnerable_version_range": "<0.25.0",
+              "patched_versions": "0.25.0",
+              "vulnerable_functions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "multipart_advisories",
+      "url": "https://api.github.com/repos/Kludex/python-multipart/security-advisories",
+      "status": "retrieved",
+      "data": [
+        {
+          "ghsa_id": "GHSA-vffw-93wf-4j4q",
+          "summary": "Content-Disposition parameter smuggling via RFC 2231/5987 extended parameters",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-vffw-93wf-4j4q",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "< 0.0.30",
+              "patched_versions": "0.0.30",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-6jv3-5f52-599m",
+          "summary": "Semicolon treated as querystring field separator enables parameter smuggling",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-6jv3-5f52-599m",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "< 0.0.30",
+              "patched_versions": "0.0.30",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-5rvq-cxj2-64vf",
+          "summary": "Quadratic-time querystring parsing with semicolon separators causes CPU denial of service",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-5rvq-cxj2-64vf",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "< 0.0.30",
+              "patched_versions": "0.0.30",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-v9pg-7xvm-68hf",
+          "summary": "Negative Content-Length in parse_form buffers the entire body in memory",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-v9pg-7xvm-68hf",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "< 0.0.31",
+              "patched_versions": "0.0.31",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-mj87-hwqh-73pj",
+          "summary": "Denial of Service via large multipart preamble or epilogue data",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-mj87-hwqh-73pj",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "< 0.0.26",
+              "patched_versions": "0.0.26",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-pp6c-gr5w-3c5g",
+          "summary": "Denial of Service via unbounded multipart part headers",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-pp6c-gr5w-3c5g",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "< 0.0.27",
+              "patched_versions": "0.0.27",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-wp53-j4wj-2cfg",
+          "summary": "Arbitrary file write via a non-default configuration",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-wp53-j4wj-2cfg",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "<= 0.0.21",
+              "patched_versions": ">= 0.0.22",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-59g5-xgcq-4qw3",
+          "summary": "Denial of service (DoS) via deformation `multipart/form-data` boundary",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-59g5-xgcq-4qw3",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "<0.0.18",
+              "patched_versions": "0.0.18",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-2jv5-9r88-3w3p",
+          "summary": "Content-Type Header ReDoS",
+          "html_url": "https://github.com/Kludex/python-multipart/security/advisories/GHSA-2jv5-9r88-3w3p",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "python-multipart"
+              },
+              "vulnerable_version_range": "<=0.0.6",
+              "patched_versions": "0.0.7",
+              "vulnerable_functions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "fastapi_advisories",
+      "url": "https://api.github.com/repos/fastapi/fastapi/security-advisories",
+      "status": "retrieved",
+      "data": [
+        {
+          "ghsa_id": "GHSA-f56c-v883-vx8r",
+          "summary": "Denial of Service via quadratic processing of request parameters",
+          "html_url": "https://github.com/fastapi/fastapi/security/advisories/GHSA-f56c-v883-vx8r",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "fastapi"
+              },
+              "vulnerable_version_range": ">= 0.123.2, < 0.157.0",
+              "patched_versions": "0.163.2",
+              "vulnerable_functions": []
+            },
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "fastapi"
+              },
+              "vulnerable_version_range": ">= 0.157.0, < 0.163.2",
+              "patched_versions": "0.163.2",
+              "vulnerable_functions": []
+            }
+          ]
+        },
+        {
+          "ghsa_id": "GHSA-8h2j-cgx8-6xv7",
+          "summary": "Cross-Site Request Forgery (CSRF) in FastAPI",
+          "html_url": "https://github.com/fastapi/fastapi/security/advisories/GHSA-8h2j-cgx8-6xv7",
+          "vulnerabilities": [
+            {
+              "package": {
+                "ecosystem": "pip",
+                "name": "fastapi"
+              },
+              "vulnerable_version_range": "<0.65.2",
+              "patched_versions": "0.65.2",
+              "vulnerable_functions": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "label": "uvicorn_advisories",
+      "url": "https://api.github.com/repos/Kludex/uvicorn/security-advisories",
+      "status": "retrieved",
+      "data": []
+    },
+    {
+      "label": "df_release",
+      "url": "https://api.github.com/repos/Rikorose/DeepFilterNet/releases/tags/v0.5.6",
+      "status": "retrieved",
+      "data": [
+        {
+          "name": "deep-filter-0.5.6-aarch64-apple-darwin",
+          "size": 27877081,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-aarch64-apple-darwin"
+        },
+        {
+          "name": "deep-filter-0.5.6-aarch64-unknown-linux-gnu",
+          "size": 39238496,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-aarch64-unknown-linux-gnu"
+        },
+        {
+          "name": "deep-filter-0.5.6-armv7-unknown-linux-gnueabihf",
+          "size": 35353724,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-armv7-unknown-linux-gnueabihf"
+        },
+        {
+          "name": "deep-filter-0.5.6-x86_64-apple-darwin",
+          "size": 29933512,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-apple-darwin"
+        },
+        {
+          "name": "deep-filter-0.5.6-x86_64-pc-windows-msvc.exe",
+          "size": 26912256,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-pc-windows-msvc.exe"
+        },
+        {
+          "name": "deep-filter-0.5.6-x86_64-unknown-linux-musl",
+          "size": 36417296,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep-filter-0.5.6-x86_64-unknown-linux-musl"
+        },
+        {
+          "name": "deep_filter_ladspa-0.5.6-x86_64-pc-windows-msvc.dll",
+          "size": 50671104,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/deep_filter_ladspa-0.5.6-x86_64-pc-windows-msvc.dll"
+        },
+        {
+          "name": "libdeep_filter_ladspa-0.5.6-aarch64-unknown-linux-gnu.so",
+          "size": 48746624,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/libdeep_filter_ladspa-0.5.6-aarch64-unknown-linux-gnu.so"
+        },
+        {
+          "name": "libdeep_filter_ladspa-0.5.6-armv7-unknown-linux-gnueabihf.so",
+          "size": 47422108,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/libdeep_filter_ladspa-0.5.6-armv7-unknown-linux-gnueabihf.so"
+        },
+        {
+          "name": "libdeep_filter_ladspa-0.5.6-x86_64-unknown-linux-gnu.so",
+          "size": 52711472,
+          "digest": null,
+          "browser_download_url": "https://github.com/Rikorose/DeepFilterNet/releases/download/v0.5.6/libdeep_filter_ladspa-0.5.6-x86_64-unknown-linux-gnu.so"
+        }
+      ]
+    },
+    {
+      "label": "whisper_tiny_files",
+      "url": "https://huggingface.co/api/models/Systran/faster-whisper-tiny/tree/main?recursive=true&expand=false",
+      "status": "retrieved",
+      "data": [
+        {
+          "type": "file",
+          "oid": "c7d9f3332a950355d5a77d85000f05e6f45435ea",
+          "size": 1477,
+          "path": ".gitattributes"
+        },
+        {
+          "type": "file",
+          "oid": "7e9bc5761a3e88762273fb1011479f2e501266c4",
+          "size": 1991,
+          "path": "README.md"
+        },
+        {
+          "type": "file",
+          "oid": "3baa18e2b321a2f489614607852a729fcd516480",
+          "size": 2249,
+          "path": "config.json"
+        },
+        {
+          "type": "file",
+          "oid": "ee1fa0720a33a1e4a7b698cf5e4aacfcb360b99a",
+          "size": 75538270,
+          "lfs": {
+            "oid": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+            "size": 75538270,
+            "pointerSize": 133
+          },
+          "xetHash": "95d706516af777831fff6b2c35837dfb450afca078db361910d44a435b24dc2c",
+          "path": "model.bin"
+        },
+        {
+          "type": "file",
+          "oid": "7818adb6de9fa3064d3ff81226fdd675be1f6344",
+          "size": 2203239,
+          "path": "tokenizer.json"
+        },
+        {
+          "type": "file",
+          "oid": "c9074644d9d1205686f16d411564729461324b75",
+          "size": 459861,
+          "path": "vocabulary.txt"
+        }
+      ]
+    },
+    {
+      "label": "fleurs_sw_rows",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Ffleurs&config=sw_ke&split=dev&offset=0&length=1",
+      "status": "HTTP Error 404: Not Found"
+    },
+    {
+      "label": "fleurs_en_rows",
+      "url": "https://datasets-server.huggingface.co/rows?dataset=google%2Ffleurs&config=en_us&split=dev&offset=0&length=1",
+      "status": "HTTP Error 404: Not Found"
+    },
+    {
+      "label": "rnnoise_v01_tag",
+      "url": "https://api.github.com/repos/xiph/rnnoise/git/ref/tags/v0.1",
+      "status": "retrieved",
+      "data": {
+        "sha": "2cb77862b17c43eb78e4ed0531763f3e7854e49b",
+        "type": "tag",
+        "url": "https://api.github.com/repos/xiph/rnnoise/git/tags/2cb77862b17c43eb78e4ed0531763f3e7854e49b"
+      }
+    },
+    {
+      "label": "rnnoise_v02_tag",
+      "url": "https://api.github.com/repos/xiph/rnnoise/git/ref/tags/v0.2",
+      "status": "retrieved",
+      "data": {
+        "sha": "c9137adac37fe21ede831f8a0aa31c17560c01e7",
+        "type": "tag",
+        "url": "https://api.github.com/repos/xiph/rnnoise/git/tags/c9137adac37fe21ede831f8a0aa31c17560c01e7"
+      }
+    },
+    {
+      "label": "rnnoise_main",
+      "url": "https://api.github.com/repos/xiph/rnnoise/commits/main",
+      "status": "retrieved",
+      "data": {
+        "sha": "70f1d256acd4b34a572f999a05c87bf00b67730d",
+        "html_url": "https://github.com/xiph/rnnoise/commit/70f1d256acd4b34a572f999a05c87bf00b67730d"
+      }
+    },
+    {
+      "label": "dtln_tree",
+      "url": "https://api.github.com/repos/breizhn/DTLN/git/trees/master?recursive=1",
+      "status": "retrieved",
+      "data": [
+        {
+          "path": "LICENSE",
+          "size": 1075
+        },
+        {
+          "path": "convert_weights_to_onnx.py",
+          "size": 4272
+        },
+        {
+          "path": "pretrained_model/model_1.onnx",
+          "size": 1458237
+        },
+        {
+          "path": "pretrained_model/model_2.onnx",
+          "size": 2510010
+        },
+        {
+          "path": "real_time_processing_onnx.py",
+          "size": 3911
+        }
+      ]
+    },
+    {
+      "label": "gtcrn_readme",
+      "url": "https://raw.githubusercontent.com/Xiaobin-Rong/gtcrn/main/README.md",
+      "status": "retrieved",
+      "data": "# GTCRN\nThis repository is the official implementation of the ICASSP2024 paper: [GTCRN: A Speech Enhancement Model Requiring Ultralow Computational Resources](https://ieeexplore.ieee.org/document/10448310). \n\nAudio examples are available at [Audio examples of GTCRN](https://htmlpreview.github.io/?https://github.com/Xiaobin-Rong/gtcrn_demo/blob/main/index.html).\n\n## \ud83d\udd25 News\n- [**2026-1-18**] Added a LADSPA plugin for filtering live audio on Linux using pipewire. Please note that LADSPA support is experimental and currently maintained by community contributor [Bruno Gon\u00e7alves](https://github.com/bigbruno).\n- [**2025-5-27**] A lightweight hybrid dual-channel SE system adapted for low-SNR conditions is released in [H-GTCRN](https://github.com/Max1Wz/H-GTCRN).\n- [**2025-3-13**] A quick inference web is built thanks to [Fangjun Kuang](https://github.com/csukuangfj), see in [web](https://huggingface.co/spaces/k2-fsa/wasm-speech-enhancement-gtcrn).\n- [**2025-3-10**] Now GTCRN is supported by [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) thanks to [Fangjun Kuang](https://github.com/csukuangfj), see [here](https://github.com/k2-fsa/sherpa-onnx/pull/1977).\n- [**2025-3-05**] An improved ultra-lightweight SE model named **UL-UNAS** is proposed, see in [repo](https://github.com/Xiaobin-Rong/ul-unas) and [arxiv](https://arxiv.org/abs/2503.00340).\n\n## About GTCRN\nGrouped Temporal Convolutional Recurrent Network (GTCRN) is a speech enhancement model requiring ultralow computational resources, featuring only **48.2 K** parameters and **33.0 MMACs** per second.\nExperimental results show that our proposed model not only surpasses RNNoise, a typical lightweight model with similar computational burden, \nbut also achieves competitive performance when compared to recent baseline models with significantly higher computational resources requirements.\n\nNote:\n* The complexity reported in the paper is **23.7K** parameters and **39.6 MMACs** per second; however, we update these values to **48.2K** parameters and **33.0 MMACs** per second here. This modification is due to the inclusion of the ERB module. When accounting for the parameters of the ERB module (even though they are unlearnable), the parameter count increases to 48.2K. By replacing the invariant mapping from linear bands to ERB bands in the low-frequency dimension with simple concatenation instead of matrix multiplication, the MACs per second are reduced to 33 MMACs.\n* The explicit feature rearrangement layer in the grouped RNN, which is implemented by feature shuffle, can result in an unstreamable model. Therefore, we discard it and implicitly achieve feature rearrangement through the following FC layer in the DPGRNN.\n\n## Performance\nExperiments show that GTCRN not only outperforms RNNoise by a substantial margin on the VCTK-DEMAND and DNS3 dataset, but also achieves competitive performance compared to several baseline models with significantly higher computational overhead.\n\n**Table 1**: Performance on VCTK-DEMAND test set\n|    |Para. (M)|MACs (G/s)|SISNR|PESQ|STOI|\n|:--:|:-------:|:--------:|:---:|:--:|:--:|\n|Noisy|-|-|8.45|1.97|0.921\n|RNNoise (2018)|0.06|0.04|-|2.29|-|\n|PercepNet (2020)|8.00|0.80|-|2.73|-|\n|DeepFilterNet (2022)|1.80|0.35|16.63|2.81|**0.942**|\n|S-DCCRN (2022)|2.34|-|-|2.84|0.940|\n|GTCRN (proposed)|**0.05**|**0.03**|**18.83**|**2.87**|0.940|\n<br>\n\n**Table 2**: Performance on DNS3 blind test set.\n|    |Para. (M)|MACs (G/s)|DNSMOS-P.808|BAK|SIG|OVRL|\n|:--:|:-------:|:--------:|:----------:|:-:|:-:|:--:|\n|Noisy|-|-|2.96|2.65|**3.20**|2.33|\n|RNNoise (2018)|0.06|0.04|3.15|3.45|3.00|2.53|\n|S-DCCRN (2022)|2.34|-|3.43|-|-|-|\n|GTCRN (proposed)|**0.05**|**0.03**|**3.44**|**3.90**|3.00|**2.70**|\n\n## Pre-trained Models\nPre-trained models are provided in `checkpoints` folder, which were trained on DNS3 and VCTK-DEMAND datasets, respectively.\n\nThe inference procedure is presented in `infer.py`.\n\n## Streaming Inference\nA streaming GTCRN is provided in `stream` folder, which demonstrates an impressive real-time factor (RTF) of **0.07** on the 12th Gen Intel(R) Core(TM) i5-12400 CPU @ 2.50 GHz.\n\n## Related Repositories\n[SEtrain](https://github.com/Xiaobin-Rong/SEtrain): A training code template for DNN-based speech enhancement.\n\n[TRT-SE](https://github.com/Xiaobin-Rong/TRT-SE): An example of how to convert a speech enhancement model into a streaming format and deploy it using ONNX or TensorRT.\n"
+    },
+    {
+      "label": "gtcrn_readme",
+      "url": "https://raw.githubusercontent.com/Xiaobin-Rong/gtcrn/main/README.md",
+      "status": "'charmap' codec can't encode character '\\U0001f525' in position 373: character maps to <undefined>"
+    },
+    {
+      "label": "faster_whisper_requirements",
+      "url": "https://raw.githubusercontent.com/SYSTRAN/faster-whisper/master/requirements.txt",
+      "status": "retrieved",
+      "data": "ctranslate2>=4.0,<5\nhuggingface_hub>=0.23\ntokenizers>=0.13,<1\nonnxruntime>=1.14,<2 \nav>=11\ntqdm\n"
+    },
+    {
+      "label": "rnnoise_v01_tag_target",
+      "url": "https://api.github.com/repos/xiph/rnnoise/git/tags/2cb77862b17c43eb78e4ed0531763f3e7854e49b",
+      "status": "retrieved",
+      "data": {
+        "tag": "v0.1",
+        "target": {
+          "sha": "cdf196b1e9de2f8ff1003328ebf9a4316477429d",
+          "type": "commit",
+          "url": "https://api.github.com/repos/xiph/rnnoise/git/commits/cdf196b1e9de2f8ff1003328ebf9a4316477429d"
+        }
+      }
+    },
+    {
+      "label": "rnnoise_v02_tag_target",
+      "url": "https://api.github.com/repos/xiph/rnnoise/git/tags/c9137adac37fe21ede831f8a0aa31c17560c01e7",
+      "status": "retrieved",
+      "data": {
+        "tag": "v0.2",
+        "target": {
+          "sha": "904a876dce1f9ab8860c0a5000ed151f9f6eef58",
+          "type": "commit",
+          "url": "https://api.github.com/repos/xiph/rnnoise/git/commits/904a876dce1f9ab8860c0a5000ed151f9f6eef58"
+        }
+      }
+    }
+  ],
+  "notes": "Bounded metadata/source checks; no new model or dataset downloaded."
+}
