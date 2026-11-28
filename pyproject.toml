@@ -10,7 +10,7 @@ requires-python = ">=3.11,<3.13"
 dependencies = ["numpy==1.26.4", "scipy==1.14.1"]
 
 [project.optional-dependencies]
-api = ["fastapi==0.115.6", "uvicorn==0.34.0", "python-multipart==0.0.20"]
+api = ["fastapi==0.165.0", "starlette==1.10.0", "uvicorn==0.54.0", "python-multipart==0.0.34", "h11==0.16.0"]
 test = ["pytest==8.3.4", "httpx==0.28.1", "psutil==6.1.1"]
 onnx = ["onnxruntime>=1.20,<2"]
 asr = ["faster-whisper>=1.1,<2"]

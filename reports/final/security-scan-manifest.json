@@ -1,0 +1,110 @@
+{
+  "documentType": "codex-security.scan-manifest",
+  "scan": {
+    "artifacts": [
+      {
+        "mediaType": "application/json",
+        "path": "findings.json",
+        "sha256": "77caa63eb297e091779244a4c5ff483ec418ab53f213b4da71938fee94f3fd7a"
+      }
+    ],
+    "completedAt": "2026-11-28T03:37:24.256357Z",
+    "findingsRef": "findings.json",
+    "id": "4c8425a9-dee4-4dbc-aa68-c384550a3c2b",
+    "mode": "repository",
+    "preservedCheckpointHeads": {
+      ".": "checkpoint-heads/5e59a3d555e99ce461cbde0669f263faf3d62267a4cae26381276688b8611405.json"
+    },
+    "preservedSources": {
+      "checkpoint-heads/5e59a3d555e99ce461cbde0669f263faf3d62267a4cae26381276688b8611405.json": "5e59a3d555e99ce461cbde0669f263faf3d62267a4cae26381276688b8611405",
+      "checkpoints/24367949bdaf058b07c11c1cb4c22374a7b1740178e6920fe77aa3548643e07f.json": "fe04a2f0357d5cf02673f3ed248261cc7c7317914bfe2f06f4bd9a5e3ddb6512",
+      "checkpoints/5fc21acacad06fd2ebab6894cfa74404d36b6b763ad8f7310512ddfc8440e3e5.json": "0f188f46a43ab2dcf237980fa03d6f148a4856d27c7c4f6dde338111f666de2b",
+      "checkpoints/8f53bae8a2cf05b5929d04d2d364b1f7bfd7dc7161fb9c0ed4a0f7960596be3e.json": "8f53bae8a2cf05b5929d04d2d364b1f7bfd7dc7161fb9c0ed4a0f7960596be3e",
+      "checkpoints/f92f5d885a97df233842f52c6b3fb8ca5e65cad20f0b6dc26085c4c3a530de1c.json": "f92f5d885a97df233842f52c6b3fb8ca5e65cad20f0b6dc26085c4c3a530de1c",
+      "source-order/f4e86b4e1db591c0c05b1b65e0e7df4919cddf0d459e4bb5a9fe08cd94e91f83.json": "f4e86b4e1db591c0c05b1b65e0e7df4919cddf0d459e4bb5a9fe08cd94e91f83"
+    },
+    "producer": {
+      "name": "codex-security-plugin",
+      "version": "0.1.33"
+    },
+    "review": {
+      "excludedPaths": [
+        ".venv/, native/model binaries, caches, private data",
+        "Production authentication, internet exposure, distributed load, native dependency internals",
+        ".venv/, models native binaries, work/, caches, private datasets"
+      ]
+    },
+    "scope": {
+      "artifactsReviewed": [
+        "audio_pipeline/ingestion.py",
+        "audio_pipeline/config.py",
+        "audio_pipeline/streaming.py",
+        "audio_pipeline/resampling.py",
+        "audio_pipeline/control.py",
+        "audio_pipeline/pipeline.py",
+        "audio_pipeline/native_assets.py",
+        "audio_pipeline/denoisers/rnnoise.py",
+        "audio_pipeline/denoisers/deepfilter.py",
+        "audio_pipeline/denoisers/onnx_contract.py",
+        "audio_pipeline/denoisers/onnx_engine.py",
+        "api/main.py",
+        "api/resources.py",
+        "scripts/run.ps1",
+        "scripts/run.sh",
+        "scripts/fetch_deepfilter.py",
+        "scripts/evaluate_private.py",
+        "evaluation/wer.py"
+      ],
+      "excludePaths": [],
+      "includePaths": [
+        "."
+      ],
+      "limitations": [
+        "No independent reviewer was delegated.",
+        "Not a comprehensive security certification; platform/native internals and production exposure excluded.",
+        "Dependency advisories and future Phase 3 utilities are separate follow-up work, not covered by this immutable-source conclusion."
+      ],
+      "runtimeStatus": "No application code executed during this read-only audit. Separate baseline regression had passed before review.",
+      "summary": "Targeted Phase 2 source audit of uploaded audio, local API admission/result boundaries, native/ONNX provisioning and private evaluation paths.",
+      "validationMode": "Source-backed forward/backward tracing, no execution or network in the source audit."
+    },
+    "sealedAt": "2026-11-28T03:37:24.256357Z",
+    "startedAt": "2026-11-28T03:35:01.128371Z",
+    "status": "completed",
+    "target": {
+      "displayName": "quantum-speech-enhancement",
+      "kind": "git_revision",
+      "revision": "1652dadbcd4a0c9ccf9d6a00f7eed2bff3c4341d",
+      "targetId": "target_sha256_c62c43877f1d7aa7c84169b1fc8b8023d230090a2d8ab7a5a9ba07bbc8069e09"
+    },
+    "threatModel": {
+      "assets": [
+        "Availability of the local process and bounded payload/native state",
+        "Integrity and confidentiality of submitted audio and model assets",
+        "Caller isolation and output sample ordering"
+      ],
+      "assumptions": [
+        "Targeted single-reviewer source audit, not an independent or comprehensive certification.",
+        "Production authentication/public deployment/distributed load tests are explicitly excluded.",
+        "No private data/credentials provided; dependency advisories will be reviewed separately after the read-only source audit."
+      ],
+      "attackerCapabilities": [
+        "A local HTTP caller can submit malformed/bounded audio and parallel requests; no model path is accepted by the HTTP API.",
+        "Operator configuration and native binary installation are trusted. No internet-exposed production service, authenticated tenants or private customer dataset is assumed."
+      ],
+      "origin": "generated",
+      "securityObjectives": [
+        "Bound sizes, durations, chunks, concurrent uploads/jobs and retained result payloads before sensitive allocation.",
+        "Never execute user-provided commands or extract arbitrary archive paths; verify native/model integrity.",
+        "Release per-caller state/temp files and retain processing slots until actual cancelled worker termination."
+      ],
+      "summary": "Offline CPU telephone enhancement library and localhost FastAPI prototype at Phase 2 commit 1652dad. Uploaded PCM WAV flows through bounded ingestion, caller-owned DSP/native state, aligned mixing and bounded in-memory results. Native/model provisioning and local evaluation are operator workflows, not HTTP-controlled model execution.",
+      "trustBoundaries": [
+        "Untrusted HTTP multipart/audio bytes -> pre-body admission/size/deadline guards in api/resources.py -> standard-library integer PCM parser in audio_pipeline/ingestion.py -> worker processing and result storage in api/main.py.",
+        "Trusted operator-selected asset manifests/paths -> pinned digest and waveform/state checks in audio_pipeline/native_assets.py and denoisers/onnx_contract.py -> native CPU execution.",
+        "Private local evaluation inputs remain local; script output is aggregate scores, with no network ASR by default."
+      ]
+    }
+  },
+  "schemaVersion": "1.0"
+}

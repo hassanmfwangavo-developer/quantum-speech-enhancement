@@ -1,0 +1,38 @@
+[
+  {
+    "package": "fastapi",
+    "version": "0.165.0",
+    "file": "docs/licenses/fastapi_4ec89ffc81_LICENSE",
+    "sha256": "4ec89ffc81485b97fec584b2d4a961032eeffe834453894fd9c1274906cc744e"
+  },
+  {
+    "package": "starlette",
+    "version": "1.10.0",
+    "file": "docs/licenses/starlette_dcb95677a0_LICENSE.md",
+    "sha256": "dcb95677a02240243187e964f941847d19b17821cf99e5afae684fab328c19bf"
+  },
+  {
+    "package": "uvicorn",
+    "version": "0.54.0",
+    "file": "docs/licenses/uvicorn_efe1acf3e6_LICENSE.md",
+    "sha256": "efe1acf3e62fb99c288b0ec73e5a773b7268ef4320fe757ea994214e4b63c371"
+  },
+  {
+    "package": "python-multipart",
+    "version": "0.0.34",
+    "file": "docs/licenses/python-multipart_cfc7749b96_LICENSE.txt",
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  {
+    "package": "annotated-doc",
+    "version": "0.0.7",
+    "file": "docs/licenses/annotated-doc_fff170779a_LICENSE",
+    "sha256": "fff170779a6acbf65abdb405c087f1cee1786691e4a96a4034517e4a504a0cdf"
+  },
+  {
+    "package": "opentelemetry-api",
+    "version": "1.45.2",
+    "file": "docs/licenses/opentelemetry-api_c71d239df9_LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  }
+]
