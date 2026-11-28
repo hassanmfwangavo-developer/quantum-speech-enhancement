@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites><testsuite name="pytest" errors="0" failures="4" skipped="0" tests="120" time="15.977" timestamp="2026-11-28T10:23:11.869803+03:00"><testcase classname="tests.test_api" name="test_api_upload_download_and_contract" time="0.915" /><testcase classname="tests.test_api" name="test_limits_and_storage_eviction" time="0.547" /><testcase classname="tests.test_audio" name="test_pcm_roundtrip_extremes" time="0.002" /><testcase classname="tests.test_audio" name="test_wav_roundtrip_and_corruption" time="0.061" /><testcase classname="tests.test_audio" name="test_reject_invalid[x0]" time="0.001" /><testcase classname="tests.test_audio" name="test_reject_invalid[x1]" time="0.001" /><testcase classname="tests.test_audio" name="test_reject_invalid[x2]" time="0.001" /><testcase classname="tests.test_audio" name="test_reject_invalid[x3]" time="0.001" /><testcase classname="tests.test_audio" name="test_reject_invalid[x4]" time="0.001" /><testcase classname="tests.test_audio" name="test_reject_invalid[x5]" time="0.002" /><testcase classname="tests.test_audio" name="test_conversion_warnings_and_limits" time="0.002" /><testcase classname="tests.test_audio" name="test_resampling_duration_and_chunk_invariance[8000-16000]" time="0.007" /><testcase classname="tests.test_audio" name="test_resampling_duration_and_chunk_invariance[8000-48000]" time="0.008" /><testcase classname="tests.test_audio" name="test_resampling_duration_and_chunk_invariance[16000-8000]" time="0.007" /><testcase classname="tests.test_audio" name="test_resampling_duration_and_chunk_invariance[48000-8000]" time="0.009" /><testcase classname="tests.test_audio" name="test_alias_rejection" time="0.005" /><testcase classname="tests.test_audio" name="test_config[kwargs0]" time="0.002" /><testcase classname="tests.test_audio" name="test_config[kwargs1]" time="0.001" /><testcase classname="tests.test_audio" name="test_config[kwargs2]" time="0.001" /><testcase classname="tests.test_audio" name="test_config[kwargs3]" time="0.002" /><testcase classname="tests.test_latency" name="test_acceptance_uses_relevant_measured_result[29.9-True-Achieved]" time="0.002" /><testcase classname="tests.test_latency" name="test_acceptance_uses_relevant_measured_result[30-True-Not achieved]" time="0.002" /><testcase classname="tests.test_latency" name="test_acceptance_uses_relevant_measured_result[31-True-Not achieved]" time="0.002" /><testcase classname="tests.test_latency" name="test_acceptance_uses_relevant_measured_result[20-False-Pending verification]" time="0.001" /><testcase classname="tests.test_latency" name="test_acceptance_uses_relevant_measured_result[None-True-Pending verification]" time="0.002" /><testcase classname="tests.test_latency" name="test_causal_timestamps_do_not_hide_buffering[2.5]" time="0.021" /><testcase classname="tests.test_latency" name="test_causal_timestamps_do_not_hide_buffering[5]" time="0.017" /><testcase classname="tests.test_latency" name="test_causal_timestamps_do_not_hide_buffering[10]" time="0.011" /><testcase classname="tests.test_latency" name="test_causal_timestamps_do_not_hide_buffering[20]" time="0.016" /><testcase classname="tests.test_latency" name="test_actual_neural_causal_availability_keeps_real_buffering[2.5]" time="0.084" /><testcase classname="tests.test_latency" name="test_actual_neural_causal_availability_keeps_real_buffering[5]" time="0.066" /><testcase classname="tests.test_latency" name="test_actual_neural_causal_availability_keeps_real_buffering[10]" time="0.054" /><testcase classname="tests.test_latency" name="test_actual_neural_causal_availability_keeps_real_buffering[20]" time="0.052" /><testcase classname="tests.test_latency_rescue" name="test_paced_oracle_keeps_late_arrivals_in_primary_latency" time="0.008" /><testcase classname="tests.test_latency_rescue" name="test_absolute_deadlines_and_ns_event_accounting" time="0.012" /><testcase classname="tests.test_latency_rescue" name="test_gc_observer_removed_on_initialization_failure" time="0.001" /><testcase classname="tests.test_latency_rescue" name="test_call_asymmetric_window_identity_ola" time="0.001" /><testcase classname="tests.test_latency_rescue" name="test_legacy_configuration_and_artifact_rejection" time="0.029" /><testcase classname="tests.test_native_provisioning" name="test_provider_extract_checks_hash_and_extracts_only_exact_member" time="0.044" /><testcase classname="tests.test_native_provisioning" name="test_standalone_native_buffers_are_independent_and_outputs_are_owned" time="0.010" /><testcase classname="tests.test_onnx_contract" name="test_onnx_waveform_and_state_contract" time="0.034" /><testcase classname="tests.test_phase2_api" name="test_health_separates_service_from_model_readiness" time="0.032" /><testcase classname="tests.test_phase2_api" name="test_combined_result_storage_counts_serialized_metadata" time="0.001" /><testcase classname="tests.test_phase2_api" name="test_concurrent_inference_is_rejected_without_queueing" time="0.042" /><testcase classname="tests.test_phase2_api" name="test_timeout_retains_slot_until_worker_stops_and_drops_result" time="0.068" /><testcase classname="tests.test_phase2_api" name="test_cancelled_request_signals_worker_and_never_stores_audio" time="0.030" /><testcase classname="tests.test_phase2_api" name="test_ingress_limits_are_applied_before_body_allocation" time="0.003" /><testcase classname="tests.test_phase2_api" name="test_upload_timeout_and_disconnect_release_admission" time="0.003" /><testcase classname="tests.test_phase2_api" name="test_inventory_rejects_unlaunchable_or_missing_assets" time="0.053" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation0]" time="0.040" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation1]" time="0.015" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation2]" time="0.025" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation3]" time="0.031" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation4]" time="0.027" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation5]" time="0.027" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation6]" time="0.016" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation7]" time="0.017" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation8]" time="0.029" /><testcase classname="tests.test_phase2_onnx" name="test_reject_invalid_supplier_contract[mutation9]" time="0.016" /><testcase classname="tests.test_phase2_onnx" name="test_supplier_hash_prevents_loading_modified_artifact" time="0.018" /><testcase classname="tests.test_phase2_streaming" name="test_polyphase_matches_independent_original_fir[8000-16000]" time="0.026" /><testcase classname="tests.test_phase2_streaming" name="test_polyphase_matches_independent_original_fir[8000-48000]" time="0.027" /><testcase classname="tests.test_phase2_streaming" name="test_polyphase_matches_independent_original_fir[16000-8000]" time="0.017" /><testcase classname="tests.test_phase2_streaming" name="test_polyphase_matches_independent_original_fir[48000-8000]" time="0.028" /><testcase classname="tests.test_phase2_streaming" name="test_polyphase_matches_independent_original_fir[16000-48000]" time="0.018" /><testcase classname="tests.test_phase2_streaming" name="test_polyphase_matches_independent_original_fir[48000-16000]" time="0.029" /><testcase classname="tests.test_phase2_streaming" name="test_causal_polyphase_antialiasing" time="0.005" /><testcase classname="tests.test_phase2_streaming" name="test_five_minute_session_uses_bounded_state_and_independent_model" time="2.191" /><testcase classname="tests.test_phase2_streaming" name="test_fallback_gain_transition_preserves_order_without_repeating_speech" time="0.002" /><testcase classname="tests.test_phase2_streaming" name="test_dsp_reset_restores_fresh_state" time="0.003" /><testcase classname="tests.test_phase3_workflows" name="test_import_preserves_original_and_converts_stereo" time="0.078" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_unconsented_unverified_or_escaping[change0]" time="0.016" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_unconsented_unverified_or_escaping[change1]" time="0.031" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_unconsented_unverified_or_escaping[change2]" time="0.016" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_unconsented_unverified_or_escaping[change3]" time="0.016" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_unconsented_unverified_or_escaping[change4]" time="0.029" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_unconsented_unverified_or_escaping[change5]" time="0.016" /><testcase classname="tests.test_phase3_workflows" name="test_import_rejects_malformed_and_official_manifest" time="0.033" /><testcase classname="tests.test_phase3_workflows" name="test_paired_evaluation_aggregate_scores_and_privacy" time="0.054" /><testcase classname="tests.test_phase3_workflows" name="test_missing_hypotheses_and_partial_coverage_stay_pending" time="0.030" /><testcase classname="tests.test_phase3_workflows" name="test_empty_hypothesis_is_full_deletion_and_config_digest_changes" time="0.018" /><testcase classname="tests.test_phase3_workflows" name="test_evaluation_rejects_excessive_text_and_escaping_audio" time="0.037" /><testcase classname="tests.test_phase3_workflows" name="test_native_rejects_nonfinite_without_corrupting_next_frame" time="0.005" /><testcase classname="tests.test_phase3_workflows" name="test_supplier_license_requires_exact_hash_and_rights" time="0.032" /><testcase classname="tests.test_phase3_workflows" name="test_supplier_preflight_does_not_claim_dummy_artifact_inference" time="0.054" /><testcase classname="tests.test_processing_control" name="test_deepfilter_deadline_kills_and_reaps_owned_subprocess" time="0.064" /><testcase classname="tests.test_simulation_metrics" name="test_noise_reproducible_snr[white]" time="0.003" /><testcase classname="tests.test_simulation_metrics" name="test_noise_reproducible_snr[pink]" time="0.004" /><testcase classname="tests.test_simulation_metrics" name="test_noise_reproducible_snr[wind]" time="0.007" /><testcase classname="tests.test_simulation_metrics" name="test_noise_reproducible_snr[traffic]" time="0.008" /><testcase classname="tests.test_simulation_metrics" name="test_noise_reproducible_snr[crowd]" time="0.008" /><testcase classname="tests.test_simulation_metrics" name="test_codec[alaw]" time="0.002" /><testcase classname="tests.test_simulation_metrics" name="test_codec[ulaw]" time="0.002" /><testcase classname="tests.test_simulation_metrics" name="test_packet_loss_and_lowpass" time="0.004" /><testcase classname="tests.test_simulation_metrics" name="test_wer_and_business_scoring" time="0.001" /><testcase classname="tests.test_simulation_metrics" name="test_bounded_frontend_data" time="0.008" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[1]" time="0.006" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[7]" time="0.005" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[79]" time="0.019" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[80]" time="0.020" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[81]" time="0.019" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[177]" time="0.030" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[803]" time="0.141" /><testcase classname="tests.test_streaming" name="test_partial_frames_and_duration[8000]" time="1.063" /><testcase classname="tests.test_streaming" name="test_resampler_alignment_and_tail" time="0.007" /><testcase classname="tests.test_streaming" name="test_reset_and_isolation_and_limits" time="0.034" /><testcase classname="tests.test_streaming" name="test_runtime_fallback_and_delay_aligned_mix" time="0.012" /><testcase classname="tests.test_streaming" name="test_unavailable_is_explicit" time="0.002" /><testcase classname="tests.test_streaming" name="test_real_rnnoise_and_offline" time="0.299" /><testcase classname="tests.test_streaming" name="test_actual_deepfilter" time="0.705" /><testcase classname="tests.test_streaming" name="test_short_benchmark" time="0.103" /><testcase classname="tests_rescue.test_legacy_inference" name="test_actual_legacy_reset_and_separate_native_states" time="0.037" /><testcase classname="tests_rescue.test_legacy_inference" name="test_actual_legacy_telephone_partitions_duration_delay_and_flush" time="1.570" /><testcase classname="tests_rescue.test_legacy_inference" name="test_actual_legacy_offline_inference" time="0.051" /><testcase classname="tests_rescue.test_legacy_inference" name="test_legacy_runtime_failure_is_explicit_bounded_fallback" time="0.032" /><testcase classname="tests_rescue.test_neural_candidates" name="test_actual_model_cpu_state_reset_and_native_output[CallV4-call_denoiser_v4.onnx]" time="0.012"><failure message="audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment">path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/call_denoiser_v4.onnx')
+candidate = 'call_v4'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+&gt;           import onnxruntime as ort
+E           ModuleNotFoundError: No module named 'onnxruntime'
+
+evaluation\neural_candidates.py:32: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+cls = &lt;class 'evaluation.neural_candidates.CallV4'&gt;
+filename = 'call_denoiser_v4.onnx'
+
+    @pytest.mark.neural
+    @pytest.mark.parametrize('cls,filename',[(CallV4,'call_denoiser_v4.onnx'),(DPDFNet8k,'dpdfnet2_8khz.onnx')])
+    def test_actual_model_cpu_state_reset_and_native_output(cls,filename):
+&gt;       engine=cls(ASSET_DIR/filename)
+
+tests_rescue\test_neural_candidates.py:22:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+evaluation\neural_candidates.py:134: in __init__
+    self.runtime=cpu_model(path,self.name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/call_denoiser_v4.onnx')
+candidate = 'call_v4'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+            import onnxruntime as ort
+        except ImportError as exc:
+&gt;           raise ModelUnavailable('Use the isolated CPU ONNX experiment environment') from exc
+E           audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment
+
+evaluation\neural_candidates.py:34: ModelUnavailable</failure></testcase><testcase classname="tests_rescue.test_neural_candidates" name="test_actual_model_cpu_state_reset_and_native_output[DPDFNet8k-dpdfnet2_8khz.onnx]" time="0.025"><failure message="audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment">path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/dpdfnet2_8khz.onnx')
+candidate = 'dpdfnet_8k'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+&gt;           import onnxruntime as ort
+E           ModuleNotFoundError: No module named 'onnxruntime'
+
+evaluation\neural_candidates.py:32: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+cls = &lt;class 'evaluation.neural_candidates.DPDFNet8k'&gt;
+filename = 'dpdfnet2_8khz.onnx'
+
+    @pytest.mark.neural
+    @pytest.mark.parametrize('cls,filename',[(CallV4,'call_denoiser_v4.onnx'),(DPDFNet8k,'dpdfnet2_8khz.onnx')])
+    def test_actual_model_cpu_state_reset_and_native_output(cls,filename):
+&gt;       engine=cls(ASSET_DIR/filename)
+
+tests_rescue\test_neural_candidates.py:22:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+evaluation\neural_candidates.py:76: in __init__
+    self.runtime = cpu_model(path, self.name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/dpdfnet2_8khz.onnx')
+candidate = 'dpdfnet_8k'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+            import onnxruntime as ort
+        except ImportError as exc:
+&gt;           raise ModelUnavailable('Use the isolated CPU ONNX experiment environment') from exc
+E           audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment
+
+evaluation\neural_candidates.py:34: ModelUnavailable</failure></testcase><testcase classname="tests_rescue.test_neural_candidates" name="test_actual_pipeline_partition_duration_alignment_and_isolation[CallV4-call_denoiser_v4.onnx]" time="0.016"><failure message="audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment">path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/call_denoiser_v4.onnx')
+candidate = 'call_v4'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+&gt;           import onnxruntime as ort
+E           ModuleNotFoundError: No module named 'onnxruntime'
+
+evaluation\neural_candidates.py:32: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+cls = &lt;class 'evaluation.neural_candidates.CallV4'&gt;
+filename = 'call_denoiser_v4.onnx'
+
+    @pytest.mark.neural
+    @pytest.mark.parametrize('cls,filename',[(CallV4,'call_denoiser_v4.onnx'),(DPDFNet8k,'dpdfnet2_8khz.onnx')])
+    def test_actual_pipeline_partition_duration_alignment_and_isolation(cls,filename):
+        x=read_wav(ROOT/'samples/development_noisy.wav').samples;raw=float_to_pcm(x)
+        factory=lambda _:cls(ASSET_DIR/filename)
+        cfg=PipelineConfig(model='onnx',fail_safe=False)
+        outputs=[]
+        for chunk in (40,160,617):
+&gt;           with StreamingSession(cfg,factory=factory) as session:
+
+tests_rescue\test_neural_candidates.py:44:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+audio_pipeline\streaming.py:19: in __init__
+    self.reset()
+audio_pipeline\streaming.py:25: in reset
+    self.engine=self.factory(self.config)
+tests_rescue\test_neural_candidates.py:40: in &lt;lambda&gt;
+    factory=lambda _:cls(ASSET_DIR/filename)
+evaluation\neural_candidates.py:134: in __init__
+    self.runtime=cpu_model(path,self.name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/call_denoiser_v4.onnx')
+candidate = 'call_v4'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+            import onnxruntime as ort
+        except ImportError as exc:
+&gt;           raise ModelUnavailable('Use the isolated CPU ONNX experiment environment') from exc
+E           audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment
+
+evaluation\neural_candidates.py:34: ModelUnavailable</failure></testcase><testcase classname="tests_rescue.test_neural_candidates" name="test_actual_pipeline_partition_duration_alignment_and_isolation[DPDFNet8k-dpdfnet2_8khz.onnx]" time="0.026"><failure message="audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment">path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/dpdfnet2_8khz.onnx')
+candidate = 'dpdfnet_8k'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+&gt;           import onnxruntime as ort
+E           ModuleNotFoundError: No module named 'onnxruntime'
+
+evaluation\neural_candidates.py:32: ModuleNotFoundError
+
+The above exception was the direct cause of the following exception:
+
+cls = &lt;class 'evaluation.neural_candidates.DPDFNet8k'&gt;
+filename = 'dpdfnet2_8khz.onnx'
+
+    @pytest.mark.neural
+    @pytest.mark.parametrize('cls,filename',[(CallV4,'call_denoiser_v4.onnx'),(DPDFNet8k,'dpdfnet2_8khz.onnx')])
+    def test_actual_pipeline_partition_duration_alignment_and_isolation(cls,filename):
+        x=read_wav(ROOT/'samples/development_noisy.wav').samples;raw=float_to_pcm(x)
+        factory=lambda _:cls(ASSET_DIR/filename)
+        cfg=PipelineConfig(model='onnx',fail_safe=False)
+        outputs=[]
+        for chunk in (40,160,617):
+&gt;           with StreamingSession(cfg,factory=factory) as session:
+
+tests_rescue\test_neural_candidates.py:44:
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+audio_pipeline\streaming.py:19: in __init__
+    self.reset()
+audio_pipeline\streaming.py:25: in reset
+    self.engine=self.factory(self.config)
+tests_rescue\test_neural_candidates.py:40: in &lt;lambda&gt;
+    factory=lambda _:cls(ASSET_DIR/filename)
+evaluation\neural_candidates.py:76: in __init__
+    self.runtime = cpu_model(path, self.name)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+path = WindowsPath('C:/Users/Public/classtasks/quantum-speech-enhancement/work/latency-rescue/assets/dpdfnet2_8khz.onnx')
+candidate = 'dpdfnet_8k'
+
+    def cpu_model(path, candidate):
+        path = Path(path); spec = ASSETS[candidate]
+        if not path.is_file() or path.stat().st_size != spec['bytes']:
+            raise ModelUnavailable('Candidate model missing or wrong size; provision explicitly offline')
+        data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() != spec['sha256']:
+            raise ModelUnavailable('Candidate artifact SHA256 mismatch')
+        try:
+            import onnxruntime as ort
+        except ImportError as exc:
+&gt;           raise ModelUnavailable('Use the isolated CPU ONNX experiment environment') from exc
+E           audio_pipeline.exceptions.ModelUnavailable: Use the isolated CPU ONNX experiment environment
+
+evaluation\neural_candidates.py:34: ModelUnavailable</failure></testcase><testcase classname="tests_rescue.test_neural_candidates" name="test_asset_integrity_rejects_wrong_bytes_before_runtime" time="0.040" /></testsuite></testsuites>

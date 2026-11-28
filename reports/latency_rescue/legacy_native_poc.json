@@ -1,0 +1,53 @@
+{
+  "actual_native_inference": true,
+  "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+  "native_bytes": 118272,
+  "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+  "frame_samples": 480,
+  "native_sample_rate": 48000,
+  "cases": [
+    {
+      "condition": "clean",
+      "native_waveform_lag_samples": 479,
+      "native_waveform_lag_ms": 9.979166666666666,
+      "normalized_peak": 0.9961475133895874,
+      "direct_neural_service_ms": {
+        "min_ms": 0.112,
+        "mean_ms": 0.24241391941391943,
+        "p50_ms": 0.2823,
+        "p95_ms": 0.3111,
+        "p99_ms": 0.3426759999999999,
+        "max_ms": 0.3942
+      },
+      "quality_after_diagnostic_alignment": {
+        "snr_db": 21.125355853300256,
+        "si_sdr_db": 21.106904937758486,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      }
+    },
+    {
+      "condition": "noisy",
+      "native_waveform_lag_samples": 479,
+      "native_waveform_lag_ms": 9.979166666666666,
+      "normalized_peak": 0.8268052935600281,
+      "direct_neural_service_ms": {
+        "min_ms": 0.2708,
+        "mean_ms": 0.2895750915750916,
+        "p50_ms": 0.2868,
+        "p95_ms": 0.31342,
+        "p99_ms": 0.33032399999999995,
+        "max_ms": 0.3391
+      },
+      "quality_after_diagnostic_alignment": {
+        "snr_db": 6.404374065478543,
+        "si_sdr_db": 5.3363804581812735,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      }
+    }
+  ],
+  "sampled_rss_bytes": 89595904,
+  "affinity": [
+    0
+  ],
+  "method": "Historical create/destroy/process ABI bound explicitly (the old source has no modern frame-size getter). Existing frame conversion/inference routine is unchanged; current20ms metadata is not used. Correlation of actual native output characterizes waveform shift before creating an adapter. The known480sample source overlap is retained conservatively; the observed479sample peak reflects filtering/phase. Offline input resampling/alignment here is diagnostic, not causal acceptance."
+}

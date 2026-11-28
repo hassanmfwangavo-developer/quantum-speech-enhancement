@@ -1,0 +1,24 @@
+{
+  "passed": 120,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0,
+  "original_tests_preserved": 106,
+  "new_cases": 14,
+  "main_test_cases": 111,
+  "optional_rescue_cases": 9,
+  "seconds": 22.463,
+  "warnings": [
+    "Starlette TestClient httpx integration deprecated; existing compatibility retained",
+    "audioop deprecated forPython3.13; this project usesPython3.11 and excludes>=3.13"
+  ],
+  "environment": "Isolated CPUORT environment; main packages reused unchanged",
+  "actual_neural_engines": [
+    "modern RNNoise",
+    "DeepFilterNet3 file",
+    "DPDFNet8k CPUORT",
+    "CallV4 CPUORT",
+    "legacy RNNoise native"
+  ],
+  "original_test_assertions_changed": false
+}

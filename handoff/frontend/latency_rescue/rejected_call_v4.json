@@ -1,0 +1,16 @@
+{
+  "detail": [
+    {
+      "type": "literal_error",
+      "loc": [
+        "query",
+        "model"
+      ],
+      "msg": "Input should be 'auto', 'rnnoise', 'rnnoise_legacy', 'deepfilter', 'passthrough' or 'dsp'",
+      "input": "call_v4",
+      "ctx": {
+        "expected": "'auto', 'rnnoise', 'rnnoise_legacy', 'deepfilter', 'passthrough' or 'dsp'"
+      }
+    }
+  ]
+}

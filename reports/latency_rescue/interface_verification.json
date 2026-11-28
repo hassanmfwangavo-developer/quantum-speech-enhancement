@@ -1,0 +1,42 @@
+{
+  "actual_localhost_http": [
+    {
+      "case": "health",
+      "status": 200
+    },
+    {
+      "case": "models",
+      "status": 200
+    },
+    {
+      "case": "enhance_legacy",
+      "status": 200
+    },
+    {
+      "case": "metrics_legacy",
+      "status": 200
+    },
+    {
+      "case": "benchmark_legacy",
+      "status": 200
+    },
+    {
+      "case": "rejected_call_v4",
+      "status": 422
+    }
+  ],
+  "cli_exit_code": 0,
+  "output_sha256": "d0d62ea54771b1a68e897a8ca69de55639b78e186bc327fae6a4f3b05a173099",
+  "output_samples": 21525,
+  "output_format": "8000Hz mono PCM16",
+  "http_matches_cli_bytes": true,
+  "offline_actual_native_inference": true,
+  "offline_scope": "Python connect/urlopen denied; no system firewall claim",
+  "default_unchanged": "rnnoise",
+  "contract_version": "1.1",
+  "main_onnxruntime_installed": false,
+  "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+  "model_license_approval": false,
+  "rejected_candidate_not_exposed": "call_v4 returns422",
+  "preview_audio": "samples/latency_rescue_rnnoise_legacy.wav; CC BY-SA4.0 FSDD derivative; no model binaries included"
+}

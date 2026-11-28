@@ -1,0 +1,56 @@
+{
+  "main_python": "3.11.9",
+  "main_onnxruntime_installed": false,
+  "core_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "python-multipart": "0.0.34",
+    "psutil": "6.1.1"
+  },
+  "available_memory_bytes_after_experiments": 4039352320,
+  "free_disk_bytes": 11401035776,
+  "candidates": {
+    "call_v4": {
+      "timing": {
+        "controlled_max_ms": 25.380999999999858,
+        "paced_max_ms": 20.889999999999873,
+        "all_actual_neural_alignment_verified": true,
+        "strict_30ms_timing_achieved": true
+      },
+      "file_x": 6.790974325563443,
+      "stream_x": 7.204525747519055
+    },
+    "dpdfnet_8k": {
+      "timing": {
+        "controlled_max_ms": 174.57370000000003,
+        "paced_max_ms": 69.80459999999994,
+        "all_actual_neural_alignment_verified": true,
+        "strict_30ms_timing_achieved": false
+      },
+      "file_x": 2.317179074412139,
+      "stream_x": 2.870848035750436
+    },
+    "rnnoise": {
+      "timing": {
+        "controlled_max_ms": 34.47530000000006,
+        "paced_max_ms": 35.73540000000003,
+        "all_actual_neural_alignment_verified": true,
+        "strict_30ms_timing_achieved": false
+      },
+      "file_x": 5.750354522825029,
+      "stream_x": 5.871594275281507
+    },
+    "rnnoise_legacy": {
+      "timing": {
+        "controlled_max_ms": 23.26819999999998,
+        "paced_max_ms": 26.262299999999982,
+        "all_actual_neural_alignment_verified": true,
+        "strict_30ms_timing_achieved": true
+      },
+      "file_x": 14.86191571439934,
+      "stream_x": 15.365795156996425
+    }
+  }
+}

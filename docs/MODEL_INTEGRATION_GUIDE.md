@@ -27,3 +27,8 @@ Acceptance: actual offline CPU inference, hashes/license, finite normalized wave
 ## Final Phase 3 handoff
 
 Current implementation/evidence supersedes historical counts/timings above: [final implementation](../FINAL_IMPLEMENTATION_REPORT.md), [acceptance](../reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](../reports/FINAL_BENCHMARK_REPORT.md), [team handoff](../handoff/README.md). Final suite 106 passed,0 failures/errors/skips; actual HTTP and both neural engines verified. Strict 30 ms not achieved; representative/official WER, actual supplier model/ASR and Linux execution pending. RNNoiseweight rights remain unresolved. [Final investigation](../reports/final/LATENCY_AND_LICENSING.md) and [dependency/security review](../reports/final/SECURITY_AND_DEPENDENCIES.md) record current primary-source checks, patchedAPIdependencies and exact limitations. Use the new handoff paired evaluator for JSON/CSV/Markdown; the legacy JSON-list evaluator remains compatible.
+## Latency rescue update — 2026-11-28
+
+A dedicated historical ABI adapter now supports explicit `rnnoise_legacy`, with pinned native/source identity, offline provisioning, state isolation, reset/flush and readiness. `auto` remains modern RNNoise. Legacy is a development option with unresolved weight rights and weaker noisy SNR; it has no commercial or official adoption approval.
+
+DPDF/Call spectral adapters stay in `evaluation/neural_candidates.py`, outside the supplier waveform ABI and API enum. The supplier manifest/state/delay/license contract is unchanged; the actual fine-tuned model remains pending. See the [build guide](LEGACY_RNNOISE_BUILD.md), [comparison](../reports/NEURAL_CANDIDATE_COMPARISON.md) and [timing report](../reports/LATENCY_RESCUE_REPORT.md).

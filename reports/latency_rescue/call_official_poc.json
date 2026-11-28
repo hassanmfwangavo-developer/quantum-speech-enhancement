@@ -1,0 +1,178 @@
+{
+  "actual_official_onnx_inference": true,
+  "hf_revision": "f5f3710c414c6c500a2ed38df86e7524029ab64a",
+  "model_sha256": "5ddb35b6dbf5c4c3c0f7b712282b2d29e266350b208a12c3af174f639669e57b",
+  "metadata": {
+    "inputs": [
+      {
+        "name": "mag",
+        "shape": [
+          1,
+          1,
+          257
+        ],
+        "dtype": "tensor(float)"
+      },
+      {
+        "name": "h",
+        "shape": [
+          2,
+          1,
+          256
+        ],
+        "dtype": "tensor(float)"
+      }
+    ],
+    "outputs": [
+      {
+        "name": "mask",
+        "shape": [
+          1,
+          1,
+          257
+        ],
+        "dtype": "tensor(float)"
+      },
+      {
+        "name": "h_out",
+        "shape": [
+          2,
+          1,
+          256
+        ],
+        "dtype": "tensor(float)"
+      }
+    ],
+    "providers": [
+      "CPUExecutionProvider"
+    ],
+    "initialization_ms": 14.2181,
+    "analysis": 512,
+    "hop": 80,
+    "synthesis": 160,
+    "sample_rate": 16000
+  },
+  "cases": [
+    {
+      "case": "clean",
+      "gain": 1.0,
+      "native_waveform_lag_samples": 80,
+      "native_waveform_lag_ms": 5.0,
+      "correlation_peak": 0.48920124769210815,
+      "service_ms": {
+        "min_ms": 0.1801,
+        "mean_ms": 0.20351863468634684,
+        "p50_ms": 0.1854,
+        "p95_ms": 0.25316999999999995,
+        "p99_ms": 0.3579190000000005,
+        "max_ms": 3.8007
+      },
+      "throughput_x": 24.528112877593575,
+      "quality": {
+        "snr_db": 1.1585552198098972,
+        "si_sdr_db": -5.0222821162620965,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "active_rms_change_db": -7.594618201255798,
+      "stats": {
+        "samples": 43050,
+        "duration_seconds": 2.690625,
+        "rms": 0.029832547952888904,
+        "peak": 0.25202739238739014,
+        "clipping_rate": 0.0
+      }
+    },
+    {
+      "case": "clean",
+      "gain": 0.1,
+      "native_waveform_lag_samples": 80,
+      "native_waveform_lag_ms": 5.0,
+      "correlation_peak": 0.32703447341918945,
+      "service_ms": {
+        "min_ms": 0.1787,
+        "mean_ms": 0.1925446494464945,
+        "p50_ms": 0.1852,
+        "p95_ms": 0.2210299999999999,
+        "p99_ms": 0.28520200000000057,
+        "max_ms": 0.5412
+      },
+      "throughput_x": 25.92608030724649,
+      "quality": {
+        "snr_db": 0.05812931858534906,
+        "si_sdr_db": -9.216879197419965,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "active_rms_change_db": -33.90661954879761,
+      "stats": {
+        "samples": 43050,
+        "duration_seconds": 2.690625,
+        "rms": 0.00015013965394870533,
+        "peak": 0.001757340389303863,
+        "clipping_rate": 0.0
+      }
+    },
+    {
+      "case": "noisy",
+      "gain": 1.0,
+      "native_waveform_lag_samples": 80,
+      "native_waveform_lag_ms": 5.0,
+      "correlation_peak": 0.8429102301597595,
+      "service_ms": {
+        "min_ms": 0.178,
+        "mean_ms": 0.1961328413284133,
+        "p50_ms": 0.1851,
+        "p95_ms": 0.23959,
+        "p99_ms": 0.32502400000000015,
+        "max_ms": 0.4384
+      },
+      "throughput_x": 25.451770394340787,
+      "quality": {
+        "snr_db": 6.626521838955757,
+        "si_sdr_db": 6.317645875126205,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "active_rms_change_db": -2.733807861804962,
+      "stats": {
+        "samples": 43050,
+        "duration_seconds": 2.690625,
+        "rms": 0.05237115120095636,
+        "peak": 0.3462497889995575,
+        "clipping_rate": 0.0
+      }
+    },
+    {
+      "case": "noisy",
+      "gain": 0.1,
+      "native_waveform_lag_samples": 80,
+      "native_waveform_lag_ms": 5.0,
+      "correlation_peak": 0.7873043417930603,
+      "service_ms": {
+        "min_ms": 0.1779,
+        "mean_ms": 0.189629889298893,
+        "p50_ms": 0.1827,
+        "p95_ms": 0.21706999999999996,
+        "p99_ms": 0.2820950000000003,
+        "max_ms": 0.4667
+      },
+      "throughput_x": 26.32458449845008,
+      "quality": {
+        "snr_db": 3.8062818102030334,
+        "si_sdr_db": 3.66833964063559,
+        "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+      },
+      "active_rms_change_db": -6.1254918575286865,
+      "stats": {
+        "samples": 43050,
+        "duration_seconds": 2.690625,
+        "rms": 0.003546998206988157,
+        "peak": 0.027213850989937782,
+        "clipping_rate": 0.0
+      }
+    }
+  ],
+  "sampled_rss_bytes": 118681600,
+  "affinity": [
+    0
+  ],
+  "scope": "Native16k characterization with offline input resampling for test signals only; not total telephone causal latency. Official stream.py unchanged, actual model; no mask floor/passthrough. Waveform shift and frame accumulation are separate."
+}

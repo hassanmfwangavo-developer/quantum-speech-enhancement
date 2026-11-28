@@ -1,0 +1,6 @@
+{
+  "return_code": 1,
+  "stderr": "probe.c:1:1: error: Unexpected\n",
+  "object_created": false,
+  "scope": "Header-free tiny compilation in original writable chat workspace, one core,15s cap"
+}

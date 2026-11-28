@@ -43,3 +43,8 @@ with pipeline.create_session() as session:
 ```
 
 Stage any approved replacement under a new version directory; never overwrite the known baseline asset/manifest. Preserve configuration and acceptance report hashes. Validate offline Python/CLI integration before exposing a new choice to the frontend (the current HTTP enum deliberately omits ONNX paths). Rollback selects `rnnoise` and its existing asset hash; do not bypass unresolved commercial weight rights. Claverfred owns model/training/export; Gloria owns adapter validation; Wilson owns adoption/licensing.
+## Latency rescue update — 2026-11-28
+
+The explicit legacy RNNoise profile is implemented and verified with actual stateful native inference. It remains a development option and does not replace Claverfred's pending supplier model. See the [source hash manifest](legacy-source-manifest.json) and [portable build/offline provisioning](../../docs/LEGACY_RNNOISE_BUILD.md).
+
+New DPDF/Call spectral adapters are comparisons rather than automatic waveform interface conversions. The actual supplier artifact, declared sampling/state/delay vectors, license provenance and word preservation review remain required. Existing intake manifests and the evaluation boundary are unchanged. [Current comparison](../../reports/NEURAL_CANDIDATE_COMPARISON.md).

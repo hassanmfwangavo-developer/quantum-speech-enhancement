@@ -1,0 +1,6 @@
+{
+  "return_code": 1,
+  "stderr": "probe.c:1:1: error: '__declspec' attributes are not enabled; use '-fdeclspec' or '-fms-extensions' to enable support for __declspec attributes\r\n    1 | __declspec(dllexport) int qse_probe(void) { return 7; }\r\n      | ^\r\n1 error generated.\r\n",
+  "object_created": false,
+  "scope": "Standalone Clang frontend inside the same approved compiler; no additional tool download"
+}

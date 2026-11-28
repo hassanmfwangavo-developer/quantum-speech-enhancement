@@ -1,5 +1,7 @@
 # Quantum speech enhancement — final team handoff
 
+Current latency rescue (2026-11-28): the explicit legacy profile with 10 ms callers achieved the observed under 30 ms target; modern RNNoise remains the default. All 120 tests passed. See the [current report](../reports/LATENCY_RESCUE_REPORT.md) for quality, licensing and validation limits. Earlier phase measurements below are historical.
+
 Gloria's CPU pipeline, CLI and backend are implemented. The working neural engines are RNNoise streaming and DeepFilterNet3 file inference. Contract version remains **1.1**, service/package **0.2.0**. The independent implementation is ready for team integration; official acceptance is still gated by measured latency, rights, representative speech, supplier model and target server verification.
 
 | Owner | Start here | Required next input |
@@ -24,3 +26,8 @@ Reproduce final performance with `scripts/final_benchmark.py` (short, one-core, 
 Replacement model: copy the reviewed artifact into ignored `models/`, validate its manifest/hash/license/vectors, execute `scripts/accept_model.py`, then use the Python streaming interface with `PipelineConfig(model='onnx', model_path=...)`. This is an integration interface, not a claim that Claverfred's model has been delivered. Roll back by selecting the existing RNNoise adapter and its recorded asset hash, subject to the same license gate.
 
 Private evaluation stays on Quantum's authorized infrastructure, with frozen settings and aggregate exports only. Its official clips never enter development, training, tuning, augmentation or model selection. There is no remote Git configured and no remote push was performed.
+## Latency rescue update — 2026-11-28
+
+The current entry point is the [latency rescue report](../reports/LATENCY_RESCUE_REPORT.md): the explicit legacy profile with 10 ms callers achieved the local strict 30 ms target, 14.862× file throughput and 15.366× streaming throughput. All 120 tests passed.
+
+Modern RNNoise remains the default because of the quality tradeoff, weight rights and representative validation gates. Updated frontend OpenAPI and actual HTTP captures are available; the supplier model/ASR boundary is unchanged. The native build is reproducible with the approved portable compiler, which is excluded along with model weights. Linux execution, Swahili/mixed WER, official Quantum acceptance and commercial weight approval remain pending. Existing Phase 3 reports/captures remain historical evidence.

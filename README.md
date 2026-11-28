@@ -1,5 +1,7 @@
 # Quantum Speech Enhancement
 
+Current latency rescue (2026-11-28): the explicit legacy profile with 10 ms callers achieved the observed under 30 ms target; modern RNNoise remains the default. All 120 tests passed. See the [current report](reports/LATENCY_RESCUE_REPORT.md) for quality, licensing and validation limits. Earlier phase measurements below are historical.
+
 Real-Time AI-Based Speech Enhancement System for Telephone Voice Applications · Quantum Intelligence Company Limited · Tanzania IndabaX 2026.
 
 Telephone noise, low-volume callers and network artifacts can damage downstream recognition. This offline CPU prototype cleans 8 kHz mono PCM16 audio before the existing ASR, without generating replacement speech. Swahili/English/code-switch preservation and official recognition improvement remain objectives requiring independent data.
@@ -86,3 +88,8 @@ Tiny-fixture aligned SNR and level checks are in [Phase 2 multilingual/developme
 **RNNoise model-weight rights remain an adoption/redistribution blocker.** [Licensing review](docs/MODEL_LICENSING_REVIEW.md) distinguishes code, provider packaging and embedded weights; DeepFilterNet has an explicit upstream code/weight license statement but does not solve this adapter's streaming delay. Project source licensing remains an owner decision. [Known limitations](docs/KNOWN_LIMITATIONS.md) and [traceability](docs/REQUIREMENTS_TRACEABILITY.md) identify remaining acceptance work.
 
 The original five commits are ancestors of the Phase 2 history on `feature/audio-pipeline`. No remote is configured and nothing was pushed. Restore the complete delivered bundle with `git clone -b feature/audio-pipeline <PHASE2_BUNDLE> quantum-speech-enhancement-restored`; inspect history before any later team integration. The user must separately confirm the future team remote/branch structure, fetch/review/merge safely, rerun tests and push through their own account. Do not force-push or overwrite team work.
+## Latency rescue update — 2026-11-28
+
+The latest [latency rescue report](reports/LATENCY_RESCUE_REPORT.md) adds explicit development option `rnnoise_legacy`. With 10 ms callers it measured 23.268 ms controlled and 26.262 ms paced maximum latency, 14.862× file throughput and 15.366× streaming throughput. Actual neural inference and all 120 tests passed. Modern RNNoise remains the default.
+
+The [comparison](reports/NEURAL_CANDIDATE_COMPARISON.md) includes rejected DPDF/Call models and quality/rights restrictions. The [build/provision guide](docs/LEGACY_RNNOISE_BUILD.md) uses isolated local tools and offline inference after asset preparation. Weight commercial rights, multilingual WER, Linux and official startup acceptance remain pending. Earlier phase counts/results are historical; use the current report for rescue acceptance.

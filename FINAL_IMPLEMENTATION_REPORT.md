@@ -1,5 +1,7 @@
 # Final implementation report — Quantum speech enhancement
 
+Current latency rescue (2026-11-28): the explicit legacy profile with 10 ms callers achieved the observed under 30 ms target; modern RNNoise remains the default. All 120 tests passed. See the [current report](reports/LATENCY_RESCUE_REPORT.md) for quality, licensing and validation limits. Earlier phase measurements below are historical.
+
 Final independent Phase 3 delivery, 2026-11-28. Gloria Beneth Mbilinyi, Audio Pipeline & Python ML Lead. Continued on `feature/audio-pipeline` from Phase 2 commit 1652dadbcd4a0c9ccf9d6a00f7eed2bff3c4341d. Original source, reports and all 13 prior commits are preserved. Final delivery HEAD/count/tree/archive/bundle facts are recorded after commits in the separate delivery manifest, avoiding a self-referential source-commit hash.
 
 ## Delivered behavior
@@ -41,3 +43,8 @@ Managed targeted source review at immutable Phase 2 HEAD reported no source find
 TZS 0, CPU-only, existingPython 3.11 venv, short bounded workloads. Initial availableRAM 5.07 GB/free disk 12.37 GB checked before installation. Only small API dependency wheels were installed; no paid API/cloud/GPU/CUDA/training/administrator/system/compiler/VM/WSL/Docker operations. No temperatures or hard scheduler guarantees were claimed. No private data/credentials/uncertain models/environments are included in transfer. No remote was configured or push performed.
 
 Delivery names: `quantum-speech-enhancement-final-source.zip`, `quantum-speech-enhancement-final.bundle`, this report, acceptance/benchmark reports and `FINAL_DELIVERY_MANIFEST.json`. ZIP is checked against committed paths, CRC and HEAD; bundle is verified and original ancestors retained. Actual final hashes/counts/status are recorded in the delivery manifest and copied report's post-commit note. `.git` remains intact in the actual project; source ZIP omits it because the verified bundle transfers complete history. No speculative further independent development phase is proposed.
+## Latency rescue update — 2026-11-28
+
+The latest remediation and current test/timing status are in [reports/LATENCY_RESCUE_REPORT.md](reports/LATENCY_RESCUE_REPORT.md) and the [comparison](reports/NEURAL_CANDIDATE_COMPARISON.md). The explicit legacy development profile with 10 ms callers achieved 23.268 ms controlled and 26.262 ms paced maximum latency, 14.862× file throughput and 15.366× streaming throughput, with 120 passing tests.
+
+Modern RNNoise remains the default. The quality tradeoff and commercial weight, representative WER, Linux and official acceptance gates remain. Original Phase 3 evidence is retained as historical evidence.

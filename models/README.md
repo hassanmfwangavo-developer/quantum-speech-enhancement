@@ -17,3 +17,8 @@ Linux assets and hashes are pinned in `audio_pipeline/native_assets.py`; archive
 DeepFilterNet: `python scripts/fetch_deepfilter.py` explicitly downloads an official 0.5.6 CPU executable with embedded DeepFilterNet3. Windows: 26,912,256 bytes, SHA256 `75e11fa16445f560cb6b021521ddb89e89270d13b83089705d98776f58fd7915`; Linux x86_64: 36,417,296 bytes, hash recorded during target verification. This is a file adapter with cancellation/deadline child cleanup, not a live Python DFN stream. No PyTorch/CUDA/FFmpeg is required.
 
 Sources: [pinned provider](https://pypi.org/project/pyrnnoise/0.4.6/), [official DeepFilterNet release](https://github.com/Rikorose/DeepFilterNet/releases/tag/v0.5.6). Supplier ONNX JSON is an example with a zero-hash placeholder, not an exported model. Actual artifacts and metadata must come from Claverfred and pass the model integration contract.
+## Latency rescue update — 2026-11-28
+
+Explicit `rnnoise_legacy` requires a separately built, verified Windows AMD64 DLL under ignored `models/rnnoise_legacy/`, plus `runtime.json`. There is no automatic download or baseline change. See the [build/provision guide](../docs/LEGACY_RNNOISE_BUILD.md) and [source hash manifest](../handoff/model/legacy-source-manifest.json).
+
+Expected DLL: 118,272 bytes, SHA256 `428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8`. The runtime checks integrity before loading. Historical weights are not commercially cleared; no model binary is redistributed. DPDF/Call ONNX assets remain explicit isolated experiments under ignored work. Tested runtime pins, quality decisions and licenses are in the [comparison](../reports/NEURAL_CANDIDATE_COMPARISON.md).

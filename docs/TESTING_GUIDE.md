@@ -40,3 +40,17 @@ WER uses corpus edit errors/reference words, Unicode casefold, punctuation-to-sp
 ## Final Phase 3 handoff
 
 Current implementation/evidence supersedes historical counts/timings above: [final implementation](../FINAL_IMPLEMENTATION_REPORT.md), [acceptance](../reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](../reports/FINAL_BENCHMARK_REPORT.md), [team handoff](../handoff/README.md). Final suite 106 passed,0 failures/errors/skips; actual HTTP and both neural engines verified. Strict 30 ms not achieved; representative/official WER, actual supplier model/ASR and Linux execution pending. RNNoiseweight rights remain unresolved. [Final investigation](../reports/final/LATENCY_AND_LICENSING.md) and [dependency/security review](../reports/final/SECURITY_AND_DEPENDENCIES.md) record current primary-source checks, patchedAPIdependencies and exact limitations. Use the new handoff paired evaluator for JSON/CSV/Markdown; the legacy JSON-list evaluator remains compatible.
+## Latency rescue update — 2026-11-28
+
+The combined suite passed 120 cases, with no failures, errors or skips, including all 106 original tests. Five new routine latency/integrity cases make 111 main cases; nine actual neural candidate/legacy cases in `tests_rescue` require separately provisioned assets and isolated CPU ORT. From the project root:
+
+```powershell
+work/latency-rescue/venv/Scripts/python.exe -m pytest tests tests_rescue -q --junitxml=work/rescue-recheck.xml
+.venv/Scripts/python.exe -m pip check
+work/latency-rescue/venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe scripts/verify_latency_rescue.py
+```
+
+The main venv intentionally has no ORT. A missing optional dependency is not neural acceptance, and skipped cases are not verified inference. To reproduce the isolated environment, create a Python 3.11 venv under ignored work and install main/API/test requirements plus `requirements-latency-rescue.txt`. This session reused unchanged main packages through an isolated `.pth`, adding only ORT/flatbuffers/protobuf. Environment evidence is in `reports/latency_rescue/dependency_checks.json`.
+
+Provision legacy using `docs/LEGACY_RNNOISE_BUILD.md`; fetch the small pinned ONNX models explicitly with `scripts/fetch_neural_candidate.py`. Benchmark using `scripts/benchmark_latency_rescue.py` and `--output-dir work/rescue-recheck` to preserve delivered evidence. It defaults to three short repeats per clock/chunk. `scripts/compare_rescue_quality.py` includes the actual DeepFilterNet file baseline, not streaming acceptance. The report retains the intermediate wrong-environment failure and states current verification scope.

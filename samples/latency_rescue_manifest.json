@@ -1,0 +1,12 @@
+{
+  "source_manifest": "samples/manifest.json",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "FSDDv1.0.10, Jackson, Jakobovski and contributors",
+  "input": "development_noisy.wav",
+  "input_sha256": "08d290c91ac11323cf6a77ed052f1411e8ad03a75d8210ca9f5a83b804c4fa44",
+  "output": "latency_rescue_rnnoise_legacy.wav",
+  "output_sha256": "d0d62ea54771b1a68e897a8ca69de55639b78e186bc327fae6a4f3b05a173099",
+  "transformation": "Actual explicit legacy neural profile, wet0.8,40Hzhighpass,0dBgain,8kmonoPCM16; no extra waveform shift beyond declared pipeline alignment",
+  "model_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+  "private_data": false
+}

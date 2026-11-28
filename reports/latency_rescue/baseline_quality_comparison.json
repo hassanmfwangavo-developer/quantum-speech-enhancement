@@ -1,0 +1,625 @@
+{
+  "input_samples": 21525,
+  "affinity": [
+    0
+  ],
+  "settings": {
+    "wet": 0.8,
+    "highpass_hz": 40,
+    "gain_db": 0
+  },
+  "input_metrics": {
+    "snr_db": 5.000001652714646,
+    "si_sdr_db": 5.0756544669028605,
+    "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+  },
+  "engines": {
+    "rnnoise": [
+      {
+        "condition": "clean",
+        "input_gain": 1.0,
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "metrics": {
+          "snr_db": 13.05451667213935,
+          "si_sdr_db": 12.834604200487298,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.21411094814538956,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.06981362977850641,
+          "peak": 0.413726806640625,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "clean",
+        "input_gain": 0.1,
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "metrics": {
+          "snr_db": 13.31755796969518,
+          "si_sdr_db": 13.120418868927239,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.1322844810783863,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.0070474857901224415,
+          "peak": 0.0418701171875,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noisy",
+        "input_gain": 1.0,
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "metrics": {
+          "snr_db": 8.426155072063144,
+          "si_sdr_db": 7.773335182641895,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.9862986207008362,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.06439118794893842,
+          "peak": 0.41156005859375,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noisy",
+        "input_gain": 0.1,
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "metrics": {
+          "snr_db": 8.732741931588398,
+          "si_sdr_db": 8.109941963375624,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.7630705833435059,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.00660371859279174,
+          "peak": 0.0406494140625,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noise_only",
+        "input_gain": 1.0,
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "metrics": null,
+        "active_rms_change_db": null,
+        "rms_noise_suppression_db": 14.341450929641724,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.007705770074619794,
+          "peak": 0.03411865234375,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noise_only",
+        "input_gain": 0.1,
+        "model": {
+          "name": "rnnoise",
+          "version": "0.4.6",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 20.0,
+          "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+          "streaming": true,
+          "asset_verified": true,
+          "provisioning": "standalone native asset",
+          "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification"
+        },
+        "metrics": null,
+        "active_rms_change_db": null,
+        "rms_noise_suppression_db": 14.400824308395386,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.0007653274999310079,
+          "peak": 0.003387451171875,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      }
+    ],
+    "rnnoise_legacy": [
+      {
+        "condition": "clean",
+        "input_gain": 1.0,
+        "model": {
+          "name": "rnnoise_legacy",
+          "version": "xiph-2938bcf-zig0.15.2",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 10.0,
+          "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+          "streaming": true,
+          "asset_verified": true,
+          "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+          "native_bytes": 118272,
+          "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+          "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+          "development_only": true,
+          "commercial_approval": false,
+          "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+          "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+          "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter"
+        },
+        "metrics": {
+          "snr_db": 13.403998192965643,
+          "si_sdr_db": 13.228987224568625,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.06884508300572634,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.07098684030712708,
+          "peak": 0.43133544921875,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "clean",
+        "input_gain": 0.1,
+        "model": {
+          "name": "rnnoise_legacy",
+          "version": "xiph-2938bcf-zig0.15.2",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 10.0,
+          "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+          "streaming": true,
+          "asset_verified": true,
+          "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+          "native_bytes": 118272,
+          "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+          "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+          "development_only": true,
+          "commercial_approval": false,
+          "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+          "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+          "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter"
+        },
+        "metrics": {
+          "snr_db": 13.342329175084329,
+          "si_sdr_db": 13.15661243131461,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.09238528087735176,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.007078910366807445,
+          "peak": 0.043426513671875,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noisy",
+        "input_gain": 1.0,
+        "model": {
+          "name": "rnnoise_legacy",
+          "version": "xiph-2938bcf-zig0.15.2",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 10.0,
+          "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+          "streaming": true,
+          "asset_verified": true,
+          "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+          "native_bytes": 118272,
+          "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+          "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+          "development_only": true,
+          "commercial_approval": false,
+          "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+          "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+          "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter"
+        },
+        "metrics": {
+          "snr_db": 6.764744794583112,
+          "si_sdr_db": 5.747811574464832,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -1.3076309859752655,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.06206368124934019,
+          "peak": 0.4315185546875,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noisy",
+        "input_gain": 0.1,
+        "model": {
+          "name": "rnnoise_legacy",
+          "version": "xiph-2938bcf-zig0.15.2",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 10.0,
+          "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+          "streaming": true,
+          "asset_verified": true,
+          "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+          "native_bytes": 118272,
+          "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+          "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+          "development_only": true,
+          "commercial_approval": false,
+          "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+          "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+          "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter"
+        },
+        "metrics": {
+          "snr_db": 7.274337921668794,
+          "si_sdr_db": 6.373575915779563,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -1.0174421966075897,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.006440759680780349,
+          "peak": 0.042449951171875,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noise_only",
+        "input_gain": 1.0,
+        "model": {
+          "name": "rnnoise_legacy",
+          "version": "xiph-2938bcf-zig0.15.2",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 10.0,
+          "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+          "streaming": true,
+          "asset_verified": true,
+          "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+          "native_bytes": 118272,
+          "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+          "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+          "development_only": true,
+          "commercial_approval": false,
+          "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+          "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+          "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter"
+        },
+        "metrics": null,
+        "active_rms_change_db": null,
+        "rms_noise_suppression_db": 14.127748012542725,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.007897708637301907,
+          "peak": 0.034515380859375,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noise_only",
+        "input_gain": 0.1,
+        "model": {
+          "name": "rnnoise_legacy",
+          "version": "xiph-2938bcf-zig0.15.2",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "algorithmic_delay_ms": 10.0,
+          "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+          "streaming": true,
+          "asset_verified": true,
+          "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+          "native_bytes": 118272,
+          "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+          "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+          "development_only": true,
+          "commercial_approval": false,
+          "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+          "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+          "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter"
+        },
+        "metrics": null,
+        "active_rms_change_db": null,
+        "rms_noise_suppression_db": 12.258144617080688,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.0009794478153739858,
+          "peak": 0.00823974609375,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      }
+    ],
+    "deepfilter": [
+      {
+        "condition": "clean",
+        "input_gain": 1.0,
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "metrics": {
+          "snr_db": 15.133664747530704,
+          "si_sdr_db": 16.150401502345524,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -0.8745758235454559,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.06461436827068878,
+          "peak": 0.39221876859664917,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "clean",
+        "input_gain": 0.1,
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "metrics": {
+          "snr_db": 4.165391748739525,
+          "si_sdr_db": 3.97157907745245,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -5.46549379825592,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.0038090678269945303,
+          "peak": 0.02776656672358513,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noisy",
+        "input_gain": 1.0,
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "metrics": {
+          "snr_db": 9.279078545344381,
+          "si_sdr_db": 10.229780045579933,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -2.2492265701293945,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.055604075741454595,
+          "peak": 0.3354113698005676,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noisy",
+        "input_gain": 0.1,
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "metrics": {
+          "snr_db": 6.354560086498735,
+          "si_sdr_db": 6.8872737737605725,
+          "method": "sample-aligned; no gain fitting for SNR; 1e-20 energy floor"
+        },
+        "active_rms_change_db": -3.665912449359894,
+        "rms_noise_suppression_db": null,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.0047359828866157935,
+          "peak": 0.033833473920822144,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noise_only",
+        "input_gain": 1.0,
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "metrics": null,
+        "active_rms_change_db": null,
+        "rms_noise_suppression_db": 14.4598388671875,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.007601452465656203,
+          "peak": 0.03394436463713646,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      },
+      {
+        "condition": "noise_only",
+        "input_gain": 0.1,
+        "model": {
+          "name": "deepfilter",
+          "version": "0.5.6",
+          "model": "embedded DeepFilterNet3",
+          "neural": true,
+          "sample_rate": 48000,
+          "frame_size": 480,
+          "streaming": false,
+          "algorithmic_delay_ms": 30.0,
+          "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified"
+        },
+        "metrics": null,
+        "active_rms_change_db": null,
+        "rms_noise_suppression_db": 14.472204446792603,
+        "output_stats": {
+          "samples": 21525,
+          "duration_seconds": 2.690625,
+          "rms": 0.0007590638672063258,
+          "peak": 0.0033945043105632067,
+          "clipping_rate": 0.0
+        },
+        "fallback": false,
+        "exact_sample_count": true
+      }
+    ]
+  },
+  "scope": "Public FSDD English digits and synthetic noise, file-aligned output; no live latency or WER claim"
+}

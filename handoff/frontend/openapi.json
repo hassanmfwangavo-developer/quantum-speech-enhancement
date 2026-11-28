@@ -86,6 +86,7 @@
               "enum": [
                 "auto",
                 "rnnoise",
+                "rnnoise_legacy",
                 "deepfilter",
                 "passthrough",
                 "dsp"
@@ -150,6 +151,7 @@
             "schema": {
               "enum": [
                 "rnnoise",
+                "rnnoise_legacy",
                 "passthrough",
                 "dsp"
               ],

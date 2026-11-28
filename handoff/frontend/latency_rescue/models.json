@@ -1,0 +1,78 @@
+{
+  "models": [
+    {
+      "name": "rnnoise",
+      "version": "0.4.6",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "algorithmic_delay_ms": 20.0,
+      "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+      "streaming": true,
+      "asset_verified": true,
+      "provisioning": "standalone native asset",
+      "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "deepfilter",
+      "version": "0.5.6",
+      "model": "embedded DeepFilterNet3",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "streaming": false,
+      "algorithmic_delay_ms": 30.0,
+      "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "rnnoise_legacy",
+      "version": "xiph-2938bcf-zig0.15.2",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "algorithmic_delay_ms": 10.0,
+      "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+      "streaming": true,
+      "asset_verified": true,
+      "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+      "native_bytes": 118272,
+      "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+      "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+      "development_only": true,
+      "commercial_approval": false,
+      "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+      "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+      "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "passthrough",
+      "neural": false,
+      "available": true,
+      "ready": true
+    },
+    {
+      "name": "dsp",
+      "neural": false,
+      "available": true,
+      "ready": true
+    },
+    {
+      "name": "onnx",
+      "available": false,
+      "ready": false,
+      "reason": "Requires supplier manifest and compatible local model"
+    }
+  ],
+  "default": "rnnoise",
+  "contract_version": "1.1",
+  "selection_status": "Modern RNNoise baseline retained; explicit rnnoise_legacy low-delay development option. Speech/WER and exact weight rights review remain pending."
+}
