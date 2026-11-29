@@ -1,95 +1,217 @@
 # Quantum Speech Enhancement
 
-Current latency rescue (2026-11-28): the explicit legacy profile with 10 ms callers achieved the observed under 30 ms target; modern RNNoise remains the default. All 120 tests passed. See the [current report](reports/LATENCY_RESCUE_REPORT.md) for quality, licensing and validation limits. Earlier phase measurements below are historical.
+**Real-Time AI-Based Speech Enhancement for Telephone Voice Applications**
 
-Real-Time AI-Based Speech Enhancement System for Telephone Voice Applications · Quantum Intelligence Company Limited · Tanzania IndabaX 2026.
+Quantum Intelligence Company Limited · Tanzania IndabaX 2026
 
-Telephone noise, low-volume callers and network artifacts can damage downstream recognition. This offline CPU prototype cleans 8 kHz mono PCM16 audio before the existing ASR, without generating replacement speech. Swahili/English/code-switch preservation and official recognition improvement remain objectives requiring independent data.
+An offline, CPU-only audio processing prototype that reduces background noise before automatic speech recognition (ASR). It accepts 8 kHz mono PCM16 telephone audio, preserves streaming state and returns enhanced audio in the same format. It does not generate replacement speech.
 
-## Final Phase 3 delivery
+> **Development status:** Audio pipeline implemented and locally verified. The explicit `rnnoise_legacy` development profile achieved the observed sub-30 ms latency target with 10 ms caller chunks. Modern RNNoise remains the default. Official multilingual/ASR evaluation, commercial model-weight rights and Linux execution remain pending.
 
-**106 tests passed,0 failed/errors/skipped.** Actual RNNoise streaming andDeepFilterNet3 file inference remain verified. Final one-core file**7.562 x**, stream**7.650 x**; controlled 10 ms maximum**35.673 ms**, paced 10 ms maximum**46.097 ms**. **Strict 30 ms is not achieved; finite 5 x throughput is achieved.** Defaults/FIR/model architecture unchanged; no speed gain is inferred solely from run-to-run variation.
+## Current results
 
-New: consented recording importer, frozen paired evaluator with aggregate JSON/CSV/Markdown, supplier acceptance gate, explicitCLIwetmix, patched compatibleAPIdependencies and verified team handoffs. Start at [final implementation report](FINAL_IMPLEMENTATION_REPORT.md), [master handoff](handoff/README.md), [acceptance](reports/FINAL_ACCEPTANCE_REPORT.md), [benchmark](reports/FINAL_BENCHMARK_REPORT.md) and [presentation guide](docs/DEVELOPER_PRESENTATION_GUIDE.md).
+| Metric | Target | Latest verified development result |
+|---|---|---|
+| Controlled causal latency | < 30 ms | 23.268 ms |
+| Paced causal latency | < 30 ms | 26.262 ms |
+| Single-core file throughput | ≥ 5× real time | 14.862× |
+| Single-core streaming throughput | ≥ 5× real time | 15.366× |
+| Automated tests | All applicable tests pass | 120 passed; 0 failed, errors or skipped |
+| Audio output | 8 kHz mono PCM16 | Verified |
+| Software/API budget | TZS 0 | TZS 0 |
 
-Representative multilingual/soft-speech WER, official startup evaluation, actual supplier ONNX/ASR, Linux execution and RNNoiseweight rights remain external gates. API contract 1.1/service 0.2.0 is preserved. See exact owner/actions in the acceptance report.
+The timing results apply to `rnnoise_legacy` with 10 ms callers (80 samples / 160 bytes), one logical CPU, Windows AMD64 and Python 3.11.9. They are observed maxima across three short repeats per timing mode, not hard production guarantees. The benchmark used a 2.690625-second public English-digit fixture with synthetic noise. See the [latency rescue report](reports/LATENCY_RESCUE_REPORT.md) for all repeats, settings and limitations.
 
-## Historical Phase 2 result
+## Architecture
 
-**91 tests passed; no failures/errors/skips.** Both RNNoise streaming and DeepFilterNet3 file inference still run. The paired one-core run measured file throughput **6.90x → 7.46x** and sustained streaming **6.71x → 7.82x**. Resampling alone measured about 2x faster with unchanged FIR design/length and float32 rounding. Results vary by environment; earlier intermediate-run results are retained.
+```mermaid
+flowchart TD
+    A[Telephone audio: 8 kHz mono PCM16] --> B[Ingestion and validation]
+    B --> C[Normalization, high-pass filter and gain]
+    C --> D[Stateful polyphase FIR upsampling]
+    D --> E[Stateful neural denoiser]
+    E --> F[Aligned wet/dry mixing and output safety]
+    F --> G[Anti-alias downsampling]
+    G --> H[Enhanced 8 kHz mono PCM16]
+    H -.-> I[Startup ASR: external integration]
+```
 
-**The <30 ms target is not achieved:** controlled live capture-to-output maxima remain about 34 ms for 2.5–10 ms chunks, and the paced 10 ms run observed 35.52 ms. See [Phase 2 report](PHASE_2_OPTIMIZATION_REPORT.md), [paired results](reports/phase2/BENCHMARK_COMPARISON.md), [causal method](docs/LATENCY_METHODOLOGY.md). Original Phase 1 evidence is preserved under `reports/` and in the original five commits.
+The RNNoise adapters operate at 48 kHz with 480-sample frames. Each caller has an independent session that retains filter history, partial frames and neural state. The pipeline supports exact duration preservation, explicit fallback metadata, bounded resources and end-of-stream flushing. The core is accessible through Python, CLI and FastAPI.
 
-## Scope and team
+## Neural models and selection
 
-Gloria Beneth Mbilinyi: this repository's ingestion, validation, DSP/resampling, neural adapters, CPU streaming, Python/CLI/FastAPI interfaces, testing, benchmarks and documentation. Claverfred Mhidze: training/fine-tuning/export (not performed here). Hassani Mfwangavo: complete frontend (not implemented here). Wilson Mathias Magesa: authorized private evaluation/business acceptance/adoption (pending). Mid-point: 2 December 2026; final presentation: 8 December 2026.
+| Model | Streaming | Controlled / paced max (10 ms) | File / stream throughput | Noisy SNR | Decision |
+|---|---|---|---|---|---|
+| Modern RNNoise | Yes | 34.475 / 35.735 ms | 5.750× / 5.872× | 8.426 dB | Default baseline |
+| Legacy RNNoise | Yes | 23.268 / 26.262 ms | 14.862× / 15.366× | 6.765 dB | Explicit low-latency development profile |
+| DeepFilterNet3 | No (file only) | Not verified | See historical benchmarks | 9.279 dB | File-quality baseline |
+| DPDFNet 8 kHz | Experimental | 174.574 / 69.805 ms | 2.317× / 2.871× | 11.402 dB | Rejected: timing and throughput |
+| Call Denoiser V4 | Experimental | 25.381 / 20.890 ms | 6.791× / 7.205× | 7.218 dB | Rejected: quiet-speech attenuation |
 
-TZS 0 software/API budget. No paid services, training, CUDA, GPU, VM installation, administrator/system changes, private dataset upload or remote Git push. Verified environment is Windows/Python 3.11.9, six physical/twelve logical CPUs and about 16 GB RAM. Python 3.12 is permitted but untested; Python 3.13+ is excluded because G.711 simulation uses `audioop`.
+The input fixture SNR was 5.000 dB. Legacy RNNoise improves SNR while preserving clean speech levels on this fixture, but modern RNNoise achieves stronger noisy-speech SNR. These signal measurements do not establish word preservation or WER improvement. DPDFNet and Call V4 are isolated research comparisons, not API model choices. See the [candidate comparison](reports/NEURAL_CANDIDATE_COMPARISON.md).
 
-## Architecture and features
+## Technology stack
 
-Bounded WAV/array/PCM ingestion → strict or conversion validation → fixed gain/persistent gentle high-pass → stateful polyphase FIR → independent neural state/frame buffer → aligned wet/dry mix and output safety → anti-alias downsampling → 8 kHz mono PCM16.
+- Python 3.11, NumPy and SciPy: audio processing and DSP.
+- RNNoise and DeepFilterNet3: pretrained neural speech enhancement.
+- ctypes and native C libraries: CPU inference; portable Zig/Clang/LLD for the reproducible legacy build.
+- ONNX Runtime CPU: isolated candidate experiments and optional supplier-model interface.
+- FastAPI and Uvicorn: local REST service; Pytest: regression testing; Git and SHA256: versioning and asset integrity.
 
-The core is framework-independent. File conversion supports 8/16/48 kHz and documented integer PCM widths/channels. Streaming preserves FIR/model state, partial frames, sample ordering, exact duration and EOS drain. File/upload duration defaults to 60 s; streaming lifetime defaults to caller-managed/unlimited with bounded buffers, recent timing/warning history, and optional `stream_max_seconds`. Fallback is explicit **passthrough, not enhanced audio**, with a conservative gain transition after runtime failure. No echo-reference cancellation, missing-word recovery, SIP/VoIP integration or frontend is included.
+## Project structure
 
-## Windows setup and commands
+```text
+audio_pipeline/      Core ingestion, DSP, streaming and neural adapters
+api/                 FastAPI service and resource controls
+evaluation/          Signal metrics, latency, WER and evaluation tools
+scripts/             Setup, provisioning, testing and benchmark utilities
+tests/               Main regression suite
+tests_rescue/        Additional neural candidate and legacy tests
+samples/             Attributed public development audio
+data/recording_kit/  Consent guide and transcript templates
+models/              Asset provisioning instructions and example manifest
+handoff/             Frontend, model, deployment, demo and evaluation guides
+docs/                Architecture, licensing and integration documentation
+reports/             Historical and latest verification evidence
+cli.py               Command-line interface
+```
 
-Run in the existing project directory:
+## Windows setup
+
+From the repository root, using Python 3.11 and PowerShell:
 
 ```powershell
 .\scripts\setup.ps1
-.\scripts\test.ps1
+.venv\Scripts\python.exe -m pip check
 .venv\Scripts\python.exe cli.py models
-.venv\Scripts\python.exe cli.py enhance --input samples/development_noisy.wav --output outputs/enhanced.wav --model rnnoise
-.\scripts\run.ps1
+.\scripts\test.ps1
 ```
 
-Setup reuses Python 3.11 `.venv`, installs pinned packages, provisions only a hash-pinned ~13.3 MB native provider asset when needed, and verifies actual native inference plus `pip check`. The unused pyrnnoise frontend distribution is not required or installed. `.venv`, binaries, caches and private data are excluded from Git/source ZIP. Existing verified native assets are reused; [asset instructions](models/README.md) explain local/offline provisioning and hashes. No FFmpeg is required. Source-editable install uses a process-local build temp directory, not global settings.
+Setup reuses the local `.venv` and provisions the pinned modern RNNoise asset when needed. No FFmpeg is required. The legacy model must be built/provisioned explicitly using [the verified legacy guide](docs/LEGACY_RNNOISE_BUILD.md). Do not use arbitrary DLLs. Optional DeepFilterNet file inference can be provisioned with:
 
-Optional DeepFilterNet asset: `.venv\Scripts\python.exe scripts/fetch_deepfilter.py`. Its official CPU executable is file-only here. Linux: `sh scripts/setup.sh` and `sh scripts/run.sh`; [actual Linux execution remains pending](docs/LINUX_DEPLOYMENT.md).
+```powershell
+.venv\Scripts\python.exe scripts/fetch_deepfilter.py
+```
 
-## Python and CLI
+Native/model binaries, compiler, virtual environments and private audio are excluded from Git. See [asset instructions](models/README.md) and [licensing](docs/MODEL_LICENSING_REVIEW.md) before obtaining or sharing assets. Python 3.12 is permitted but untested; Python 3.13+ is excluded. Linux setup scripts exist, but actual Linux execution, including a compatible legacy build, remains pending.
+
+## Quick demonstration
+
+```powershell
+.venv\Scripts\python.exe cli.py inspect --input samples/development_noisy.wav
+.venv\Scripts\python.exe cli.py models
+.venv\Scripts\python.exe cli.py enhance --input samples/development_noisy.wav --output outputs/modern_enhanced.wav --model rnnoise
+.venv\Scripts\python.exe cli.py enhance --input samples/development_noisy.wav --output work/legacy-preview.wav --model rnnoise_legacy --wet 0.8
+Invoke-Item .\samples\development_noisy.wav
+Invoke-Item .\work\legacy-preview.wav
+```
+
+The legacy command requires the verified native artifact. Check model readiness, neural status and `fallback` before interpreting outputs. Fallback is unenhanced passthrough, not a successful neural result.
+
+## Python integration
 
 ```python
 from audio_pipeline import AudioPipeline, PipelineConfig, clean_audio
+
 result = clean_audio('input.wav', 'enhanced.wav', model='rnnoise', fail_safe=False)
-pipeline = AudioPipeline(PipelineConfig(model='rnnoise', stream_max_seconds=None))
-array_result = pipeline.process_array(normalized_mono_array, sample_rate=8000)
-pcm_result = pipeline.process_pcm(little_endian_int16_bytes)
+
+# Explicit low-latency development profile (requires provisioned legacy asset).
+pipeline = AudioPipeline(PipelineConfig(model='rnnoise_legacy', stream_max_seconds=None))
 with pipeline.create_session() as session:
-    cleaned = session.process(pcm_chunk)  # e.g. 160 bytes every 10 ms
-    tail = session.flush()               # forward once at end of call
+    # pcm_chunks is supplied by the caller: 160 PCM16 bytes per 10 ms chunk.
+    for pcm_chunk in pcm_chunks:
+        cleaned = session.process(pcm_chunk)
+        # Forward cleaned output to the downstream consumer when available.
+    tail = session.flush()  # Forward once at the end of the call.
 ```
 
-Each caller needs a separate session; do not share one concurrently or reset per chunk. Inspect `status`, `fallback`, `warnings`, model identity and timing-method fields. `auto` provisionally selects RNNoise, with no claim of multilingual/production acceptance. Array output is normalized float32; WAV/PCM boundaries are 8 kHz mono signed PCM16.
+Each caller needs its own session. Do not reset the model for every chunk or share a session concurrently. The pipeline also provides `process_array` and `process_pcm` interfaces. See [architecture](docs/ARCHITECTURE.md) and [model integration](docs/MODEL_INTEGRATION_GUIDE.md).
+
+## REST API
+
+Start the local backend:
 
 ```powershell
-.venv\Scripts\python.exe cli.py --help
-.venv\Scripts\python.exe cli.py inspect --input samples/development_noisy.wav
-.venv\Scripts\python.exe cli.py validate --input samples/development_noisy.wav
-.venv\Scripts\python.exe cli.py batch --input samples --output outputs/batch --model rnnoise
-.venv\Scripts\python.exe cli.py simulate --input samples/0_jackson_10.wav --output outputs/noisy.wav --noise traffic --snr 5 --seed 42 --codec alaw --bandlimit
-.venv\Scripts\python.exe cli.py evaluate --input samples/phase2_rnnoise.wav --reference samples/development_clean.wav
-.venv\Scripts\python.exe cli.py wer --pairs <PRIVATE_PAIRED_HYPOTHESES_JSON>
-.venv\Scripts\python.exe cli.py benchmark --input samples/development_noisy.wav --model rnnoise --report work/local_benchmark
-.venv\Scripts\python.exe scripts/final_benchmark.py
+.\scripts\run.ps1
 ```
 
-`--convert` on inspect/validate/enhance/batch enables the documented PCM conversion. Noise traffic/crowd/wind approximations are synthetic; G.711 A/μ-law, low level, bandwidth and basic packet-loss simulation are implemented. No full datasets or ASR models are downloaded automatically.
+Base URL: `http://127.0.0.1:8000` · Swagger: `http://127.0.0.1:8000/docs` · OpenAPI: `/openapi.json` · Service 0.2.0 / contract 1.1.
 
-## Integration, data and acceptance
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/api/health` | Service health and readiness |
+| GET | `/api/models` | Model inventory and availability |
+| POST | `/api/audio/inspect` | Audio metadata and preview |
+| POST | `/api/audio/enhance` | Upload and enhance audio |
+| POST | `/api/audio/benchmark` | Bounded benchmark |
+| GET | `/api/audio/result/{key}` | Retrieve enhanced WAV |
+| GET | `/api/audio/metrics/{key}` | Retrieve metrics and visualization data |
 
-API base `http://127.0.0.1:8000`, Swagger `/docs`, OpenAPI `/openapi.json`, contract **1.1**, service **0.2.0**. Existing endpoints/response keys are preserved with additive readiness/version fields. Health distinguishes service availability from verified local neural readiness. See [Hassani's guide](docs/API_INTEGRATION_GUIDE.md); [Claverfred's contract](docs/MODEL_INTEGRATION_GUIDE.md) now requires a model hash and validates static waveform/state tensors. No actual fine-tuned ONNX model has been supplied/integrated.
+Example (PowerShell, using curl.exe):
 
-Public speech remains three English digits from FSDD v1.0.10, with CC BY-SA 4.0 attribution/derivatives in `samples/manifest.json` and `samples/phase2_manifest.json`. No new authentic multilingual recordings were obtained. [The consented recording kit](data/recording_kit/README.md) contains invented prompts and blank transcript/manifest templates, not fabricated observations. Local consented development folders are ignored; Quantum's official clips remain locked independent evaluation only. [Governance](docs/DATA_GOVERNANCE.md) and [testing guide](docs/TESTING_GUIDE.md) cover private aggregate evaluation.
+```powershell
+curl.exe -F "file=@samples/development_noisy.wav" "http://127.0.0.1:8000/api/audio/enhance?model=rnnoise_legacy&wet=0.8"
+```
 
-Tiny-fixture aligned SNR and level checks are in [Phase 2 multilingual/development report](reports/phase2/MULTILINGUAL_EVALUATION_REPORT.md); signal metrics do not establish WER or speech preservation. Official WER, clean-speech safety, key-detail improvement, multilingual preservation and startup adoption remain pending. DeepFilterNet attenuated the synthetic low-volume digit fixture substantially; representative listening/ASR checks are still needed.
+Use the returned `audio_url` and `metrics_url` to retrieve results. The HTTP API is a local file-based integration interface, not a live telephony transport. HTTP upload duration is not causal streaming latency. See [frontend handoff](handoff/frontend/README.md) and [API guide](docs/API_INTEGRATION_GUIDE.md).
 
-**RNNoise model-weight rights remain an adoption/redistribution blocker.** [Licensing review](docs/MODEL_LICENSING_REVIEW.md) distinguishes code, provider packaging and embedded weights; DeepFilterNet has an explicit upstream code/weight license statement but does not solve this adapter's streaming delay. Project source licensing remains an owner decision. [Known limitations](docs/KNOWN_LIMITATIONS.md) and [traceability](docs/REQUIREMENTS_TRACEABILITY.md) identify remaining acceptance work.
+## Testing and reproducibility
 
-The original five commits are ancestors of the Phase 2 history on `feature/audio-pipeline`. No remote is configured and nothing was pushed. Restore the complete delivered bundle with `git clone -b feature/audio-pipeline <PHASE2_BUNDLE> quantum-speech-enhancement-restored`; inspect history before any later team integration. The user must separately confirm the future team remote/branch structure, fetch/review/merge safely, rerun tests and push through their own account. Do not force-push or overwrite team work.
-## Latency rescue update — 2026-11-28
+The final combined suite reported 120 passing tests. The main environment intentionally excludes the optional ONNX comparison runtime; the full rescue suite requires the locally prepared isolated environment and provisioned assets:
 
-The latest [latency rescue report](reports/LATENCY_RESCUE_REPORT.md) adds explicit development option `rnnoise_legacy`. With 10 ms callers it measured 23.268 ms controlled and 26.262 ms paced maximum latency, 14.862× file throughput and 15.366× streaming throughput. Actual neural inference and all 120 tests passed. Modern RNNoise remains the default.
+```powershell
+.\work\latency-rescue\venv\Scripts\python.exe -m pytest tests tests_rescue -q
+```
 
-The [comparison](reports/NEURAL_CANDIDATE_COMPARISON.md) includes rejected DPDF/Call models and quality/rights restrictions. The [build/provision guide](docs/LEGACY_RNNOISE_BUILD.md) uses isolated local tools and offline inference after asset preparation. Weight commercial rights, multilingual WER, Linux and official startup acceptance remain pending. Earlier phase counts/results are historical; use the current report for rescue acceptance.
+For existing main-environment checks, use `scripts/test.ps1`. For benchmark reproduction, see `scripts/benchmark_latency_rescue.py`, the [latency methodology](docs/LATENCY_METHODOLOGY.md) and [raw evidence](reports/latency_rescue/). Actual neural inference, state isolation, reset/flush, output alignment, fallback and HTTP integration were tested. Earlier Phase 1–3 results are historical and remain preserved in `reports/`.
+
+## Team integration
+
+| Team member | Responsibility | Handoff |
+|---|---|---|
+| Gloria Beneth Mbilinyi | Audio pipeline, Python ML backend, testing and benchmarks | [Demo](handoff/demo/README.md) |
+| Hassani Mfwangavo | Frontend dashboard and browser integration | [Frontend](handoff/frontend/README.md) |
+| Claverfred Mhidze | Model training, fine-tuning and export | [Model](handoff/model/README.md) |
+| Wilson Mathias Magesa / Quantum Intelligence | Authorized private evaluation and adoption | [Evaluation](handoff/evaluation/README.md) |
+
+[Master handoff](handoff/README.md) · [Linux deployment](handoff/deployment/README.md)
+
+Midpoint: 2 December 2026. Final presentation: 8 December 2026.
+
+This component is published on the shared repository's `feature/audio-pipeline` branch. The original development history has been preserved and the shared repository initial history merged without rewriting commits. Team integration into `develop` and `main` requires coordination; do not force-push.
+
+## Acceptance and limitations
+
+| Requirement | Status |
+|---|---|
+| < 30 ms latency | Achieved locally for explicit legacy profile with 10 ms callers; not universal |
+| ≥ 5× one-core throughput | Achieved locally |
+| ≥ 20% relative noisy WER reduction | Pending official ASR evaluation |
+| ≤ 1 percentage point clean WER degradation | Pending |
+| ≥ 15 percentage point key-detail improvement | Pending |
+| Representative Swahili/English/code-switch testing | Pending |
+| Actual supplier model and production ASR integration | Pending |
+| Linux execution and frontend completion | Pending |
+| Commercial model-weight clearance and startup adoption | Pending |
+
+The current implementation does not include reference-based echo cancellation, lost-word recovery, SIP/VoIP integration or the complete frontend. Production latency and concurrency are not guaranteed by finite local tests.
+
+## Data governance and licensing
+
+Quantum's official evaluation clips are separate from development and must not be used for training, fine-tuning or optimization. Use consented recordings and reviewed transcripts for development; see the [recording kit](data/recording_kit/README.md) and [data governance](docs/DATA_GOVERNANCE.md). Public FSDD audio derivatives retain CC BY-SA 4.0 attribution and share-alike conditions.
+
+Modern and legacy RNNoise code is BSD-3-Clause, but exact embedded-weight commercial/redistribution rights remain unresolved. Legacy is development-only. DeepFilterNet upstream explicitly licenses code and weights under MIT/Apache-2.0. See the [licensing review](docs/MODEL_LICENSING_REVIEW.md) and [third-party notices](docs/THIRD_PARTY_LICENSES.md). Project source licensing is a project-owner decision. Do not commit private recordings, credentials or uncertain model binaries.
+
+## Key documentation
+
+- [Latest latency rescue report](reports/LATENCY_RESCUE_REPORT.md)
+- [Neural candidate comparison](reports/NEURAL_CANDIDATE_COMPARISON.md)
+- [Legacy build and provisioning](docs/LEGACY_RNNOISE_BUILD.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Latency methodology](docs/LATENCY_METHODOLOGY.md)
+- [Testing guide](docs/TESTING_GUIDE.md)
+- [Historical Phase 3 implementation report](FINAL_IMPLEMENTATION_REPORT.md)
+- [Historical Phase 3 acceptance report](reports/FINAL_ACCEPTANCE_REPORT.md)
+- [Historical Phase 3 benchmark report](reports/FINAL_BENCHMARK_REPORT.md)
+
+Use the latest latency rescue report for current performance and acceptance claims. Historical reports are retained for traceability, not as current results.
