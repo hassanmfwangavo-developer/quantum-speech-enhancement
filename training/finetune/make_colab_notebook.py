@@ -54,10 +54,23 @@ def _mask(s):
         s = s.replace(x, '***')
     return s
 
+# deepfilterlib (DeepFilterNet's Rust core) only ships Linux wheels for Python 3.8-3.11, while Colab
+# runs a newer Python. All project commands therefore run in a dedicated Python 3.11 venv (created
+# in section 1): `python` inside run() resolves to it.
+VENV = '/content/venv311'
+SITE = f'{VENV}/lib/python3.11/site-packages'
+
+def _env():
+    env = dict(os.environ, VIRTUAL_ENV=VENV, PATH=f'{VENV}/bin:' + os.environ['PATH'])
+    # CUDA libs pip-installed with torch (cuDNN/cuBLAS), so faster-whisper (CTranslate2) finds them
+    libs = [f'{SITE}/nvidia/{p}/lib' for p in ('cudnn', 'cublas', 'cuda_runtime')]
+    env['LD_LIBRARY_PATH'] = ':'.join(libs + [os.environ.get('LD_LIBRARY_PATH', '')])
+    return env
+
 def run(cmd, cwd=QSE):
-    \"\"\"Run a shell command inside the repo, stream its output, raise if it fails.\"\"\"
+    \"\"\"Run a shell command inside the repo + venv, stream its output, raise if it fails.\"\"\"
     print('$', _mask(cmd), flush=True)
-    p = subprocess.Popen(cmd, shell=True, cwd=cwd, stdout=subprocess.PIPE,
+    p = subprocess.Popen(cmd, shell=True, cwd=cwd, stdout=subprocess.PIPE, env=_env(),
                          stderr=subprocess.STDOUT, text=True, bufsize=1)
     for line in p.stdout:
         print(_mask(line), end='', flush=True)
@@ -90,7 +103,14 @@ run(f'git pull -q {AUTH_URL} {BRANCH} && git log --oneline -1')
 assert os.path.exists(f'{QSE}/training/data/download.py'), 'clone incomplete: training/ code missing'
 os.chdir(QSE)
 run('apt-get -qq install -y ffmpeg > /dev/null')
-run('pip -q install deepfilternet pesq pystoi pyrnnoise faster-whisper soundfile pyyaml')
+# Python 3.11 venv (see note in section 0). ~3-5 min the first time per session.
+if not os.path.exists(f'{VENV}/bin/python'):
+    !pip -q install uv
+    run(f'uv venv --python 3.11 {VENV}', cwd='/content')
+run(f'uv pip install -q --python {VENV}/bin/python torch torchaudio --index-url https://download.pytorch.org/whl/cu124')
+run(f'uv pip install -q --python {VENV}/bin/python -r training/requirements-train.txt')
+run('python -c "import sys, torch; from training.finetune import df_compat; import df; '
+    'print(sys.version.split()[0], \\'| torch\\', torch.__version__, \\'| CUDA available:\\', torch.cuda.is_available())"')
 run('ffmpeg -hide_banner -encoders 2>/dev/null | grep -c amrnb || true')   # 1 = AMR-NB codec available
 run('python -m pytest -q tests -p no:warnings')
 print('OK: code + dependencies ready')
