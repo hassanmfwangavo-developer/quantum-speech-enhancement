@@ -70,9 +70,35 @@ def down(x48: np.ndarray) -> np.ndarray:
 
 
 @torch.no_grad()
+def enhance_device_safe(model, st, audio: torch.Tensor, atten_lim_db: float | None = None) -> torch.Tensor:
+    """Same as df.enhance.enhance(pad=True), but runs on the MODEL's device.
+    df's version always sends features to CUDA when a GPU exists, which breaks CPU models on a
+    GPU machine (we keep models on CPU for evaluation, because production is CPU-only)."""
+    from df.utils import as_complex  # noqa: E402
+    import torch.nn.functional as F
+
+    model.eval()
+    dev = next(model.parameters()).device
+    if hasattr(model, "reset_h0"):
+        model.reset_h0(batch_size=audio.shape[0], device=dev)
+    orig_len = audio.shape[-1]
+    n_fft, hop = st.fft_size(), st.hop_size()
+    audio = F.pad(audio, (0, n_fft))
+    nb_df = getattr(model, "nb_df", getattr(model, "df_bins", 96))
+    spec, erb_feat, spec_feat = df_features(audio, st, nb_df, device=dev)
+    enhanced = as_complex(model(spec.clone(), erb_feat, spec_feat)[0].cpu().squeeze(1))
+    if atten_lim_db is not None and abs(atten_lim_db) > 0:
+        lim = 10 ** (-abs(atten_lim_db) / 20)
+        enhanced = as_complex(spec.squeeze(1).cpu()) * lim + enhanced * (1 - lim)
+    out = torch.as_tensor(st.synthesis(enhanced.numpy()))
+    d = n_fft - hop
+    return out[:, d: orig_len + d]
+
+
+@torch.no_grad()
 def enhance_8k(model, st, x8: np.ndarray, atten_lim_db: float | None = None) -> np.ndarray:
     """Offline reference enhancement on the deployment chain."""
-    y48 = enhance(model, st, torch.from_numpy(up(x8))[None], atten_lim_db=atten_lim_db)
+    y48 = enhance_device_safe(model, st, torch.from_numpy(up(x8))[None], atten_lim_db=atten_lim_db)
     return down(y48[0].numpy())[: len(x8)]
 
 

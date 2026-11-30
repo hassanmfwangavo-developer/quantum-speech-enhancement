@@ -57,6 +57,23 @@ def test_train_end_to_end_and_resume(tmp_path):
     assert len(s(x)) == len(x) and s.latency_ms == 40.0
 
 
+def test_device_safe_enhance_matches_df_reference():
+    """Our device-safe enhance must be numerically identical to df.enhance.enhance on CPU
+    (on a GPU machine df's version breaks for CPU models; ours follows the model's device)."""
+    import torch
+    from df.enhance import enhance
+    from training.finetune import dfwrap as W
+    model, st, _ = W.load()
+    model = model.to("cpu")
+    x = torch.from_numpy((0.1 * np.random.default_rng(0).standard_normal(48000)).astype(np.float32))[None]
+    for atten in (None, 15.0):
+        ref = enhance(model, st, x.clone(), atten_lim_db=atten) if not torch.cuda.is_available() else None
+        ours = W.enhance_device_safe(model, st, x.clone(), atten_lim_db=atten)
+        assert ours.shape == x.shape
+        if ref is not None:
+            assert torch.allclose(ours, ref, atol=1e-6)
+
+
 def test_lookahead0_out_dir_config(tmp_path):
     from training.finetune import dfwrap as W
     TR.prepare_out_dir(W.base_model_dir(), tmp_path / "m", lookahead0=True)

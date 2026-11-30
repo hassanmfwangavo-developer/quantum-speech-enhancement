@@ -60,8 +60,10 @@ def _mask(s):
 VENV = '/content/venv311'
 SITE = f'{VENV}/lib/python3.11/site-packages'
 
+FFBIN = '/content/ffmpeg_static'   # static ffmpeg with AMR-NB, if the system one lacks it (section 1)
+
 def _env():
-    env = dict(os.environ, VIRTUAL_ENV=VENV, PATH=f'{VENV}/bin:' + os.environ['PATH'])
+    env = dict(os.environ, VIRTUAL_ENV=VENV, PATH=f'{FFBIN}:{VENV}/bin:' + os.environ['PATH'])
     # CUDA libs pip-installed with torch (cuDNN/cuBLAS), so faster-whisper (CTranslate2) finds them
     libs = [f'{SITE}/nvidia/{p}/lib' for p in ('cudnn', 'cublas', 'cuda_runtime')]
     env['LD_LIBRARY_PATH'] = ':'.join(libs + [os.environ.get('LD_LIBRARY_PATH', '')])
@@ -111,7 +113,18 @@ run(f'uv pip install -q --python {VENV}/bin/python torch torchaudio --index-url 
 run(f'uv pip install -q --python {VENV}/bin/python -r training/requirements-train.txt')
 run('python -c "import sys, torch; from training.finetune import df_compat; import df; '
     'print(sys.version.split()[0], \\'| torch\\', torch.__version__, \\'| CUDA available:\\', torch.cuda.is_available())"')
-run('ffmpeg -hide_banner -encoders 2>/dev/null | grep -c amrnb || true')   # 1 = AMR-NB codec available
+# AMR-NB (mobile-network codec) for the telephone simulation. Colab's ffmpeg lacks it, so fetch a
+# static build that includes libopencore_amrnb. Without it, AMR pairs fall back to A-law (still works).
+AMR_CHECK = ('python -c "from training.simulate import telephony as T; import numpy as np; '
+             'x = (0.1*np.random.default_rng(0).standard_normal(8000)).astype(np.float32); '
+             'print(\\'AMR-NB codec:\\', \\'OK\\' if T.amr_available() and len(T.amr_nb_roundtrip(x)) == 8000 else \\'MISSING\\')"')
+if not os.path.exists(f'{FFBIN}/ffmpeg'):
+    r = subprocess.run('ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libopencore_amrnb', shell=True)
+    if r.returncode != 0:
+        run(f'mkdir -p {FFBIN} && cd /tmp && '
+            'wget -q https://johnvansickle.com/ffmpeg/releases/ffmpeg-release-amd64-static.tar.xz && '
+            f'tar -xJf ffmpeg-release-amd64-static.tar.xz && cp ffmpeg-*-amd64-static/ffmpeg {FFBIN}/', cwd='/tmp')
+run(AMR_CHECK)
 run('python -m pytest -q tests -p no:warnings')
 print('OK: code + dependencies ready')
 """)
