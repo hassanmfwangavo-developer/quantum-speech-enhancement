@@ -1,3 +1,10 @@
+"""Generates training/finetune/colab_finetune.ipynb (edit here, then re-run:
+    python training/finetune/make_colab_notebook.py training/finetune/colab_finetune.ipynb)
+
+Design rule: every project command goes through run(), which executes inside the repo,
+streams output and RAISES on failure. Colab's `!cmd` never stops a cell when cmd fails,
+which previously let a failed clone silently skip every download and manifest step.
+"""
 import json
 import sys
 
@@ -17,115 +24,176 @@ md("""
 # Quantum Speech Enhancement: DeepFilterNet3 fine-tuning (Colab GPU)
 Owner: Claverfred (Model Training & Fine-Tuning Lead). Plan: `docs/PLAN_Claverfred_Model_Training.md`.
 
-Runtime > Change runtime type > **T4 GPU**. Everything durable goes to Google Drive (`DRIVE`). The
-training loop resumes automatically from `train_state.pt` after a Colab disconnect, so just re-run
-the cells top to bottom.
+* Runtime > Change runtime type > **T4 GPU**.
+* Best: open this notebook **from GitHub** (File > Open notebook > GitHub > repo + branch
+  `feature/model-training`), so you always get the latest version.
+* Everything durable goes to Google Drive (`DRIVE`). After a disconnect, just run all cells again:
+  downloads, generated data and training all resume.
+* Every command fails **loudly**: if a cell shows a red error, stop and fix it before continuing.
 
 **Never** put Quantum Intelligence test clips into the training data. Checkpoint selection uses the
 synthetic dev split only.
 """)
+md("## 0. Setup (run first, every session)")
 code("""
-!nvidia-smi --query-gpu=name,memory.total --format=csv
+import os, subprocess
 from google.colab import drive
 drive.mount('/content/drive')
 DRIVE = '/content/drive/MyDrive/qse'          # shared project folder on Drive
 DATA  = '/content/data'                       # fast local disk (lost on disconnect)
-import os; os.makedirs(DRIVE, exist_ok=True); os.makedirs(DATA, exist_ok=True)
-""")
-md("## 1. Code + dependencies\nPrivate GitHub repo: use a fine-grained read-only token, or keep a zip of the repo on Drive.")
-code("""
+QSE   = '/content/qse'                        # the code
 REPO_URL = 'https://github.com/hassanmfwangavo-developer/quantum-speech-enhancement.git'
 BRANCH = 'feature/model-training'
-import os
-if not os.path.exists('/content/qse'):
-    !git clone -b {BRANCH} {REPO_URL} /content/qse
-%cd /content/qse
-!git pull -q
-!apt-get -qq install -y ffmpeg > /dev/null
-!pip -q install deepfilternet pesq pystoi pyrnnoise faster-whisper soundfile pyyaml
-!ffmpeg -hide_banner -encoders 2>/dev/null | grep -c amrnb   # 1 = AMR-NB codec simulation available
-!python -m pytest -q tests -p no:warnings
+for d in (DRIVE, DATA):
+    os.makedirs(d, exist_ok=True)
+
+SECRETS = []   # strings masked in all printed output (e.g. the GitHub token)
+
+def _mask(s):
+    for x in SECRETS:
+        s = s.replace(x, '***')
+    return s
+
+def run(cmd, cwd=QSE):
+    \"\"\"Run a shell command inside the repo, stream its output, raise if it fails.\"\"\"
+    print('$', _mask(cmd), flush=True)
+    p = subprocess.Popen(cmd, shell=True, cwd=cwd, stdout=subprocess.PIPE,
+                         stderr=subprocess.STDOUT, text=True, bufsize=1)
+    for line in p.stdout:
+        print(_mask(line), end='', flush=True)
+    if p.wait() != 0:
+        raise RuntimeError(f'FAILED (exit {p.returncode}): {_mask(cmd)}')
+
+!nvidia-smi --query-gpu=name,memory.total --format=csv || echo "WARNING: no GPU (Runtime > Change runtime type > T4 GPU)"
+""")
+md("""
+## 1. Code + dependencies
+The repo is **private**, so Colab needs a GitHub token, stored as a Colab secret (never typed into a cell):
+1. GitHub > Settings > Developer settings > Personal access tokens > **Tokens (classic)** > Generate new token.
+   Scope: **`repo`**. Expiration: **7-30 days** (the token can read all your private repos; keep it short-lived).
+   (Fine-grained tokens can't access a repo owned by another personal account, like Hassani's.)
+2. Colab **key icon** > Add new secret: name `GITHUB_TOKEN`, paste the token, **Notebook access ON**.
+""")
+code("""
+from google.colab import userdata
+try:
+    _tok = userdata.get('GITHUB_TOKEN')
+    SECRETS.append(_tok)
+    AUTH_URL = REPO_URL.replace('https://', f'https://x-access-token:{_tok}@')
+except Exception as e:
+    raise RuntimeError(f'GITHUB_TOKEN secret not available ({type(e).__name__}). The repo is private: '
+                       'add the secret (see the steps above), with Notebook access ON.') from None
+if not os.path.exists(f'{QSE}/training'):
+    run(f'rm -rf {QSE} && git clone -q -b {BRANCH} {AUTH_URL} {QSE}', cwd='/content')
+    run(f'git remote set-url origin {REPO_URL}')      # don't leave the token in .git/config
+run(f'git pull -q {AUTH_URL} {BRANCH} && git log --oneline -1')
+assert os.path.exists(f'{QSE}/training/data/download.py'), 'clone incomplete: training/ code missing'
+os.chdir(QSE)
+run('apt-get -qq install -y ffmpeg > /dev/null')
+run('pip -q install deepfilternet pesq pystoi pyrnnoise faster-whisper soundfile pyyaml')
+run('ffmpeg -hide_banner -encoders 2>/dev/null | grep -c amrnb || true')   # 1 = AMR-NB codec available
+run('python -m pytest -q tests -p no:warnings')
+print('OK: code + dependencies ready')
 """)
 md("""
 ## 2. Datasets (Phase 1)
 Everything is **streamed and selectively extracted**: full archives never touch disk (CV English is 95 GB).
-The extracted subset (~5-8 GB) is tarred to Drive once, so later sessions restore it in minutes.
+The extracted subset (~5-8 GB) is tarred to Drive, so later sessions restore it in minutes.
 Provenance and licences go to `DATA/sources.csv`.
 
-**Before running, Common Voice needs one manual step (Claverfred):**
+**Common Voice needs one manual step (Claverfred):**
 1. Create an account at https://mozilladatacollective.com and complete your profile.
 2. Open each dataset page and **accept its terms** (the API cannot do this):
    * Swahili: https://mozilladatacollective.com/datasets/cmu5sgles002zo1071nphgtby (22.4 GB, CC0)
    * English: https://mozilladatacollective.com/datasets/cmu5jplf300nwmh07iqvk9leo (95 GB, CC0)
-3. Create an API key at https://mozilladatacollective.com/profile/credentials and store it as the Colab
-   secret `MDC_API_KEY` (key icon in the left bar). Limit: 7 downloads/day.
+3. Create an API key at https://mozilladatacollective.com/profile/credentials. In Colab, click the
+   **key icon** > Add new secret: name `MDC_API_KEY`, paste the key, switch **Notebook access ON**.
+   Limit: 7 downloads/day.
 """)
 code("""
 RAW_TAR = f'{DRIVE}/raw_subset.tar'
-%cd /content/qse
 if os.path.exists(RAW_TAR) and not os.path.exists(f'{DATA}/raw'):
-    !tar -xf {RAW_TAR} -C {DATA}          # restore a previous session's extraction
+    run(f'tar -xf {RAW_TAR} -C {DATA}')        # restore a previous session's extraction
+    print('restored raw data from Drive')
+dl = 'python -m training.data.download'
 """)
 code("""
 # Noise + RIRs (no account needed). Approx. stream times on Colab in brackets.
-dl = 'python -m training.data.download'
 if not os.path.exists(f'{DATA}/raw/musan'):
-    !{dl} musan --out {DATA}/raw                                   # 11 GB stream, keeps noise+music (~10 min)
+    run(f'{dl} musan --out {DATA}/raw')                               # 11 GB stream, keeps noise+music (~10 min)
 if not os.path.exists(f'{DATA}/raw/RIRS_NOISES'):
-    !{dl} rirs --out {DATA}/raw                                    # 1.3 GB (~2 min)
+    run(f'{dl} rirs --out {DATA}/raw')                                # 1.3 GB (~2 min)
 if not os.path.exists(f'{DATA}/raw/dns_noise'):
-    !{dl} dns --out {DATA}/raw --parts freesound_000 audioset_000 --keep-frac 0.35   # 3.5 + 5.4 GB (~15-30 min)
+    run(f'{dl} dns --out {DATA}/raw --parts freesound_000 audioset_000 --keep-frac 0.35')  # 3.5+5.4 GB (~15-30 min)
+run(f'du -sh {DATA}/raw/*')
 """)
 code("""
-# Common Voice (needs MDC_API_KEY + terms accepted on the website)
+# Common Voice (needs MDC_API_KEY + terms accepted on the website). Skipped cleanly if no key yet.
 from google.colab import userdata
-os.environ['MDC_API_KEY'] = userdata.get('MDC_API_KEY')
-if not os.path.exists(f'{DATA}/raw/cv/sw'):
-    !{dl} mdc --dataset cmu5sgles002zo1071nphgtby --name cv_sw --out {DATA}/raw/cv/sw --target-clips 20000
-if not os.path.exists(f'{DATA}/raw/cv/en'):
-    # 95 GB stream (~30-60 min). Smaller alternative: CV 26.0 British English (7.5 GB),
-    # --dataset cmrt6zrob000zmm07yqwjlpwi
-    !{dl} mdc --dataset cmu5jplf300nwmh07iqvk9leo --name cv_en --out {DATA}/raw/cv/en --target-clips 15000
+try:
+    os.environ['MDC_API_KEY'] = userdata.get('MDC_API_KEY')
+except Exception as e:   # SecretNotFoundError / NotebookAccessError
+    os.environ.pop('MDC_API_KEY', None)
+    print(f'MDC_API_KEY not available ({type(e).__name__}): Common Voice skipped for now.\\n'
+          'Add it via the key icon (name MDC_API_KEY, Notebook access ON), then re-run this cell.')
+if os.environ.get('MDC_API_KEY'):
+    if not os.path.exists(f'{DATA}/raw/cv/sw'):
+        run(f'{dl} mdc --dataset cmu5sgles002zo1071nphgtby --name cv_sw --out {DATA}/raw/cv/sw --target-clips 20000')
+    if not os.path.exists(f'{DATA}/raw/cv/en'):
+        # 95 GB stream (~30-60 min). Smaller alternative: CV 26.0 British English (7.5 GB):
+        # --dataset cmrt6zrob000zmm07yqwjlpwi
+        run(f'{dl} mdc --dataset cmu5jplf300nwmh07iqvk9leo --name cv_en --out {DATA}/raw/cv/en --target-clips 15000')
 """)
 code("""
 # Quantum Intelligence local noise (Wilson's Drive folder): 16 kHz mono 10 s segments
 QI_NOISE_SRC = f'{DRIVE}/qi_local_noise'          # <- folder Wilson shares
 if os.path.exists(QI_NOISE_SRC) and not os.path.exists(f'{DATA}/raw/qi_noise'):
-    !{dl} local --src "{QI_NOISE_SRC}" --out {DATA}/raw/qi_noise
-!du -sh {DATA}/raw/* ; cat {DATA}/sources.csv
-!tar -cf {RAW_TAR} -C {DATA} raw sources.csv       # cache the extracted subset on Drive
+    run(f'{dl} local --src "{QI_NOISE_SRC}" --out {DATA}/raw/qi_noise')
+elif not os.path.exists(QI_NOISE_SRC):
+    print(f'no QI local noise yet ({QI_NOISE_SRC}); continuing without it')
+run(f'du -sh {DATA}/raw/* && cat {DATA}/sources.csv')
+run(f'tar -cf {RAW_TAR} -C {DATA} raw sources.csv')    # cache the extracted subset on Drive
 """)
 md("## 3. Manifests + simulated telephone pairs (Phase 2)\nGenerated pairs are tarred to Drive, so a new session restores them in about 1 minute instead of regenerating.")
 code("""
-%cd /content/qse
 SIM_TAR = f'{DRIVE}/sim_v1.tar'
 R, Mn = f'{DATA}/raw', f'{DATA}/manifests'
 bm = 'python -m training.data.build_manifest'
 if os.path.exists(SIM_TAR) and not os.path.exists(f'{DATA}/sim_v1'):
-    !tar -xf {SIM_TAR} -C {DATA}
+    run(f'tar -xf {SIM_TAR} -C {DATA}')
 elif not os.path.exists(f'{DATA}/sim_v1/train/meta.csv'):
-    !{bm} cv --tsv {R}/cv/sw --lang sw --n 4000 --min-snr 20 --audio-root {R} --out {Mn}/speech_sw.csv
-    !{bm} cv --tsv {R}/cv/en --lang en --n 3000 --min-snr 20 --audio-root {R} --out {Mn}/speech_en.csv
-    !{bm} concat {Mn}/speech_sw.csv {Mn}/speech_en.csv --out {Mn}/speech.csv
-    !{bm} dir --dir {R}/musan --source musan --audio-root {R} --out {Mn}/n_musan.csv
-    !{bm} dir --dir {R}/dns_noise --source dns --audio-root {R} --out {Mn}/n_dns.csv
-    # QI local noise is scarce but the most realistic: sample it 5x more often per file
-    !{bm} dir --dir {R}/qi_noise --source qi_local --weight 5 --audio-root {R} --out {Mn}/n_qi.csv
-    !{bm} concat {Mn}/n_musan.csv {Mn}/n_dns.csv {Mn}/n_qi.csv --out {Mn}/noise.csv
-    !{bm} dir --dir {R}/RIRS_NOISES/simulated_rirs --source openslr_rir --audio-root {R} --out {Mn}/rir.csv
-    # Data check gate: speaker overlap, missing/bad audio, leakage of QI eval clips. Stops on FAIL.
-    rc = os.system(f'python -m training.data.report --manifests {Mn} --audio-root {R} '
-                   f'--eval {DRIVE}/qi_eval --out {DRIVE}/results/data_report.md')
-    assert rc == 0, 'data report FAILED: read results/data_report.md before generating pairs'
+    missing = [n for n, p in [('Common Voice Swahili', f'{R}/cv/sw'), ('Common Voice English', f'{R}/cv/en'),
+                              ('MUSAN', f'{R}/musan'), ('RIRs', f'{R}/RIRS_NOISES'), ('DNS noise', f'{R}/dns_noise')]
+               if not os.path.exists(p)]
+    if missing:
+        raise RuntimeError('cannot build training pairs yet, missing: ' + ', '.join(missing)
+                           + '. Run the section 2 cells first (Common Voice needs MDC_API_KEY).')
+    os.makedirs(Mn, exist_ok=True)
+    run(f'{bm} cv --tsv {R}/cv/sw --lang sw --n 4000 --min-snr 20 --audio-root {R} --out {Mn}/speech_sw.csv')
+    run(f'{bm} cv --tsv {R}/cv/en --lang en --n 3000 --min-snr 20 --audio-root {R} --out {Mn}/speech_en.csv')
+    run(f'{bm} concat {Mn}/speech_sw.csv {Mn}/speech_en.csv --out {Mn}/speech.csv')
+    run(f'{bm} dir --dir {R}/musan --source musan --audio-root {R} --out {Mn}/n_musan.csv')
+    run(f'{bm} dir --dir {R}/dns_noise --source dns --audio-root {R} --out {Mn}/n_dns.csv')
+    noise = [f'{Mn}/n_musan.csv', f'{Mn}/n_dns.csv']
+    if os.path.exists(f'{R}/qi_noise'):
+        # QI local noise is scarce but the most realistic: sample it 5x more often per file
+        run(f'{bm} dir --dir {R}/qi_noise --source qi_local --weight 5 --audio-root {R} --out {Mn}/n_qi.csv')
+        noise.append(f'{Mn}/n_qi.csv')
+    run(f'{bm} concat {" ".join(noise)} --out {Mn}/noise.csv')
+    run(f'{bm} dir --dir {R}/RIRS_NOISES/simulated_rirs --source openslr_rir --audio-root {R} --out {Mn}/rir.csv')
+    # Data check gate: speaker overlap, missing/bad audio, leakage of QI eval clips. Raises on FAIL.
+    os.makedirs(f'{DRIVE}/results', exist_ok=True)
+    run(f'python -m training.data.report --manifests {Mn} --audio-root {R} '
+        f'--eval {DRIVE}/qi_eval --out {DRIVE}/results/data_report.md')
     import yaml
-    cfg = yaml.safe_load(open('training/simulate/configs/sim_v1.yaml'))
+    cfg = yaml.safe_load(open(f'{QSE}/training/simulate/configs/sim_v1.yaml'))
     cfg.update(out_root=f'{DATA}/sim_v1', audio_root=R,
                manifests={k: f'{Mn}/{k}.csv' for k in ('speech', 'noise', 'rir')})
     yaml.safe_dump(cfg, open(f'{DATA}/sim_v1.yaml', 'w'))
-    !python -m training.simulate.mix --config {DATA}/sim_v1.yaml --split dev
-    !python -m training.simulate.mix --config {DATA}/sim_v1.yaml --split train
-    !tar -cf {SIM_TAR} -C {DATA} sim_v1
-!ls {DATA}/sim_v1/train/noisy | wc -l; ls {DATA}/sim_v1/dev/noisy | wc -l
+    run(f'python -m training.simulate.mix --config {DATA}/sim_v1.yaml --split dev')
+    run(f'python -m training.simulate.mix --config {DATA}/sim_v1.yaml --split train')
+    run(f'tar -cf {SIM_TAR} -C {DATA} sim_v1')
+run(f'ls {DATA}/sim_v1/train/noisy | wc -l && ls {DATA}/sim_v1/dev/noisy | wc -l')
 """)
 md("Listen before training (headphones):")
 code("""
@@ -133,10 +201,18 @@ import IPython.display as ipd, glob
 for f in sorted(glob.glob(f'{DATA}/sim_v1/dev/noisy/*.wav'))[:3]:
     print(f); ipd.display(ipd.Audio(f)); ipd.display(ipd.Audio(f.replace('/noisy/', '/clean/')))
 """)
-md("## 4. Spike on GPU + baselines (Phase 3): the 'Today (before)' numbers")
+md("""
+## 4. Spike on GPU + baselines (Phase 3): the 'Today (before)' numbers
+The spike works without any downloaded data (synthetic pairs); the baselines need section 3.
+""")
 code("""
-!python -m training.finetune.spike_one_step --pairs {DATA}/sim_v1/dev --device cuda
-!python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small --asr-device cuda --asr-compute-type float16 --safety --systems raw rnnoise df3 df3:atten=15 df3:la0=1 --out {DRIVE}/results/dev_baselines
+run('python -m training.finetune.spike_one_step --device cuda'
+    + (f' --pairs {DATA}/sim_v1/dev' if os.path.exists(f'{DATA}/sim_v1/dev') else ''))
+""")
+code("""
+run(f'python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small --asr-device cuda '
+    f'--asr-compute-type float16 --safety --systems raw rnnoise df3 df3:atten=15 df3:la0=1 '
+    f'--out {DRIVE}/results/dev_baselines')
 """)
 md("""
 ## 5. Fine-tuning (Phase 4): checkpoints + resume state on Drive
@@ -146,11 +222,13 @@ md("""
 * Re-run the same cell after a disconnect: it resumes.
 """)
 code("""
-!python -m training.finetune.train --train {DATA}/sim_v1/train --dev {DATA}/sim_v1/dev --out {DRIVE}/models/ft_v1 --epochs 10 --batch 16 --seg-sec 3 --lr 1e-4 --workers 2
+run(f'python -m training.finetune.train --train {DATA}/sim_v1/train --dev {DATA}/sim_v1/dev '
+    f'--out {DRIVE}/models/ft_v1 --epochs 10 --batch 16 --seg-sec 3 --lr 1e-4 --workers 2')
 """)
 code("""
 # Run B (optional): lookahead-0 needs more steps and a higher LR to re-align its filter taps
-!python -m training.finetune.train --train {DATA}/sim_v1/train --dev {DATA}/sim_v1/dev --out {DRIVE}/models/ft_v1_la0 --lookahead0 --epochs 15 --batch 16 --seg-sec 3 --lr 3e-4 --workers 2
+run(f'python -m training.finetune.train --train {DATA}/sim_v1/train --dev {DATA}/sim_v1/dev '
+    f'--out {DRIVE}/models/ft_v1_la0 --lookahead0 --epochs 15 --batch 16 --seg-sec 3 --lr 3e-4 --workers 2')
 """)
 code("""
 import pandas as pd
@@ -160,7 +238,11 @@ for m in ('ft_v1', 'ft_v1_la0'):
 """)
 md("## 6. Compare on the dev set (synthetic; QI test clips only on 4 Dec, once)")
 code("""
-!python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small --asr-device cuda --asr-compute-type float16 --safety --threads 1 --systems raw df3 df3:atten=15 "df:dir={DRIVE}/models/ft_v1,name=ft_v1" "df:dir={DRIVE}/models/ft_v1_la0,name=ft_v1_la0" --out {DRIVE}/results/dev_ft_v1
+systems = ['raw', 'df3', 'df3:atten=15'] + [f'"df:dir={DRIVE}/models/{m},name={m}"' for m in ('ft_v1', 'ft_v1_la0')
+                                            if os.path.exists(f'{DRIVE}/models/{m}/config.ini')]
+run(f'python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small --asr-device cuda '
+    f'--asr-compute-type float16 --safety --threads 1 --systems {" ".join(systems)} '
+    f'--out {DRIVE}/results/dev_ft_v1')
 print(open(f'{DRIVE}/results/dev_ft_v1/summary.md').read())
 """)
 
