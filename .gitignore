@@ -255,3 +255,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Team documents (contain personal contact details): never commit
+*.docx
