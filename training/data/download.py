@@ -25,6 +25,7 @@ from __future__ import annotations
 import argparse
 import csv
 import datetime as dt
+import http.client
 import io
 import itertools
 import json
@@ -55,14 +56,13 @@ class ResumableStream(io.RawIOBase):
 
     def __init__(self, url_factory: Callable[[], str], retries: int = 8, chunk_log_mb: int = 512):
         self.url_factory, self.retries = url_factory, retries
-        self.pos, self.total, self._r = 0, None, None
+        self.pos, self.total, self._r, self._url = 0, None, None, None
         self._next_log = chunk_log_mb << 20
         self._log_step = chunk_log_mb << 20
         self._t0 = time.time()
         self._open()
 
-    def _open(self):
-        url = self.url_factory()
+    def _connect(self, url: str):
         if os.path.exists(url):  # local path (tests, or an archive already on disk)
             self._r = open(url, "rb")
             self._r.seek(self.pos)
@@ -78,6 +78,18 @@ class ResumableStream(io.RawIOBase):
         if n and self.total is None:
             self.total = int(n) + self.pos
 
+    def _open(self):
+        """Reuse the same URL when resuming; only ask url_factory for a fresh one (e.g. an
+        expired presigned link) if the old one is refused. MDC counts each new link as a
+        download (7/day), so we avoid requesting one per reconnect."""
+        if self._url is not None:
+            try:
+                return self._connect(self._url)
+            except urllib.error.HTTPError as e:
+                print(f"    cached URL refused (HTTP {e.code}); requesting a fresh one")
+        self._url = self.url_factory()
+        self._connect(self._url)
+
     def readable(self):
         return True
 
@@ -85,6 +97,9 @@ class ResumableStream(io.RawIOBase):
         for attempt in range(self.retries + 1):
             try:
                 n = self._r.readinto(b)
+                if n == 0 and self.total and self.pos < self.total:
+                    # server closed the connection cleanly before the end: not a real EOF
+                    raise ConnectionError(f"stream ended early at {self.pos} of {self.total} bytes")
                 self.pos += n
                 if self.pos >= self._next_log:
                     self._next_log += self._log_step
@@ -92,7 +107,8 @@ class ResumableStream(io.RawIOBase):
                     tot = f"/{self.total / 2**20:.0f}" if self.total else ""
                     print(f"    {mb:.0f}{tot} MB  ({mb / max(s, 1e-6):.1f} MB/s)", flush=True)
                 return n
-            except (urllib.error.URLError, ConnectionError, TimeoutError, OSError) as e:
+            except (urllib.error.URLError, ConnectionError, TimeoutError, OSError,
+                    http.client.HTTPException) as e:
                 if attempt == self.retries:
                     raise
                 wait = min(60, 2 ** attempt)
@@ -310,6 +326,7 @@ def cmd_mdc(a):
     out = Path(a.out)
     want = lambda n: n.endswith(".tsv") or (n.lower().endswith(".mp3") and keep_by_hash(n, frac))
     files, nbytes = stream_extract_tar(url_factory, out, "r|gz", want)
+    (out / ".complete").write_text(f"{files} files" + chr(10))   # notebook re-runs check this, not the folder
     log_source(_sources_root(out), source=f"MDC {info.get('name')} ({a.dataset})",
                url=f"https://mozilladatacollective.com/datasets/{a.dataset}", license=lic,
                files=files, bytes=nbytes, dest=str(out), notes=f"keep_frac={frac:.4f}")

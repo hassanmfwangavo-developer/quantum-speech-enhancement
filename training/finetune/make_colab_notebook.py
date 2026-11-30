@@ -170,9 +170,9 @@ except Exception as e:   # SecretNotFoundError / NotebookAccessError
     print(f'MDC_API_KEY not available ({type(e).__name__}): Common Voice skipped for now.\\n'
           'Add it via the key icon (name MDC_API_KEY, Notebook access ON), then re-run this cell.')
 if os.environ.get('MDC_API_KEY'):
-    if not os.path.exists(f'{DATA}/raw/cv/sw'):
+    if not os.path.exists(f'{DATA}/raw/cv/sw/.complete'):   # a half-finished folder is re-done
         run(f'{dl} mdc --dataset cmu5sgles002zo1071nphgtby --name cv_sw --out {DATA}/raw/cv/sw --target-clips 20000')
-    if not os.path.exists(f'{DATA}/raw/cv/en'):
+    if not os.path.exists(f'{DATA}/raw/cv/en/.complete'):   # a half-finished folder is re-done
         # 95 GB stream (~30-60 min). Smaller alternative: CV 26.0 British English (7.5 GB):
         # --dataset cmrt6zrob000zmm07yqwjlpwi
         run(f'{dl} mdc --dataset cmu5jplf300nwmh07iqvk9leo --name cv_en --out {DATA}/raw/cv/en --target-clips 15000')
@@ -195,7 +195,7 @@ bm = 'python -m training.data.build_manifest'
 if os.path.exists(SIM_TAR) and not os.path.exists(f'{DATA}/sim_v1'):
     run(f'tar -xf {SIM_TAR} -C {DATA}')
 elif not os.path.exists(f'{DATA}/sim_v1/train/meta.csv'):
-    missing = [n for n, p in [('Common Voice Swahili', f'{R}/cv/sw'), ('Common Voice English', f'{R}/cv/en'),
+    missing = [n for n, p in [('Common Voice Swahili', f'{R}/cv/sw/.complete'), ('Common Voice English', f'{R}/cv/en/.complete'),
                               ('MUSAN', f'{R}/musan'), ('RIRs', f'{R}/RIRS_NOISES'), ('DNS noise', f'{R}/dns_noise')]
                if not os.path.exists(p)]
     if missing:

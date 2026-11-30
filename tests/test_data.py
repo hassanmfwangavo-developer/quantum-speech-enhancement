@@ -103,6 +103,42 @@ def test_resumable_stream_survives_connection_drop(tmp_path, monkeypatch):
     assert len(list((tmp_path / "x").rglob("*.mp3"))) == 30
 
 
+class EarlyCloseFile(FlakyFile):
+    """Server closes the connection cleanly mid-stream: readinto returns 0, no exception
+    (what happened at 13.3 of 21.4 GB on the real Common Voice download)."""
+    def readinto(self, b):
+        if not self.failed and self.f.tell() >= self.fail_at:
+            self.failed = True
+            return 0
+        return self.f.readinto(b)
+
+
+def test_resumable_stream_treats_early_clean_close_as_drop(tmp_path, monkeypatch):
+    arc = tmp_path / "a.tar.gz"
+    fake_cv_archive(arc, n=90)                    # > 1 MB read buffer, so the close lands mid-stream
+    factory_calls, connects = [], []
+    real_connect = D.ResumableStream._connect
+
+    def connect(self, url):
+        real_connect(self, url)
+        if not connects:                            # first connection closes half-way, no error
+            self._r.close()
+            self._r = EarlyCloseFile(url, fail_at=arc.stat().st_size // 2)
+            self._r.seek(self.pos)
+        connects.append(self.pos)
+
+    def factory():
+        factory_calls.append(1)
+        return str(arc)
+
+    monkeypatch.setattr(D.ResumableStream, "_connect", connect)
+    monkeypatch.setattr(D.time, "sleep", lambda s: None)
+    D.stream_extract_tar(factory, tmp_path / "x", "r|gz", lambda m: True)
+    assert len(connects) == 2 and connects[1] > 0          # resumed mid-stream
+    assert len(factory_calls) == 1                         # reused the link: no extra MDC download
+    assert len(list((tmp_path / "x").rglob("*.mp3"))) == 90
+
+
 def test_mdc_flow_on_local_archive_then_manifest(tmp_path, monkeypatch):
     arc = tmp_path / "cv.tar.gz"
     fake_cv_archive(arc, n=40)
@@ -113,6 +149,7 @@ def test_mdc_flow_on_local_archive_then_manifest(tmp_path, monkeypatch):
     D.main(["mdc", "--dataset", "x", "--archive", str(arc), "--keep-frac", "0.5", "--out", str(out)])
     clips = list(out.rglob("*.mp3"))
     assert 10 < len(clips) < 30 and list(out.rglob("validated.tsv"))
+    assert (out / ".complete").exists()                   # notebook uses this to skip re-download
     src = list(csv.DictReader(open(tmp_path / "data" / "sources.csv")))
     assert src[0]["license"] == "CC0-1.0"
 
