@@ -1,0 +1,3 @@
+- [x] Update upload affordance and accepted recording formats.
+- [x] Require selected audio, highlight samples, and provide removable file badges.
+- [x] Add and verify the five-second instant comparison preview.
