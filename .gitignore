@@ -1,3 +1,37 @@
+# --- audio & data: NEVER commit (customer recordings, datasets, generated pairs) ---
+# root data folder only: training/data/ is source code and must be committed
+/data/
+/results/
+*.wav
+*.flac
+*.mp3
+*.ogg
+*.opus
+*.amr
+*.h5
+*.hdf5
+*.tar.gz
+
+# --- models / checkpoints (share via Google Drive or GitHub Releases) ---
+/models/
+checkpoints/
+*.ckpt
+*.pt
+*.pth
+*.onnx
+
+# --- python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- secrets / local ---
+.env
+.claude/settings.local.json
+
+# ===== GitHub Python template (from the repo's initial commit) =====
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]

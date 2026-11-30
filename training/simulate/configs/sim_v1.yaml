@@ -1,0 +1,42 @@
+# Telephone simulation — dataset v1 (~10 h train)
+seed: 20261201
+work_sr: 16000            # simulation rate before telephone band-limit
+out_root: data/sim_v1     # gitignored; copy to Google Drive on Colab
+audio_root: data/raw      # manifest paths are relative to this
+
+manifests:
+  speech: data/manifests/speech.csv   # Common Voice sw + en (built by build_manifest.py)
+  noise: data/manifests/noise.csv     # MUSAN + DNS + QI local noise
+  rir: data/manifests/rir.csv         # OpenSLR 26/28 subset (optional: remove to disable)
+
+splits:
+  train: {n: 6000}        # ~6.5 s avg -> ~10.8 h
+  dev: {n: 300}           # unseen speakers + unseen noise files: checkpoint selection
+
+segment_sec: [3.0, 10.0]
+full_utterance_splits: [dev]   # dev clips keep the whole CV sentence, so WER can be measured
+level_dbfs: [-38, -16]    # active speech level: covers quiet / far-from-mouth callers
+snr_db: [-5, 20]
+p_second_noise: 0.3
+second_noise_rel_db: [3, 12]   # 2nd noise this many dB below the 1st
+
+p_rir: 0.3
+target_early_reverb_ms: 50     # target keeps early reflections; model removes late reverb only
+
+p_clip: 0.1
+clip_level: [0.3, 0.8]         # fraction of peak
+
+bandpass: {p: 1.0, low: 300, high: 3400}
+
+codec:
+  # Adjust once Wilson confirms what QI calls actually use.
+  weights: {mulaw: 0.35, alaw: 0.35, amr_nb: 0.3, none: 0.0}
+  amr_bitrates: [4750, 5900, 7950, 12200]
+  amr_fallback: alaw           # used when ffmpeg/libopencore_amrnb is missing (e.g. Windows)
+
+packet_loss:
+  p: 0.5                       # fraction of clips with any loss
+  loss_rate: [0.0, 0.08]
+  mean_burst_frames: [1, 3]
+  frame_ms: 20
+  fade_ms: 1
