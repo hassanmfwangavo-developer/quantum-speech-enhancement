@@ -38,6 +38,40 @@ or for choosing the best model.
    losses; train exactly on the deployment chain 8 kHz → 48 kHz → DF → 8 kHz; compute the
    loss on the 8 kHz output.
 
+## Status update — Tue 1 Dec (for the 2 Dec check-in)
+
+**Phases 1–2 done on real data (Colab, CPU runtime).** Sections 0–3 of
+`training/finetune/colab_finetune.ipynb` ran end to end:
+- Downloaded (streamed and subsampled, provenance in `data/sources.csv`): Common Voice 27.0
+  Swahili (target ~20,000 clips, CC0); English from CV 26.0 British English (target ~15,000
+  clips, 7.5 GB; replaces the 95 GB general English set, which would take ~2 h at Colab speed);
+  MUSAN noise + music, DNS5 noise (freesound_000, audioset_000; 35% hash sample), and
+  OpenSLR RIRs.
+- Data check gate (`training/data/report.py`): PASS. No speaker overlap between train and dev.
+- Built `sim_v1`: 6,000 train / 300 dev simulated telephone pairs (G.711 μ-law/A-law,
+  AMR-NB, packet loss, RIR, SNR −5..20 dB, 300–3400 Hz band). 3 pairs checked by ear.
+- Both are cached on Drive (`raw_subset.tar`, `sim_v1.tar`), so a GPU session restores
+  them in minutes. **Not shared or committed:** the CV terms forbid re-sharing the dataset.
+
+**Issues fixed today** (39 tests passing):
+- On a GPU machine, `df.enhance` sent features to CUDA while the evaluation model is on CPU
+  (4 tests failed on Colab). Fixed by `enhance_device_safe` in `training/finetune/dfwrap.py`.
+- Colab's ffmpeg has no AMR-NB. The notebook now installs a static ffmpeg build that has it.
+- The Common Voice stream stopped at 13.3 of 21.4 GB: the server closed the connection
+  without an error, and the code read that as the end of the file. It now reconnects with an
+  HTTP Range request and reuses the same download link, so a reconnect doesn't use one of the
+  7 MDC downloads per day. A `.complete` marker stops a half-finished download from being
+  treated as done.
+
+**Blocked:** the free Colab GPU quota is used up (it usually comes back within 12–24 h).
+Phase 3 baselines (section 4) and the Phase 4 fine-tuning Run A (section 5) are next, as
+soon as a GPU is available. Fallbacks: Kaggle (about 30 free GPU h/week) or Colab Pro
+(~$10/month; Wilson to decide).
+
+**Still needed from Wilson:** QI local noise recordings, the locked QI test clips with
+transcripts, answers to `docs/phase0_messages.md`, and the Colab Pro decision.
+**From Gloria:** confirm the interface (8 kHz mono int16 in and out, CPU only).
+
 ## Status (updated 30 Nov)
 
 **Phase 0 spike: done and verified on CPU** (`python -m training.finetune.spike_one_step`):
