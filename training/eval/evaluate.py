@@ -102,9 +102,12 @@ def items_from_manifest(path: Path) -> list[Item]:
 # --------------------------------------------------------------------------- core
 def evaluate(items: list[Item], systems: list, asr=None, safety: bool = False,
              language: str | None = None, save_audio: Path | None = None,
-             signal_metrics: bool = True, log=print) -> list[dict]:
-    """Returns one row per (item, system, input). input = 'noisy' or 'clean' (safety)."""
+             signal_metrics: bool = True, log=print, checkpoint=None) -> list[dict]:
+    """Returns one row per (item, system, input). input = 'noisy' or 'clean' (safety).
+    checkpoint() is called every 10 clips (saves the ASR cache, so a run killed by a Colab
+    disconnect resumes where it stopped instead of starting over)."""
     rows = []
+    t_start = time.perf_counter()
     for n, it in enumerate(items, 1):
         noisy = load_wav_8k(it.noisy)
         clean = load_wav_8k(it.clean) if it.clean else None
@@ -138,7 +141,11 @@ def evaluate(items: list[Item], systems: list, asr=None, safety: bool = False,
                     sf.write(p, np.clip(y, -1, 1), SR, subtype="PCM_16")
                 rows.append(r)
         if n % 10 == 0 or n == len(items):
-            log(f"  {n}/{len(items)} clips")
+            el = time.perf_counter() - t_start
+            eta = el / n * (len(items) - n)
+            log(f"  {n}/{len(items)} clips  ({el / 60:.0f} min so far, ~{eta / 60:.0f} min left)")
+            if checkpoint is not None:
+                checkpoint()
     return rows
 
 
@@ -286,7 +293,8 @@ def main(argv=None):
 
     rows = evaluate(items, systems, asr, a.safety, a.language,
                     None if (a.private or not a.save_audio) else out / "audio",
-                    not a.no_signal_metrics)
+                    not a.no_signal_metrics, log=lambda m: print(m, flush=True),
+                    checkpoint=asr.save if asr else None)
     if asr:
         asr.save()
 

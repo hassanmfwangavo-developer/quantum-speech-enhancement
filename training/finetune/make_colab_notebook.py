@@ -273,8 +273,14 @@ md("## 6. Compare on the dev set (synthetic; QI test clips only on 4 Dec, once)"
 code("""
 systems = ['raw', 'df3', 'df3:atten=15'] + [f'"df:dir={DRIVE}/models/{m},name={m}"' for m in ('ft_v1', 'ft_v1_la0')
                                             if os.path.exists(f'{DRIVE}/models/{m}/config.ini')]
-run(f'python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small --asr-device cuda '
-    f'--asr-compute-type float16 --safety --threads 1 --systems {" ".join(systems)} '
+# GPU: all 300 dev clips (~20-30 min). CPU only: 100 clips (Whisper on 2 CPU cores is slow).
+# Progress is saved to Drive every 10 clips: after a disconnect, just re-run this cell.
+import torch
+GPU = torch.cuda.is_available()
+asr_flags = '--asr-device cuda --asr-compute-type float16' if GPU else '--asr-device cpu --asr-compute-type int8 --limit 100'
+print('GPU' if GPU else 'CPU only: evaluating 100 clips')
+run(f'python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small {asr_flags} '
+    f'--safety --threads 1 --systems {" ".join(systems)} '
     f'--out {DRIVE}/results/dev_ft_v1')
 print(open(f'{DRIVE}/results/dev_ft_v1/summary.md').read())
 """)
