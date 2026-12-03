@@ -93,7 +93,7 @@ def items_from_dir(d: Path) -> list[Item]:
 def items_from_manifest(path: Path) -> list[Item]:
     base = path.parent
     res = lambda p: str(p if Path(p).is_absolute() else base / p) if p else None
-    with open(path, newline="", encoding="utf-8") as f:
+    with open(path, newline="", encoding="utf-8-sig") as f:
         return [Item(r["id"], res(r["noisy"]), res(r.get("clean")), r.get("transcript", "") or "",
                      M.parse_keywords(r.get("keywords", "")), _lang(r.get("lang")))
                 for r in csv.DictReader(f)]
