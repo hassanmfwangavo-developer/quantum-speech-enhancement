@@ -38,6 +38,53 @@ or for choosing the best model.
    losses; train exactly on the deployment chain 8 kHz → 48 kHz → DF → 8 kHz; compute the
    loss on the 8 kHz output.
 
+## Status update — Thu 3 Dec: Run A results on dev + locked plan for the QI test
+
+**Run A (`ft_v1`, lookahead 2, 40 ms):** 10 epochs × 375 steps on a Colab T4, about 3.4 min per
+epoch. The best checkpoint is epoch 126. Every epoch had 0 ms output lag. Training levelled off
+after about epoch 122.
+
+**Dev evaluation** (300 simulated pairs, faster-whisper small on GPU, capped WER,
+`results/dev_ft_v1_atten` on Drive):
+
+| system | noisy WER all / **en** / sw | clean WER all / **en** / sw | noisy PESQ-NB | noisy STOI | noisy SI-SDR | clean PESQ |
+|---|---|---|---|---|---|---|
+| raw | 73.1 / **38.5** / 94.1 | 57.2 / **7.6** / 87.3 | 1.95 | 0.726 | 5.1 | 4.55 |
+| df3 (off-the-shelf) | 84.7 / **64.9** / 96.7 | 69.8 / **35.1** / 90.9 | 1.87 | 0.630 | 0.4 | 3.12 |
+| ft_v1 | 76.6 / **45.7** / 95.3 | 57.7 / **8.8** / 87.5 | 2.62 | 0.790 | 10.0 | 4.20 |
+| **ft_v1 + atten 10 dB** | 73.0 / **38.3** / 94.0 | 57.1 / **7.4** / 87.3 | 2.20 | 0.768 | 8.9 | 4.52 |
+| ft_v1 + atten 15 dB | 74.0 / **40.3** / 94.4 | 56.9 / **7.2** / 87.1 | 2.32 | 0.779 | 9.7 | 4.47 |
+
+Findings:
+- **Whisper small can't measure Swahili:** 87% WER on *clean* Swahili, so Swahili WER doesn't
+  respond to any enhancer. English is the reliable WER signal. The ≥20% WER target was
+  unreachable here: even a perfect enhancer could gain at most about 22% overall.
+- **Off-the-shelf DF3 damages telephone speech for ASR:** English noisy WER 38.5 → 64.9, and
+  clean English 7.6 → 35.1.
+- **Fine-tuning removed that damage.** With a 10 dB attenuation limit, the fine-tuned model is
+  ASR-neutral against raw (English 38.3 vs 38.5; clean 7.4 vs 7.6) while clearly improving the
+  audio (PESQ 1.95 → 2.20, STOI 0.726 → 0.768, SI-SDR 5.1 → 8.9 dB). Against df3 it reduces
+  WER by 14% relative overall, and the clean-speech safety change goes from +12.6 pp to −0.07 pp.
+- No enhancer lowers Whisper WER below raw. By SNR band, ft_v1+atten10 is about 1.5 points
+  better than raw below 5 dB and about 1 point worse above 5 dB. That is within chance at
+  roughly 75 clips per band.
+- Every DF3 variant adds 40 ms effective latency, which fails the 30 ms target if it applies to
+  the model alone. Run B (lookahead 0, 20 ms) is the only route; it is evaluated on dev before
+  the QI test.
+
+**QI test plan, locked 3 Dec before seeing any QI clip** (QI clips used once; no model
+selection on them):
+- Systems: `raw`, `df3` (current pipeline default), **`ft_v1` with atten 10 (primary
+  candidate)**, plus `ft_v1_la0` with atten 10 only if Run B passes on dev (0 ms lag, safety
+  pass, WER within 1 pp of ft_v1+atten10).
+- ASR: QI's production ASR if Wilson provides it; otherwise faster-whisper **large-v3**.
+- Reported: WER and CER per language, key-detail accuracy, clean-speech safety, PESQ/STOI if
+  clean references exist, RTF, effective latency.
+- Decision rule: replace `df3` with `ft_v1`+atten10 if its WER is lower than df3's **and** the
+  safety check passes (≤ 1 pp). The comparison with raw is reported separately; if no enhancer
+  beats raw for ASR, recommend that the ASR gets raw audio, with enhancement for human
+  listening only.
+
 ## Status update — Tue 1 Dec (for the 2 Dec check-in)
 
 **Phases 1–2 done on real data (Colab, CPU runtime).** Sections 0–3 of
