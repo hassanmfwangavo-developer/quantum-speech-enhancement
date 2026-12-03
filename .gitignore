@@ -11,6 +11,11 @@
 *.h5
 *.hdf5
 *.tar.gz
+*.zip
+*.tar
+# QI test data from Wilson (locked final test set): never commit
+sample-data/
+/qi_test/
 
 # --- models / checkpoints (share via Google Drive or GitHub Releases) ---
 /models/
