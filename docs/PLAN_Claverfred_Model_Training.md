@@ -38,6 +38,33 @@ or for choosing the best model.
    losses; train exactly on the deployment chain 8 kHz → 48 kHz → DF → 8 kHz; compute the
    loss on the 8 kHz output.
 
+## Result — locked QI test (run once, 3 Dec, 17:02)
+
+Run exactly as locked (commit `abece83`): 5 QI phone clips from Wilson (8 kHz MP3, 4.8 min,
+Swahili–English mixed). References: a Whisper-medium draft, corrected by hand while listening,
+every clip marked reviewed. ASR: faster-whisper **large-v3**, language forced to `sw` (in the
+draft step, auto-detection picked Yoruba and Italian). Run locally on CPU with `--private`
+(aggregates only). No clean references, so no PESQ/STOI or safety check on these clips.
+
+| system | WER % | CER % | hallucinated clips | RTF (1 thread) | effective latency |
+|---|---|---|---|---|---|
+| raw | **74.6** | **47.7** | 0 | 0 | 0 ms |
+| df3 (current default) | 88.0 | 61.4 | 0 | 0.032 | 40 ms |
+| **ft_v1 + atten 10 dB** | 79.1 | 48.0 | 0 | 0.032 | 40 ms |
+
+**Decision (locked rule):** ft_v1+atten10 has lower WER than df3 (88.0 → 79.1, −10% relative;
+CER 61.4 → 48.0, −22% relative). Its safety check passed on dev (−0.07 pp); it can't be
+measured on QI clips. **→ Replace df3 with ft_v1+atten10 wherever the pipeline enhances.**
+
+**Against raw (reported separately):** no enhancer beats raw for ASR; ft_v1+atten10 is +4.5 pp WER,
+with CER about equal. This matches the dev results. **→ Recommendation: give the ASR the raw
+audio; use enhancement for audio that people listen to.** The Part F targets of a ≥20% WER cut
+and ≤30 ms latency are not met by any DeepFilterNet3 variant.
+
+Caveats: only 5 clips (about 360 reference words; 1 word ≈ 0.3 pp). Large-v3 already has 75% WER
+on raw audio, so the ASR, not the noise, is the main limit on transcription quality for these
+calls; QI's production ASR may behave differently.
+
 ## Status update — Thu 3 Dec: Run A results on dev + locked plan for the QI test
 
 **Run A (`ft_v1`, lookahead 2, 40 ms):** 10 epochs × 375 steps on a Colab T4, about 3.4 min per

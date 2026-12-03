@@ -71,7 +71,8 @@ def _ts(s: float) -> str:
 
 
 def draft(manifest: Path, transcriber: Transcriber, model_name: str, out: Path | None = None,
-          segments_out: Path | None = None, overwrite: bool = False, log=print) -> Path:
+          segments_out: Path | None = None, overwrite: bool = False, default_lang: str | None = None,
+          log=print) -> Path:
     out = out or manifest.with_name(manifest.stem + "_draft.csv")
     segments_out = segments_out or manifest.with_name(manifest.stem + "_segments.csv")
     if out.exists() and not overwrite:
@@ -82,7 +83,7 @@ def draft(manifest: Path, transcriber: Transcriber, model_name: str, out: Path |
         path = r["noisy"] if Path(r["noisy"]).is_absolute() else str(base / r["noisy"])
         x8 = load_wav_8k(path)
         x16 = resample_poly(x8, 2, 1).astype(np.float32)
-        lang = (r.get("lang") or "").strip().lower() or None
+        lang = (r.get("lang") or "").strip().lower() or default_lang   # Whisper mis-detects Swahili often
         segs, det, prob = transcriber(x16, None if lang in (None, "mixed", "auto") else lang)
         text = " ".join(t for _, _, t in segs if t).strip()
         rows.append({**{k: r.get(k, "") for k in MANIFEST_FIELDS}, "transcript": text,
@@ -125,6 +126,7 @@ def main(argv=None):
     d.add_argument("--compute-type", default="int8")
     d.add_argument("--out", type=Path)
     d.add_argument("--overwrite", action="store_true")
+    d.add_argument("--lang", help="force this language for clips whose manifest lang is empty (e.g. sw)")
     f = sub.add_parser("finalize", help="copy reviewed transcripts into the manifest")
     f.add_argument("--manifest", required=True, type=Path)
     f.add_argument("--draft", type=Path)
@@ -134,7 +136,7 @@ def main(argv=None):
             raise SystemExit("draft CSV exists (it may hold your corrections). Use --overwrite to replace it.")
         print(f"loading faster-whisper {a.model} ({a.device}, {a.compute_type}) ...")
         draft(a.manifest, whisper_transcriber(a.model, a.device, a.compute_type), a.model, a.out,
-              overwrite=a.overwrite)
+              overwrite=a.overwrite, default_lang=a.lang)
     else:
         finalize(a.manifest, a.draft)
 
