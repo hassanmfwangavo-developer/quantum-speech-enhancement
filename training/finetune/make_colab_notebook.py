@@ -259,9 +259,11 @@ run(f'python -m training.finetune.train --train {DATA}/sim_v1/train --dev {DATA}
     f'--out {DRIVE}/models/ft_v1 --epochs 10 --batch 16 --seg-sec 3 --lr 1e-4 --workers 2')
 """)
 code("""
-# Run B (optional): lookahead-0 needs more steps and a higher LR to re-align its filter taps
+# Run B (optional): lookahead-0 needs more steps and a higher LR to re-align its filter taps.
+# --patience 15: early epochs may still lag (not eligible as best); don't let that stop training.
 run(f'python -m training.finetune.train --train {DATA}/sim_v1/train --dev {DATA}/sim_v1/dev '
-    f'--out {DRIVE}/models/ft_v1_la0 --lookahead0 --epochs 15 --batch 16 --seg-sec 3 --lr 3e-4 --workers 2')
+    f'--out {DRIVE}/models/ft_v1_la0 --lookahead0 --epochs 15 --batch 16 --seg-sec 3 --lr 3e-4 '
+    f'--patience 15 --workers 2')
 """)
 code("""
 import pandas as pd
@@ -284,8 +286,23 @@ run(f'python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small {asr
     f'--out {DRIVE}/results/dev_ft_v1')
 print(open(f'{DRIVE}/results/dev_ft_v1/summary.md').read())
 """)
+md("""
+### Run B vs Run A (20 ms vs 40 ms), same dev set, same attenuation settings
+raw and ft_v1+atten10 come from the ASR cache, so only the la0 systems are new work.
+""")
+code("""
+import torch
+GPU = torch.cuda.is_available()
+asr_flags = '--asr-device cuda --asr-compute-type float16' if GPU else '--asr-device cpu --asr-compute-type int8 --limit 100'
+M = f'{DRIVE}/models'
+systems = ['raw', f'"df:dir={M}/ft_v1,atten=10,name=ft_v1_atten10"',
+          f'"df:dir={M}/ft_v1_la0,name=ft_v1_la0"', f'"df:dir={M}/ft_v1_la0,atten=10,name=ft_v1_la0_atten10"']
+run(f'python -m training.eval.evaluate --data {DATA}/sim_v1/dev --asr small {asr_flags} '
+    f'--safety --threads 1 --systems {" ".join(systems)} --out {DRIVE}/results/dev_ft_v1_la0')
+print(open(f'{DRIVE}/results/dev_ft_v1_la0/summary.md').read())
+""")
 
-nb = {"cells": cells,
+nb ={"cells": cells,
       "metadata": {"accelerator": "GPU", "colab": {"provenance": []},
                    "kernelspec": {"display_name": "Python 3", "name": "python3"},
                    "language_info": {"name": "python"}},

@@ -38,6 +38,45 @@ or for choosing the best model.
    losses; train exactly on the deployment chain 8 kHz → 48 kHz → DF → 8 kHz; compute the
    loss on the 8 kHz output.
 
+## Result — Run B (20 ms) on dev and QI, Fri 4 Dec
+
+**Run B (`ft_v1_la0`, lookahead 0, 20 ms):** 15 epochs, lr 3e-4, Colab T4, 53 min. Patience was
+raised to 15 so that early epochs that still lag can't stop training (with the old patience of 4
+it would have stopped at epoch 130 and missed the best one). Output lag was 0 ms from the first
+epoch on. Best checkpoint: epoch 131.
+
+**Dev** (300 clips, Whisper small on GPU, `results/dev_ft_v1_la0` on Drive):
+
+| system | latency | noisy WER | clean WER (safety) | hallucinated clips | PESQ-NB | STOI | SI-SDR |
+|---|---|---|---|---|---|---|---|
+| raw | 0 | 73.1 | 57.2 | 1 | 1.95 | 0.726 | 5.1 |
+| ft_v1 + atten10 | 40 ms | 73.0 | 57.1 (−0.07 pp) | 3 | 2.20 | 0.768 | 8.9 |
+| ft_v1_la0 (no limit) | 20 ms | 76.4 | 58.1 (+0.88 pp) | 3 | 2.44 | 0.767 | 8.6 |
+| **ft_v1_la0 + atten10** | **20 ms** | **73.3** | **57.5 (+0.26 pp)** | **0** | 2.14 | 0.757 | 7.9 |
+
+The locked dev gate for the QI test (0 ms lag, safety ≤ 1 pp, WER within 1 pp of ft_v1+atten10)
+passed: lag 0 ms, +0.26 pp, +0.3 pp.
+
+**QI test, run once** (4 Dec, 14:26; same settings as 3 Dec: large-v3, `sw`, `--private`, local
+CPU; raw and ft_v1 reproduced exactly):
+
+| system | WER % | CER % | hallucinated clips | RTF (1 thread) | effective latency |
+|---|---|---|---|---|---|
+| raw | 74.6 | 47.7 | 0 | 0 | 0 ms |
+| df3 (3 Dec run) | 88.0 | 61.4 | 0 | 0.032 | 40 ms |
+| ft_v1 + atten10 | 79.1 | 48.0 | 0 | 0.032 | 40 ms |
+| **ft_v1_la0 + atten10** | **75.1** | **42.0** | 0 | 0.031 | **20 ms** |
+
+**Decision (locked rule):** compared with df3, WER is lower (88.0 → 75.1, −15% relative; CER
+61.4 → 42.0, −32%) and the safety check passed on dev. Within the 30 ms target.
+**→ ft_v1_la0+atten10 replaces both df3 and ft_v1 as the model for the pipeline.**
+
+Compared with raw: WER is level (+0.5 pp, about 2 words in 360) and CER is lower (47.7 → 42.0).
+That is the first time an enhancer hasn't been worse than raw for ASR, but with 5 clips it is
+within noise. **The recommendation stays: the ASR gets raw audio, and enhancement is for
+listeners**, unless QI's production ASR tests better on enhanced audio. Part F status:
+latency, speed and safety pass; the ≥20% WER cut fails (the ASR is the limit, not the noise).
+
 ## Result — locked QI test (run once, 3 Dec, 17:02)
 
 Run exactly as locked (commit `abece83`): 5 QI phone clips from Wilson (8 kHz MP3, 4.8 min,
