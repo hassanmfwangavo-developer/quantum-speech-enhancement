@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-04",
+  "actual_http": [
+    {
+      "case": "health",
+      "status": 200
+    },
+    {
+      "case": "models",
+      "status": 200
+    },
+    {
+      "case": "enhance",
+      "status": 200
+    },
+    {
+      "case": "metrics",
+      "status": 200
+    },
+    {
+      "case": "benchmark",
+      "status": 200
+    }
+  ],
+  "actual_cli_exit_code": 0,
+  "cli_http_byte_identical": true,
+  "output_format": "8 kHz mono PCM16",
+  "output_samples": 21525,
+  "output_sha256": "bc961b43c2296ec5a1b3f176bcd9d2d009f2d487331caa411265da6b9b78757d",
+  "profile": "deepfilter_ft_v1_streaming",
+  "default_profile": "rnnoise",
+  "python_stream_chunks_ms": 10,
+  "actual_offline_incremental_inference": true,
+  "offline_scope": "Python connect/urlopen denied, not an OS firewall guarantee",
+  "file_worker": {
+    "cold_seconds": 6.7499837999930605,
+    "warm_seconds": 0.20414759998675436,
+    "warm_throughput_x": 13.179802261572386,
+    "same_process_reused": true,
+    "restarted_after_forced_exit": true,
+    "recovered_audio_identical": true,
+    "streaming": false,
+    "scope": "Private file worker caches weights only; DSP and recurrent states reset per independent file"
+  },
+  "network_stream_transport": "Python StreamingSession is the incremental PCM API. REST accepts complete files and uses it internally; no live WebSocket/audio-device transport is implemented.",
+  "accepted": false,
+  "weights_changed": false
+}

@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-04",
+  "baseline_commit": "8a050c12a44ac591623ee0e395109407ef1fa6b4",
+  "candidate_source_sha256": "510cf1dc3adcbf5c1bc123e4b57c2c89336b5d8cbc38b3cd0c0958bf1319ae9d",
+  "retained": "GroupedFrameConv.forward batched matrix kernel only",
+  "rejected": "Preallocated mirrored spectrum ring, cached feature/state inputs and output-copy elision",
+  "predeclared_confirmation_rule": "One final 10.7625-second full-stream confirmation; all three paired runs improve and geometric speedup >=3%; stop further tuning",
+  "rule_met": true,
+  "geometric_gain_pct": 4.989057030866939,
+  "full_stream_before_x": 2.2486546307112554,
+  "full_stream_after_x": 2.3612875134103977,
+  "short_fixture_results_mixed": true,
+  "five_x_met": false,
+  "under_30_ms_met": false,
+  "lookahead_changed": false,
+  "checkpoint_changed": false,
+  "all_145_existing_tests_preserved": true,
+  "final_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "155",
+    "time": "53.816",
+    "timestamp": "2026-12-04T13:04:03.886541+03:00",
+    "hostname": "DESKTOP-RA8FDFF"
+  },
+  "model_accepted": false
+}

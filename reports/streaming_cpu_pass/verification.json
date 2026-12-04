@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-04",
+  "starting_commit": "8a050c12a44ac591623ee0e395109407ef1fa6b4",
+  "starting_commit_count": 25,
+  "implementation_commit": "376455185f7682d2bdf2a9221493fd6aae755b8f",
+  "branch": "feature/model-streaming-optimization",
+  "all_25_starting_commits_preserved": true,
+  "all_145_existing_tests_and_assertions_preserved": true,
+  "production_change_scope": "Only GroupedFrameConv.forward; all other adapter AST unchanged",
+  "runtime_source_sha256": "510cf1dc3adcbf5c1bc123e4b57c2c89336b5d8cbc38b3cd0c0958bf1319ae9d",
+  "original_assets": {
+    "models/ft_v1/config.ini": "415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290",
+    "models/ft_v1/checkpoints/model_126.ckpt.best": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32"
+  },
+  "original_audio_branch_and_supplier_ref_unchanged": true,
+  "API_profiles_stream_resampler_config_and_dependencies_unchanged": true,
+  "tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "155",
+    "time": "53.816",
+    "timestamp": "2026-12-04T13:04:03.886541+03:00",
+    "hostname": "DESKTOP-RA8FDFF"
+  },
+  "additional_focused_guard_tests": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "3",
+    "time": "13.427",
+    "timestamp": "2026-12-04T13:19:29.765912+03:00",
+    "hostname": "DESKTOP-RA8FDFF"
+  },
+  "main_pip_check": "passed",
+  "isolated_pip_check": "passed",
+  "actual_neural_profile_and_paired_benchmarks": true,
+  "actual_neural_60_second_stability": true,
+  "actual_offline_local_ASR_streaming_smoke": true,
+  "actual_CLI_and_localhost_HTTP": true,
+  "official_QI_recordings_accessed": false,
+  "sim_v1_dev_accessed": false,
+  "new_downloads": false,
+  "GPU_training": false,
+  "ONNX_export": false,
+  "remote_git_operations": false,
+  "network_scope": "Sandbox permission for Windows asyncio/localhost verification only; offline model/ASR inference; no Internet requests/uploads",
+  "setup_diagnostics": [
+    "Two interrupted regression launches blocked before model initialization by denied Windows asyncio loopback; resolved by localhost test permission",
+    "Early kernel ablation cleanup variable-shadowing error corrected; original measurements and successful rerun retained"
+  ],
+  "model_accepted": false
+}

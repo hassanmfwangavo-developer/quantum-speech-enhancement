@@ -1,3 +1,13 @@
+## Final focused CPU pass — December 4, 2026
+
+Retained only a float32 grouped-convolution matrix kernel. The predeclared 10.7625-second full-stream confirmation improved 2.249× → 2.361× (4.99% geometric paired gain), with all three pairs improving. Short-fixture results were mixed and are preserved; this is not an unconditional gain. **5× remains unmet.** New short-fixture maxima are 49.676 ms controlled and 84.855 ms paced; supplier algorithmic latency remains 40 ms and under 30 ms fails. Original weights, lookahead, all 25 starting commits and all 145 existing tests are preserved. Final suite: **155 passed**.
+
+Preallocated ring/input/state and copy-elision trials were rejected after a negative isolated ablation. Native waveform error remains below 8e-9; 60-second output was byte-identical to baseline with fixed state and flat sampled RSS. Real localhost API/CLI and offline public-digit streaming ASR checks passed. The Run B and frozen sim_v1/dev workflows are prepared, but actual Run B/data/production-ASR/representative acceptance remain pending. Five official QI clips were not accessed. Full measurements and every repeat are in the latest CPU performance report; earlier results below are historical.
+
+[Full CPU report](reports/CPU_PERFORMANCE_OPTIMIZATION_REPORT.md).
+
+<!-- CPU_PERFORMANCE_PASS_END -->
+
 # Current implementation report — December 4, 2026
 
 Current working branch: `feature/model-streaming-optimization`, preserving all 23 starting commits and prior experiments. Added genuine current-ft_v1 CPU streaming with 10 ms callers, bounded persistent STFT/GRU/convolution/normalization/deep-filter state, existing stateful resampling, exact-duration flush, isolated sessions and a future-checkpoint bundle interface. Original ft_v1 hashes and existing RNNoise profiles are preserved; no remote Git operation or competing GPU training/ONNX export ran.

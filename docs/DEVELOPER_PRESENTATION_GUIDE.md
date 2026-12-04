@@ -1,3 +1,13 @@
+## Final focused CPU pass — December 4, 2026
+
+Retained only a float32 grouped-convolution matrix kernel. The predeclared 10.7625-second full-stream confirmation improved 2.249× → 2.361× (4.99% geometric paired gain), with all three pairs improving. Short-fixture results were mixed and are preserved; this is not an unconditional gain. **5× remains unmet.** New short-fixture maxima are 49.676 ms controlled and 84.855 ms paced; supplier algorithmic latency remains 40 ms and under 30 ms fails. Original weights, lookahead, all 25 starting commits and all 145 existing tests are preserved. Final suite: **155 passed**.
+
+Preallocated ring/input/state and copy-elision trials were rejected after a negative isolated ablation. Native waveform error remains below 8e-9; 60-second output was byte-identical to baseline with fixed state and flat sampled RSS. Real localhost API/CLI and offline public-digit streaming ASR checks passed. The Run B and frozen sim_v1/dev workflows are prepared, but actual Run B/data/production-ASR/representative acceptance remain pending. Five official QI clips were not accessed. Full measurements and every repeat are in the latest CPU performance report; earlier results below are historical.
+
+[Full CPU report](../reports/CPU_PERFORMANCE_OPTIMIZATION_REPORT.md).
+
+<!-- CPU_PERFORMANCE_PASS_END -->
+
 # Current presentation — December 8, 2026
 
 Use the updated [developer presentation guide](../DEVELOPER_PRESENTATION_GUIDE.md) for the final presentation. It covers current ft_v1 stateful inference, 145 tests, measured performance failures, preliminary FLEURS diagnostics and pending owner decisions. The earlier presentation text below is preserved as historical material.

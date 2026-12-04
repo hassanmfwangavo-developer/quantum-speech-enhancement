@@ -1,0 +1,536 @@
+{
+  "baseline_revision": "8a050c12a44ac591623ee0e395109407ef1fa6b4",
+  "label": "before",
+  "date": "2026-12-04",
+  "cpu_affinity": [
+    0
+  ],
+  "threads": 1,
+  "torch": "2.7.1+cpu",
+  "cuda": null,
+  "caller_chunk_ms": 10,
+  "warmup_calls": 20,
+  "components": {
+    "full_stream_call": {
+      "total_us": 1509938.5000000016,
+      "self_us": 80100.7999999994,
+      "count": 250,
+      "mean_us_per_caller_chunk": 6039.754000000006
+    },
+    "resampling": {
+      "total_us": 49861.80000000163,
+      "self_us": 49861.80000000163,
+      "count": 499,
+      "mean_us_per_caller_chunk": 199.44720000000652
+    },
+    "preprocessing": {
+      "total_us": 32721.499999999043,
+      "self_us": 32721.499999999043,
+      "count": 250,
+      "mean_us_per_caller_chunk": 130.88599999999616
+    },
+    "stft": {
+      "total_us": 8150.800000001229,
+      "self_us": 8150.800000001229,
+      "count": 249,
+      "mean_us_per_caller_chunk": 32.60320000000492
+    },
+    "feature_normalization": {
+      "total_us": 18881.40000000121,
+      "self_us": 18881.40000000121,
+      "count": 249,
+      "mean_us_per_caller_chunk": 75.52560000000484
+    },
+    "spectral_step": {
+      "total_us": 1308947.1999999988,
+      "self_us": 58245.199999994526,
+      "count": 249,
+      "mean_us_per_caller_chunk": 5235.788799999995
+    },
+    "neural_graph": {
+      "total_us": 1245171.6000000003,
+      "self_us": 39333.30000000019,
+      "count": 249,
+      "mean_us_per_caller_chunk": 4980.686400000001
+    },
+    "grouped_convolution": {
+      "total_us": 331848.3999999933,
+      "self_us": 44966.799999987925,
+      "count": 2739,
+      "mean_us_per_caller_chunk": 1327.393599999973
+    },
+    "recurrent": {
+      "total_us": 397002.8999999998,
+      "self_us": 4452.39999999569,
+      "count": 747,
+      "mean_us_per_caller_chunk": 1588.0115999999991
+    },
+    "mask": {
+      "total_us": 18019.99999999855,
+      "self_us": 5061.399999997189,
+      "count": 249,
+      "mean_us_per_caller_chunk": 72.0799999999942
+    },
+    "deep_filter_and_mix": {
+      "total_us": 31498.000000000706,
+      "self_us": 5777.000000007898,
+      "count": 249,
+      "mean_us_per_caller_chunk": 125.99200000000282
+    },
+    "synthesis": {
+      "total_us": 11275.000000000127,
+      "self_us": 11275.000000000127,
+      "count": 249,
+      "mean_us_per_caller_chunk": 45.100000000000506
+    },
+    "other_neural_graph": {
+      "total_us": 466802.30000000796,
+      "count": 250,
+      "mean_us_per_caller_chunk": 1867.2092000000318
+    },
+    "spectral_python_and_tensor_preparation": {
+      "total_us": 63775.59999999846,
+      "count": 250,
+      "mean_us_per_caller_chunk": 255.10239999999385
+    },
+    "other_python_pipeline_and_output": {
+      "total_us": 80100.79999999958,
+      "count": 250,
+      "mean_us_per_caller_chunk": 320.4031999999983
+    }
+  },
+  "diagnostic_wall_seconds": 4.590852799999993,
+  "rss_after_profile_bytes": 2067431424,
+  "operators": {
+    "component::full_stream_call": {
+      "total_us": 1509938.5000000016,
+      "self_us": 80100.7999999994,
+      "count": 250,
+      "mean_us_per_caller_chunk": 6039.754000000006
+    },
+    "component::preprocessing": {
+      "total_us": 32721.499999999043,
+      "self_us": 32721.499999999043,
+      "count": 250,
+      "mean_us_per_caller_chunk": 130.88599999999616
+    },
+    "component::resampling": {
+      "total_us": 49861.80000000163,
+      "self_us": 49861.80000000163,
+      "count": 499,
+      "mean_us_per_caller_chunk": 199.44720000000652
+    },
+    "component::stft": {
+      "total_us": 8150.800000001229,
+      "self_us": 8150.800000001229,
+      "count": 249,
+      "mean_us_per_caller_chunk": 32.60320000000492
+    },
+    "component::feature_normalization": {
+      "total_us": 18881.40000000121,
+      "self_us": 18881.40000000121,
+      "count": 249,
+      "mean_us_per_caller_chunk": 75.52560000000484
+    },
+    "component::spectral_step": {
+      "total_us": 1308947.1999999988,
+      "self_us": 58245.199999994526,
+      "count": 249,
+      "mean_us_per_caller_chunk": 5235.788799999995
+    },
+    "aten::lift_fresh": {
+      "total_us": 136.30000000313885,
+      "self_us": 136.30000000313885,
+      "count": 747
+    },
+    "aten::view_as_real": {
+      "total_us": 991.1000000006024,
+      "self_us": 991.1000000006024,
+      "count": 498
+    },
+    "aten::permute": {
+      "total_us": 14466.199999994358,
+      "self_us": 10132.599999994403,
+      "count": 3984
+    },
+    "aten::as_strided": {
+      "total_us": 36886.19999999058,
+      "self_us": 36886.19999999058,
+      "count": 62997
+    },
+    "aten::unsqueeze": {
+      "total_us": 8715.000000000971,
+      "self_us": 6513.000000002405,
+      "count": 3486
+    },
+    "aten::slice": {
+      "total_us": 61616.70000000384,
+      "self_us": 48179.00000000789,
+      "count": 26643
+    },
+    "component::neural_graph": {
+      "total_us": 1245171.6000000003,
+      "self_us": 39333.30000000019,
+      "count": 249,
+      "mean_us_per_caller_chunk": 4980.686400000001
+    },
+    "forward": {
+      "total_us": 1205838.3,
+      "self_us": 70102.90000001172,
+      "count": 249
+    },
+    "aten::cat": {
+      "total_us": 20880.6000000042,
+      "self_us": 15759.400000002948,
+      "count": 2739
+    },
+    "aten::clone": {
+      "total_us": 66402.49999999769,
+      "self_us": 19213.900000004272,
+      "count": 6225
+    },
+    "aten::empty_strided": {
+      "total_us": 4368.399999998757,
+      "self_us": 4368.399999998757,
+      "count": 2988
+    },
+    "aten::copy_": {
+      "total_us": 50186.599999990816,
+      "self_us": 50186.599999990816,
+      "count": 13695
+    },
+    "aten::_convolution": {
+      "total_us": 200287.6999999988,
+      "self_us": 81800.10000000433,
+      "count": 3237
+    },
+    "aten::thnn_conv2d": {
+      "total_us": 89557.09999999683,
+      "self_us": 4580.699999994253,
+      "count": 2739
+    },
+    "aten::_slow_conv2d_forward": {
+      "total_us": 84976.40000000258,
+      "self_us": 56682.900000005146,
+      "count": 2739
+    },
+    "aten::empty": {
+      "total_us": 12767.500000002387,
+      "self_us": 12767.500000002387,
+      "count": 14940
+    },
+    "aten::resize_": {
+      "total_us": 6623.5999999955275,
+      "self_us": 6623.5999999955275,
+      "count": 3237
+    },
+    "aten::reshape": {
+      "total_us": 62348.70000000162,
+      "self_us": 35984.19999999374,
+      "count": 12948
+    },
+    "aten::view": {
+      "total_us": 10935.600000006041,
+      "self_us": 10935.600000006041,
+      "count": 13944
+    },
+    "aten::relu": {
+      "total_us": 18606.600000000784,
+      "self_us": 5684.400000001224,
+      "count": 3486
+    },
+    "aten::clamp_min": {
+      "total_us": 12922.19999999956,
+      "self_us": 12922.19999999956,
+      "count": 3486
+    },
+    "component::grouped_convolution": {
+      "total_us": 331848.3999999933,
+      "self_us": 44966.799999987925,
+      "count": 2739,
+      "mean_us_per_caller_chunk": 1327.393599999973
+    },
+    "aten::pad": {
+      "total_us": 54043.19999999913,
+      "self_us": 7608.700000003555,
+      "count": 2739
+    },
+    "aten::constant_pad_nd": {
+      "total_us": 46434.499999995576,
+      "self_us": 13327.199999996868,
+      "count": 2739
+    },
+    "aten::fill_": {
+      "total_us": 6872.700000006436,
+      "self_us": 6872.700000006436,
+      "count": 3984
+    },
+    "aten::narrow": {
+      "total_us": 44584.000000002416,
+      "self_us": 20920.400000001846,
+      "count": 11454
+    },
+    "aten::unfold": {
+      "total_us": 15691.799999996441,
+      "self_us": 10881.600000003087,
+      "count": 5478
+    },
+    "aten::_reshape_alias": {
+      "total_us": 4217.900000001093,
+      "self_us": 4217.900000001093,
+      "count": 3486
+    },
+    "aten::select": {
+      "total_us": 18155.49999999699,
+      "self_us": 14995.199999991055,
+      "count": 6225
+    },
+    "aten::mul": {
+      "total_us": 37470.799999999115,
+      "self_us": 33249.499999998225,
+      "count": 5229
+    },
+    "aten::sum": {
+      "total_us": 71851.10000000318,
+      "self_us": 66583.19999999489,
+      "count": 2490
+    },
+    "aten::contiguous": {
+      "total_us": 32027.29999999786,
+      "self_us": 4988.399999998706,
+      "count": 2988
+    },
+    "aten::empty_like": {
+      "total_us": 18537.300000002124,
+      "self_us": 11735.200000003606,
+      "count": 5229
+    },
+    "aten::detach": {
+      "total_us": 2123.900000003927,
+      "self_us": 2123.900000003927,
+      "count": 2490
+    },
+    "aten::einsum": {
+      "total_us": 65178.80000000175,
+      "self_us": 15610.599999999446,
+      "count": 498
+    },
+    "aten::_unsafe_view": {
+      "total_us": 983.0999999998203,
+      "self_us": 983.0999999998203,
+      "count": 1245
+    },
+    "aten::bmm": {
+      "total_us": 46397.80000000492,
+      "self_us": 45886.400000005335,
+      "count": 2490
+    },
+    "aten::resolve_conj": {
+      "total_us": 989.5000000019718,
+      "self_us": 989.5000000019718,
+      "count": 10707
+    },
+    "aten::flatten": {
+      "total_us": 1367.7000000008884,
+      "self_us": 1110.8000000005813,
+      "count": 498
+    },
+    "aten::item": {
+      "total_us": 4783.199999998404,
+      "self_us": 3886.000000001739,
+      "count": 1992
+    },
+    "aten::_local_scalar_dense": {
+      "total_us": 897.1999999966647,
+      "self_us": 897.1999999966647,
+      "count": 1992
+    },
+    "aten::transpose": {
+      "total_us": 14925.100000000453,
+      "self_us": 11380.000000004151,
+      "count": 7221
+    },
+    "aten::relu_": {
+      "total_us": 5815.899999998041,
+      "self_us": 2458.899999998477,
+      "count": 1494
+    },
+    "aten::clamp_min_": {
+      "total_us": 3356.9999999995634,
+      "self_us": 3356.9999999995634,
+      "count": 1494
+    },
+    "aten::add": {
+      "total_us": 11712.099999994782,
+      "self_us": 11712.099999994782,
+      "count": 3237
+    },
+    "component::recurrent": {
+      "total_us": 397002.8999999998,
+      "self_us": 4452.39999999569,
+      "count": 747,
+      "mean_us_per_caller_chunk": 1588.0115999999991
+    },
+    "aten::gru": {
+      "total_us": 392550.50000000413,
+      "self_us": 38350.1000000159,
+      "count": 747
+    },
+    "aten::cudnn_is_acceptable": {
+      "total_us": 205.00000000190994,
+      "self_us": 205.00000000190994,
+      "count": 747
+    },
+    "aten::unbind": {
+      "total_us": 9812.799999997802,
+      "self_us": 3344.3999999981716,
+      "count": 1992
+    },
+    "aten::linear": {
+      "total_us": 261748.29999999818,
+      "self_us": 11150.699999998345,
+      "count": 2490
+    },
+    "aten::t": {
+      "total_us": 10963.099999999478,
+      "self_us": 6081.3000000053835,
+      "count": 2490
+    },
+    "aten::addmm": {
+      "total_us": 236930.2000000015,
+      "self_us": 221673.90000000334,
+      "count": 2490
+    },
+    "aten::expand": {
+      "total_us": 7477.600000000766,
+      "self_us": 6359.600000000522,
+      "count": 2490
+    },
+    "aten::unsafe_chunk": {
+      "total_us": 39996.50000000147,
+      "self_us": 4064.8000000053435,
+      "count": 2490
+    },
+    "aten::unsafe_split": {
+      "total_us": 35931.699999996126,
+      "self_us": 9922.699999997803,
+      "count": 2490
+    },
+    "aten::add_": {
+      "total_us": 7674.49999999912,
+      "self_us": 7674.49999999912,
+      "count": 3735
+    },
+    "aten::sigmoid_": {
+      "total_us": 4431.400000000322,
+      "self_us": 4431.400000000322,
+      "count": 2490
+    },
+    "aten::mul_": {
+      "total_us": 3802.799999993087,
+      "self_us": 3802.799999993087,
+      "count": 2490
+    },
+    "aten::tanh_": {
+      "total_us": 4438.599999999107,
+      "self_us": 4438.599999999107,
+      "count": 1245
+    },
+    "aten::sub": {
+      "total_us": 2763.0999999974156,
+      "self_us": 2763.0999999974156,
+      "count": 1245
+    },
+    "aten::stack": {
+      "total_us": 11842.500000002023,
+      "self_us": 5814.199999997323,
+      "count": 1992
+    },
+    "aten::transpose_": {
+      "total_us": 2864.0999999975793,
+      "self_us": 1428.799999995499,
+      "count": 747
+    },
+    "aten::as_strided_": {
+      "total_us": 1435.3000000020802,
+      "self_us": 1435.3000000020802,
+      "count": 747
+    },
+    "aten::batch_norm": {
+      "total_us": 26389.199999996676,
+      "self_us": 2925.799999999981,
+      "count": 996
+    },
+    "aten::_batch_norm_impl_index": {
+      "total_us": 23463.399999996695,
+      "self_us": 4513.399999997415,
+      "count": 996
+    },
+    "aten::native_batch_norm": {
+      "total_us": 18163.800000001313,
+      "self_us": 12576.19999999653,
+      "count": 996
+    },
+    "aten::sigmoid": {
+      "total_us": 876.2999999997992,
+      "self_us": 876.2999999997992,
+      "count": 249
+    },
+    "component::mask": {
+      "total_us": 18019.99999999855,
+      "self_us": 5061.399999997189,
+      "count": 249,
+      "mean_us_per_caller_chunk": 72.0799999999942
+    },
+    "aten::matmul": {
+      "total_us": 5462.599999999362,
+      "self_us": 2014.2000000012304,
+      "count": 249
+    },
+    "aten::mm": {
+      "total_us": 2896.399999999434,
+      "self_us": 2832.699999998873,
+      "count": 249
+    },
+    "aten::tanh": {
+      "total_us": 1780.9999999987958,
+      "self_us": 1780.9999999987958,
+      "count": 249
+    },
+    "component::deep_filter_and_mix": {
+      "total_us": 31498.000000000706,
+      "self_us": 5777.000000007898,
+      "count": 249,
+      "mean_us_per_caller_chunk": 125.99200000000282
+    },
+    "aten::view_as_complex": {
+      "total_us": 849.1999999984,
+      "self_us": 849.1999999984,
+      "count": 498
+    },
+    "aten::to": {
+      "total_us": 4784.100000000999,
+      "self_us": 1688.1000000009299,
+      "count": 747
+    },
+    "aten::_to_copy": {
+      "total_us": 3096.000000000069,
+      "self_us": 1856.799999996394,
+      "count": 498
+    },
+    "aten::resolve_neg": {
+      "total_us": 30.100000000751606,
+      "self_us": 30.100000000751606,
+      "count": 249
+    },
+    "component::synthesis": {
+      "total_us": 11275.000000000127,
+      "self_us": 11275.000000000127,
+      "count": 249,
+      "mean_us_per_caller_chunk": 45.100000000000506
+    }
+  },
+  "exact_duration": true,
+  "output_sha256": "f77c444de60123f955a6d0b962976e4cc57c455f436d46ce2a8e7c6d05299154",
+  "scope": "Instrumented actual float32 one-frame graph with retained profiler scopes; warmup and EOS excluded from component counts. Profiler overhead affects these timings. Paired uninstrumented full streams establish performance; diagnostic residuals include Python, validation, mixing, copies and instrumentation, not pure interpreter time."
+}
