@@ -62,6 +62,8 @@ def create_app(max_upload=8_000_000,store=None,*,processing_timeout=20,max_uploa
         try:yield
         finally:
             await jobs.shutdown()
+            from audio_pipeline.denoisers.supplier_worker import shutdown_worker
+            await asyncio.to_thread(shutdown_worker)
             store.items.clear()
     app=FastAPI(title='Quantum Telephone Speech Enhancement',version='0.2.0',lifespan=lifespan)
     app.state.store=store; app.state.jobs=jobs
@@ -106,7 +108,7 @@ def create_app(max_upload=8_000_000,store=None,*,processing_timeout=20,max_uploa
         return {'metadata':audio.metadata,'warnings':audio.warnings,'comparison':comparison_data(audio.samples)}
 
     @app.post('/api/audio/enhance')
-    async def enhance(request:Request,file:UploadFile=File(...),model:Literal['auto','rnnoise','rnnoise_legacy','deepfilter','passthrough','dsp']='auto',wet:float=.8):
+    async def enhance(request:Request,file:UploadFile=File(...),model:Literal['auto','rnnoise','rnnoise_legacy','deepfilter','deepfilter_ft_v1_experimental','deepfilter_ft_v1_streaming','passthrough','dsp']='auto',wet:float=.8):
         audio=await load(file); config=PipelineConfig(model=model,wet=wet,fail_safe=True)
         def job(control):
             result=process(config,audio.samples,control)
@@ -118,7 +120,7 @@ def create_app(max_upload=8_000_000,store=None,*,processing_timeout=20,max_uploa
         return {'id':key,'audio_url':f'/api/audio/result/{key}','metrics_url':f'/api/audio/metrics/{key}','metadata':result.metadata,'contract_version':'1.1'}
 
     @app.post('/api/audio/benchmark')
-    async def measure(request:Request,file:UploadFile=File(...),model:Literal['rnnoise','rnnoise_legacy','passthrough','dsp']='rnnoise'):
+    async def measure(request:Request,file:UploadFile=File(...),model:Literal['rnnoise','rnnoise_legacy','deepfilter_ft_v1_streaming','passthrough','dsp']='rnnoise'):
         audio=await load(file)
         if len(audio.samples)>40000: raise HTTPException(422,'Benchmark limited to five seconds')
         return await jobs.execute(lambda control:benchmark(audio.samples,model,1,control=control),request)

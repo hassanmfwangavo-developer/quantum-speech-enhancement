@@ -1,0 +1,14 @@
+# Tested isolated WindowsAMD64 Python3.11 CPU experiment; never install into main runtime.
+# Both direct URLs pin CPU-only builds and publisher hashes; no GPU PyTorch fallback.
+https://download-r2.pytorch.org/whl/cpu/torch-2.7.1%2Bcpu-cp311-cp311-win_amd64.whl#sha256=7b977eccbc85ae2bd19d6998de7b1f1f4bd3c04eaffd3015deb7934389783399
+https://download-r2.pytorch.org/whl/cpu/torchaudio-2.7.1%2Bcpu-cp311-cp311-win_amd64.whl#sha256=c6b82f209797d0b6e46c33a76facb39987141c453f85d9d0fa849363d47c2f42
+deepfilternet==0.5.6
+deepfilterlib==0.5.6
+faster-whisper==1.2.1
+ctranslate2==4.9.1
+numpy==1.26.4
+scipy==1.14.1
+soundfile==0.12.1
+pystoi==0.4.1
+packaging==23.2
+onnxruntime==1.32.0

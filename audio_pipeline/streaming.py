@@ -25,7 +25,7 @@ class StreamingSession:
             self.engine=self.factory(self.config)
         except ModelUnavailable as exc:
             # DeepFilterNet must never quietly pretend to be a streaming engine.
-            if not self.config.fail_safe or self.config.model=='deepfilter': raise
+            if not self.config.fail_safe or self.config.model in ('deepfilter','deepfilter_ft_v1_streaming'): raise
             self.engine=Passthrough(); self.fallback=True
             self.warnings.append(f"NEURAL UNAVAILABLE: explicit passthrough fallback: {exc}"[:500])
         self.pre=Preprocessor(self.config)
@@ -122,6 +122,10 @@ class StreamingSession:
             self.close(); return b''
         start=perf_counter()
         # Drain FIRs and model overlap/lookahead, padding only once at EOS.
+        begin_flush=getattr(self.engine,'begin_flush',None)
+        if begin_flush is not None:
+            upstream_tail=(len(self.up.taps)-1+self.up.down-1)//self.up.down
+            begin_flush(len(self.native)+upstream_tail)
         frame_phone=int(np.ceil(self.engine.frame_size*8000/self.engine.sample_rate))
         y=self._run(self.pre.process(np.zeros(self.alignment_samples+2*frame_phone,np.float32)))
         needed=self.received-self.emitted

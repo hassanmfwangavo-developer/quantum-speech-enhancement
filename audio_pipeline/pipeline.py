@@ -19,18 +19,27 @@ class EnhancementResult:
 
 class AudioPipeline:
     def __init__(self,config=None): self.config=config or PipelineConfig()
-    def create_session(self): return StreamingSession(self.config)
+    def create_session(self):
+        if self.config.model=='deepfilter_ft_v1_experimental':
+            raise ModelUnavailable('This supplier profile is file-only; use deepfilter_ft_v1_streaming in the isolated CPU runtime for incremental PCM')
+        return StreamingSession(self.config)
 
     def process_array(self,samples,sample_rate=8000,*,control=None):
         if control: control.check()
         start=perf_counter(); audio=validate_array(samples,sample_rate,self.config)
         x=resample(audio.samples,sample_rate,8000)
-        if self.config.model=='deepfilter':
-            from .denoisers.deepfilter import DeepFilterFile
-            model=DeepFilterFile(self.config.model_path)
+        if self.config.model in ('deepfilter','deepfilter_ft_v1_experimental'):
+            if self.config.model=='deepfilter':
+                from .denoisers.deepfilter import DeepFilterFile
+                model=DeepFilterFile(self.config.model_path)
+            else:
+                from .denoisers.supplier_file import SupplierFile
+                model=SupplierFile()
             dry=Preprocessor(self.config).process(x); fallback=False; warnings=[]
             begin=perf_counter()
-            try: wet=resample(model.process_audio(resample(dry,8000,48000),control=control),48000,8000)[:len(x)]
+            try:
+                if self.config.model=='deepfilter':wet=resample(model.process_audio(resample(dry,8000,48000),control=control),48000,8000)[:len(x)]
+                else:wet=model.process_audio(dry,control=control)
             except ModelUnavailable as exc:
                 if not self.config.fail_safe: raise
                 wet=dry; fallback=True; warnings.append(f"DeepFilterNet passthrough fallback: {exc}")
