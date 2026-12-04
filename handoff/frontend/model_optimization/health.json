@@ -1,0 +1,12 @@
+{
+  "status": "ok",
+  "service_status": "available",
+  "version": "0.2.0",
+  "contract_version": "1.1",
+  "neural_ready": true,
+  "default_model_ready": true,
+  "readiness_age_seconds": 0.20300000003771856,
+  "processing_busy": false,
+  "inference": "local CPU",
+  "storage": "bounded audio plus serialized metadata, max 8 results, TTL 600 seconds by default"
+}

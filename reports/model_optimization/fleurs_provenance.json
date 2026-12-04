@@ -1,0 +1,111 @@
+{
+  "dataset": "google/fleurs",
+  "revision": "70bb2e84b976b7e960aa89f1c648e09c59f894dd",
+  "license": "CC-BY-4.0",
+  "attribution": "Google FLEURS, Conneau etal.,2022; publisher HFdatasetcard",
+  "role": "development",
+  "approved_for_optimization": true,
+  "scope": "Eight short read-speech utterances; not representative telephone/business/mixed-language or official acceptance",
+  "selection": "First4perlanguage with published4..10s length and transcript, before recognition; no result-based filtering",
+  "split_definition": "First2perlanguage tune, next2heldout, frozen before enhancement/ASR. Speaker identity unavailable; no speaker-disjoint claim",
+  "official_quantum_audio": false,
+  "download_bytes": 3790544,
+  "records": [
+    {
+      "id": "1651",
+      "config": "sw_ke",
+      "language": "sw",
+      "split": "tune",
+      "path": "sw_ke_1651.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/sw_ke/validation/7/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "c5f3fac5565bbd5dede10e684b65619e0128272428c4428ef39a24c8f1b2d62f",
+      "bytes": 602938,
+      "num_samples_publisher": 150720
+    },
+    {
+      "id": "1615",
+      "config": "sw_ke",
+      "language": "sw",
+      "split": "tune",
+      "path": "sw_ke_1615.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/sw_ke/validation/9/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "41a92b2deb286d1cd29f4de11807582fc5e9fbdb3e2b0f3a69a1ab86d0d7bd66",
+      "bytes": 599098,
+      "num_samples_publisher": 149760
+    },
+    {
+      "id": "1528",
+      "config": "sw_ke",
+      "language": "sw",
+      "split": "heldout",
+      "path": "sw_ke_1528.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/sw_ke/validation/13/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "52f6df9197e3c752cbdccac664a9cda06752434827acd0313fa3cffb1ffab412",
+      "bytes": 537658,
+      "num_samples_publisher": 134400
+    },
+    {
+      "id": "1652",
+      "config": "sw_ke",
+      "language": "sw",
+      "split": "heldout",
+      "path": "sw_ke_1652.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/sw_ke/validation/16/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "e3f9eab1e4874100e448b260e5add9c67e4a1e02b9d9fcc3bbd0c3777168c160",
+      "bytes": 545338,
+      "num_samples_publisher": 136320
+    },
+    {
+      "id": "1548",
+      "config": "en_us",
+      "language": "en",
+      "split": "tune",
+      "path": "en_us_1548.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/en_us/validation/0/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "048169439c0328b758349af74aeb54a82a7a476e309709eb791dced06db25d48",
+      "bytes": 418618,
+      "num_samples_publisher": 104640
+    },
+    {
+      "id": "1510",
+      "config": "en_us",
+      "language": "en",
+      "split": "tune",
+      "path": "en_us_1510.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/en_us/validation/2/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "e5664ae10a6273fbe0009068e512f4c416cccbeff19d3d2d11e5fb8d72d03fb7",
+      "bytes": 506938,
+      "num_samples_publisher": 126720
+    },
+    {
+      "id": "1578",
+      "config": "en_us",
+      "language": "en",
+      "split": "heldout",
+      "path": "en_us_1578.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/en_us/validation/3/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "7172cc6e8a7b006a8175c57df13bb69db0c6249dc09d7b015c98722d5af9734c",
+      "bytes": 265018,
+      "num_samples_publisher": 66240
+    },
+    {
+      "id": "1652",
+      "config": "en_us",
+      "language": "en",
+      "split": "heldout",
+      "path": "en_us_1652.wav",
+      "source_url": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/en_us/validation/4/audio/audio.wav",
+      "source_split": "FLEURSvalidation",
+      "sha256": "a7bd6d6d116c534c0d18bfe6eacd83a5616e3024f64c68b878fd6334755e245a",
+      "bytes": 314938,
+      "num_samples_publisher": 78720
+    }
+  ]
+}

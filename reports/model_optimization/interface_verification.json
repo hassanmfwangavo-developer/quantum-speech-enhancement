@@ -1,0 +1,38 @@
+{
+  "actual_http": [
+    {
+      "case": "health",
+      "status": 200
+    },
+    {
+      "case": "models",
+      "status": 200
+    },
+    {
+      "case": "enhance",
+      "status": 200
+    },
+    {
+      "case": "metrics",
+      "status": 200
+    },
+    {
+      "case": "file_profile_not_stream_benchmark",
+      "status": 422
+    }
+  ],
+  "cli_exit_code": 0,
+  "output_matches_cli_bytes": true,
+  "output_samples": 21525,
+  "output_format": "8kHz mono PCM16",
+  "default_unchanged": "rnnoise",
+  "genuine_supplier_streaming": false,
+  "model_weights_changed": false,
+  "actual_offline_worker_inference": true,
+  "offline_scope": "Python connect/urlopen denied inside actual worker interpreter; not an OS firewall claim",
+  "output_sha256": "ee60bdc701a674204bb123a86a1e5601c4d422f8086f0a79b63dc910d5b5845b",
+  "contract_version": "1.1",
+  "profile": "deepfilter_ft_v1_experimental",
+  "pipeline_settings": "SupplierLA2atten10 plus existing pipelinehighpass40Hz/wet0.8/gain0; differs from pure supplier benchmark",
+  "frontend_scope": "Existing RNNoise choices remain; opt-in file profile requires frontend union/nullable latency and explicit file-only label"
+}

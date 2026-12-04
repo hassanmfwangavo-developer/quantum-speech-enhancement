@@ -1,3 +1,15 @@
+# Current implementation report — December 4, 2026
+
+Current working branch: `feature/model-streaming-optimization`, preserving all 23 starting commits and prior experiments. Added genuine current-ft_v1 CPU streaming with 10 ms callers, bounded persistent STFT/GRU/convolution/normalization/deep-filter state, existing stateful resampling, exact-duration flush, isolated sessions and a future-checkpoint bundle interface. Original ft_v1 hashes and existing RNNoise profiles are preserved; no remote Git operation or competing GPU training/ONNX export ran.
+
+**145 tests passed.** Actual CLI/HTTP, offline inference, byte-identical output, worker reuse/recovery and current-model/native batch equivalence passed. Full stream throughput improved 1.177× → 2.603×. Dedicated controlled/paced maxima were 47.360/52.945 ms; a separate benchmark outlier of 62.772 ms is retained. The current model keeps supplier-reported 40 ms algorithmic latency. Under-30-ms and 5× streaming requirements are **not met**.
+
+Completed authorized public-digit and eight-clip FLEURS diagnostics. Best observed tiny heldout WER reduction was modern RNNoise at 10%, below 20%; representative/code-switching/business and new streaming-path WER remain pending. Five final QI clips were not accessed. `sim_v1/dev` local access, Wilson's ASR/baseline/latency clarification, supplier Run B/ONNX and exact rights declarations remain blockers.
+
+Current authoritative detail: [optimization](reports/MODEL_OPTIMIZATION_REPORT.md), [comparison](reports/MODEL_COMPARISON_REPORT.md), [latency](reports/LATENCY_VERIFICATION_REPORT.md), [WER](reports/WER_EVALUATION_REPORT.md), [acceptance](reports/MODEL_ACCEPTANCE_REPORT.md), [integration](docs/STATEFUL_STREAMING_GUIDE.md), [December 8 presentation](DEVELOPER_PRESENTATION_GUIDE.md). Historical phase statements below apply to their dated runs and are superseded by this update.
+
+<!-- CURRENT_STATEFUL_UPDATE_END -->
+
 # Final implementation report — Quantum speech enhancement
 
 Current latency rescue (2026-11-28): the explicit legacy profile with 10 ms callers achieved the observed under 30 ms target; modern RNNoise remains the default. All 120 tests passed. See the [current report](reports/LATENCY_RESCUE_REPORT.md) for quality, licensing and validation limits. Earlier phase measurements below are historical.

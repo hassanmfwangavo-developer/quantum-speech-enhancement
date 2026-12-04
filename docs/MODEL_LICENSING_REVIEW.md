@@ -1,3 +1,9 @@
+## Current update — December 4, 2026
+
+Genuine unchanged-ft_v1 CPU streaming is now implemented as `deepfilter_ft_v1_streaming` in the isolated runtime. All 145 tests passed. Full stream throughput is 2.603×; dedicated controlled/paced maxima are 47.360/52.945 ms, with a separate 62.772 ms benchmark outlier. Under 30 ms and 5× full-stream targets remain unmet. RNNoise remains the default. Eight bounded FLEURS clips and local CPU ASR were obtained with approval; preliminary diagnostics do not establish representative acceptance. No final QI clip was accessed. Model/ASR binaries and downloaded recordings are excluded from Git/delivery. See the [current integration guide](STATEFUL_STREAMING_GUIDE.md) and its linked dated reports. Earlier phase claims below are historical, including older no-supplier/no-ASR statements and latency successes.
+
+<!-- CURRENT_STATEFUL_UPDATE_END -->
+
 # Model and audio licensing review
 
 Review scope: authoritative upstream materials inspected during Phase 2, plus hashes of actually used assets. No uncertain neural asset is included in Git, the source ZIP or the Git bundle. Extraction into ignored local storage is not a grant of commercial or redistribution rights.

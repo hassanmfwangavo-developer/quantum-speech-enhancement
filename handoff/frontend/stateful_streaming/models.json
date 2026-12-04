@@ -1,0 +1,196 @@
+{
+  "models": [
+    {
+      "name": "rnnoise",
+      "version": "0.4.6",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "algorithmic_delay_ms": 20.0,
+      "algorithmic_delay_status": "source-derived; impulse/correlation verification required per binary",
+      "streaming": true,
+      "asset_verified": true,
+      "provisioning": "standalone native asset",
+      "model_weight_license": "Unclear; adoption/redistribution blocked pending clarification",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "deepfilter",
+      "version": "0.5.6",
+      "model": "embedded DeepFilterNet3",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "streaming": false,
+      "algorithmic_delay_ms": 30.0,
+      "algorithmic_delay_status": "derived from binary -D removing 1440 samples; runtime reports lookahead 2; no live stream verified",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "rnnoise_legacy",
+      "version": "xiph-2938bcf-zig0.15.2",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "algorithmic_delay_ms": 10.0,
+      "algorithmic_delay_status": "10ms source overlap; actual native correlation479samples with filter phase, conservatively480 retained; full telephone causal benchmark required",
+      "streaming": true,
+      "asset_verified": true,
+      "native_sha256": "428e9302016afa74748eb8e5cc8aefdc3a79e3be827d6b6fc6d7f5f1e0ae3ba8",
+      "native_bytes": 118272,
+      "source_commit": "2938bcf94a2fe3f850df542f5de3996905059c97",
+      "build_toolchain": "Approved portable Zig0.15.2 standalone Clang/LLD; two byte-identical builds",
+      "development_only": true,
+      "commercial_approval": false,
+      "model_weight_license": "Historical embedded weights: explicit commercial provenance/rights review pending; no redistribution approval",
+      "selection": "Explicit low-delay development comparison; auto and modern RNNoise unchanged",
+      "native_abi": "Historical create/destroy/get_size/process_frame; fixed480sample frames, no modern frame-size getter",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "deepfilter_ft_v1_experimental",
+      "version": "ft_v1-inference-atten10-la2",
+      "neural": true,
+      "streaming": false,
+      "sample_rate": 8000,
+      "frame_size": null,
+      "checkpoint_sha256": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32",
+      "supplier_revision": "979f505426141ac60fca9138f305f91a63159237",
+      "weights_changed": false,
+      "attenuation_db": 10,
+      "algorithmic_delay_ms": 40,
+      "algorithmic_delay_status": "Supplier estimate only, not actual capture-to-output measurement",
+      "causal_latency_ms": null,
+      "development_only": true,
+      "accepted": false,
+      "commercial_approval": false,
+      "selection": "Explicit experimental file profile; original supplier weights and modern default unchanged",
+      "file_runtime_mode": "Bounded persistent isolated worker caches weights; per-file processing resets; not genuine streaming",
+      "warning": "No genuine supplier streaming or representative WER acceptance; offline alignment is not live latency",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "deepfilter_ft_v1_streaming",
+      "version": "incremental-pytorch-v1",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "algorithmic_delay_ms": 30.0,
+      "algorithmic_delay_status": "STFT overlap plus retained model lookahead; actual native alignment and causal output must be measured",
+      "streaming": true,
+      "source": {
+        "model_dir": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\models\\experiments\\ft_v1_la2",
+        "sr": 48000,
+        "fft": 960,
+        "hop": 480,
+        "lookahead_frames": 2,
+        "algorithmic_latency_ms": 40.0,
+        "params": 2135484,
+        "name": "deepfilter_ft_v1_experiment",
+        "neural": true,
+        "supplier_revision": "979f505426141ac60fca9138f305f91a63159237",
+        "config_sha256": "ed7b8465a7629e05b3342c74b320eab6240d565d9167f9b157781b82a2a849af",
+        "checkpoint_sha256": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32",
+        "parameters": 2135484,
+        "weights_changed": false,
+        "safe_loading": "torch.load(weights_only=True), CPU, no unrestricted retry",
+        "streaming": false,
+        "causal_latency_ms": null,
+        "accepted": false,
+        "latency_scope": "Supplier algorithmic formula only; file alignment is not live causal latency",
+        "attenuation": "dB>0:original_spectrum*10^(-dB/20)+enhanced_spectrum*(1-10^(-dB/20));0/None:unrestricted;raw:explicit bypass"
+      },
+      "lookahead_frames": 2,
+      "df_lookahead_frames": 2,
+      "analysis_window_ms": 20.0,
+      "attenuation_db": 10,
+      "supplier_algorithmic_estimate_ms": 40.0,
+      "backend": "torchscript",
+      "cpu_optimization": "Float32 vectorized grouped convolution/linear and pure one-frame TorchScript graph; no quantization",
+      "graph_state_contract": "Explicit bounded temporal tensor inputs/outputs; shared graph contains immutable weights only",
+      "state": {
+        "frames": 4,
+        "target_frames": 2,
+        "spectral_history_frames": 5,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": [
+            1,
+            1,
+            2,
+            32
+          ],
+          "enc.df_conv0": [
+            1,
+            2,
+            2,
+            96
+          ],
+          "enc.emb_gru": [
+            1,
+            1,
+            256
+          ],
+          "erb_dec.emb_gru": [
+            2,
+            1,
+            256
+          ],
+          "df_dec.df_convp": [
+            1,
+            64,
+            4,
+            96
+          ],
+          "df_dec.df_gru": [
+            2,
+            1,
+            256
+          ]
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      },
+      "development_only": true,
+      "accepted": false,
+      "commercial_approval": false,
+      "flush_policy": "Finite upstream tail, partial frame, two STFT zero hops, then normalized-zero lookahead features",
+      "available": true,
+      "ready": true,
+      "verification": "actual local initialization and inference probe"
+    },
+    {
+      "name": "passthrough",
+      "neural": false,
+      "available": true,
+      "ready": true
+    },
+    {
+      "name": "dsp",
+      "neural": false,
+      "available": true,
+      "ready": true
+    },
+    {
+      "name": "onnx",
+      "available": false,
+      "ready": false,
+      "reason": "Requires supplier manifest and compatible local model"
+    }
+  ],
+  "default": "rnnoise",
+  "contract_version": "1.1",
+  "selection_status": "Modern RNNoise baseline retained; explicit rnnoise_legacy low-delay development option. Speech/WER and exact weight rights review remain pending."
+}

@@ -1,0 +1,13 @@
+# Development dataset options — December 4, 2026
+
+Reuse approved local material first. Supplier `sim_v1/dev` is the designated next optimization source, but no local path is known and connected Drive metadata searches returned no accessible match. No supplier dataset was downloaded. Supply a local manifest/path or accessible folder link before a bounded access/download plan; never guess a path.
+
+The completed eight-clip Google FLEURS diagnostic uses real transcripts and CC BY 4.0 attribution; audio stays outside Git. It has no natural code switching and does not establish representative acceptance. Its role is preliminary diagnostic, not a replacement for `sim_v1/dev`.
+
+Supplier `training/data/download.py`, `build_manifest.py`, simulation YAML and notebook preparation were inspected without running their dataset download cells. Their bulk corpus preparation is unsuitable for an unapproved small download. Transcript drafts or recording prompts must not become ground truth without listening review.
+
+Common Voice publisher cards list [Swahili scripted speech 27.0](https://mozilladatacollective.com/datasets/cmu5sgles002zo1071nphgtby) at approximately 20.89 GB and [English 27.0](https://mozilladatacollective.com/datasets/cmu5jplf300nwmh07iqvk9leo) at 88.43 GB. Both are too large for this task. Prefer a genuinely authorized existing local copy or a publisher-supported small subset with validated `sentence` references; freeze clips/speakers/splits before model selection. The cards state CC0 plus additional access conditions; do not rehost/re-share dataset copies or infer unrestricted redistribution from the license label. No Common Voice archive was downloaded.
+
+The [Swahili Spontaneous 5.0 listing](https://mozilladatacollective.com/datasets/cmu5m0d8l00remh07n4t18drh) (approximately 6.36 MB, one speaker, ten clips) has zero transcribed clips and is unsuitable for WER. The [Southern American English 26.0 listing](https://mozilladatacollective.com/datasets/cmryvrc6i014vo90786kriix5) (approximately 32.34 MB, 1,175 validated clips) has transcripts but narrow accent coverage and is beyond current dataset approval. Neither was downloaded. Request a specific bounded approval before any additional dataset download.
+
+Use the existing `data/recording_kit` prompts, consent guide, transcript CSV and manifest templates for natural Swahili–English code switching and actual soft speech. Store consent/private identities separately, use anonymous speaker IDs, transcribe what was actually spoken, and freeze speaker-disjoint development/validation where feasible. Keep the five official QI final clips in their separate locked evaluation role, never as recording-kit development material.

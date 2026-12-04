@@ -1,0 +1,98 @@
+{
+  "source": "DeepFilterNet0.5.6df/deepfilternet3.py",
+  "forward_contracts": [
+    {
+      "class": "Add",
+      "arguments": [
+        "self",
+        "a",
+        "b"
+      ],
+      "source_line": 91,
+      "explicit_state_argument": false
+    },
+    {
+      "class": "Concat",
+      "arguments": [
+        "self",
+        "a",
+        "b"
+      ],
+      "source_line": 96,
+      "explicit_state_argument": false
+    },
+    {
+      "class": "Encoder",
+      "arguments": [
+        "self",
+        "feat_erb",
+        "feat_spec"
+      ],
+      "source_line": 166,
+      "explicit_state_argument": false
+    },
+    {
+      "class": "ErbDecoder",
+      "arguments": [
+        "self",
+        "emb",
+        "e3",
+        "e2",
+        "e1",
+        "e0"
+      ],
+      "source_line": 245,
+      "explicit_state_argument": false
+    },
+    {
+      "class": "DfOutputReshapeMF",
+      "arguments": [
+        "self",
+        "coefs"
+      ],
+      "source_line": 268,
+      "explicit_state_argument": false
+    },
+    {
+      "class": "DfDecoder",
+      "arguments": [
+        "self",
+        "emb",
+        "c0"
+      ],
+      "source_line": 323,
+      "explicit_state_argument": false
+    },
+    {
+      "class": "DfNet",
+      "arguments": [
+        "self",
+        "spec",
+        "feat_erb",
+        "feat_spec"
+      ],
+      "source_line": 389,
+      "explicit_state_argument": false
+    }
+  ],
+  "top_level_external_state_interface": false,
+  "supplier_export_files_present": false,
+  "supplier_declared_export_timing": "Handover says5-6Dec; coordinate future artifact, no duplicate incompatible export",
+  "required_live_state": [
+    "8to48and48to8FIRphase/history",
+    "STFTanalysis960window/480hop",
+    "synthesisoverlap",
+    "encoderGRUhidden",
+    "ERBdecoderGRUhidden",
+    "DFdecoderGRUhidden",
+    "convolutiontemporalcaches",
+    "5tapdeepfilterhistory",
+    "ERB/specnormalizationstate",
+    "lookaheadqueues",
+    "per-sessionreset/flush"
+  ],
+  "finding": "Existing forward consumes complete spectrogram sequences; no verified explicit recurrent/cache streaming contract. Per-chunk file calls/reset or accumulated replay are prohibited as fake streaming.",
+  "onnx_export_status": "Not performed: pending supplier stateful export; no numerical-equivalence or quantization claim",
+  "genuine_supplier_streaming_verified": false,
+  "measured_supplier_causal_latency_ms": null
+}

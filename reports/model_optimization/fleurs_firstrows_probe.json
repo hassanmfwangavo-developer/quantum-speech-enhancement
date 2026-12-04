@@ -1,0 +1,58 @@
+{
+  "sw_ke": {
+    "rows": [
+      {
+        "id": 1653,
+        "transcript_present": true,
+        "audio": [
+          {
+            "src": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/sw_ke/validation/0/audio/audio.wav",
+            "type": "audio/wav"
+          }
+        ],
+        "audio_head_status": 200,
+        "audio_bytes": "1367098"
+      },
+      {
+        "id": 1581,
+        "transcript_present": true,
+        "audio": [
+          {
+            "src": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/sw_ke/validation/1/audio/audio.wav",
+            "type": "audio/wav"
+          }
+        ],
+        "audio_head_status": 200,
+        "audio_bytes": "675898"
+      }
+    ]
+  },
+  "en_us": {
+    "rows": [
+      {
+        "id": 1548,
+        "transcript_present": true,
+        "audio": [
+          {
+            "src": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/en_us/validation/0/audio/audio.wav",
+            "type": "audio/wav"
+          }
+        ],
+        "audio_head_status": 200,
+        "audio_bytes": "418618"
+      },
+      {
+        "id": 1620,
+        "transcript_present": true,
+        "audio": [
+          {
+            "src": "https://datasets-server.huggingface.co/assets/google/fleurs/--/70bb2e84b976b7e960aa89f1c648e09c59f894dd/--/en_us/validation/1/audio/audio.wav",
+            "type": "audio/wav"
+          }
+        ],
+        "audio_head_status": 200,
+        "audio_bytes": "1048378"
+      }
+    ]
+  }
+}

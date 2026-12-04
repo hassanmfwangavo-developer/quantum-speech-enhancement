@@ -1,0 +1,41 @@
+{
+  "date": "2026-12-04",
+  "implementation_commit": "cba1cb6debf66132508bcd143b63aab0d350c5f9",
+  "branch": "feature/model-streaming-optimization",
+  "preserved_starting_head": "7957dad8705b4a6a55128110cd294bca9d1e1a02",
+  "all_23_starting_commits_preserved": true,
+  "original_audio_branch_unchanged": true,
+  "supplier_tracking_ref_unchanged": true,
+  "original_tests_and_assertions_unchanged": true,
+  "original_RNNoise_resampler_and_ONNX_acceptance_sources_unchanged": true,
+  "original_assets": {
+    "models/ft_v1/config.ini": "415eb925d44990d938fb739f514aa3662c1ec0ea836cff044fa1291b82cb4290",
+    "models/ft_v1/checkpoints/model_126.ckpt.best": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32"
+  },
+  "test_counts": {
+    "name": "pytest",
+    "errors": "0",
+    "failures": "0",
+    "skipped": "0",
+    "tests": "145",
+    "time": "43.194",
+    "timestamp": "2026-12-04T11:38:53.587051+03:00",
+    "hostname": "DESKTOP-RA8FDFF"
+  },
+  "main_pip_check": "passed",
+  "isolated_pip_check": "passed",
+  "python_source_parse_count": 92,
+  "official_QI_clips_accessed": false,
+  "sim_v1_dev_downloaded": false,
+  "drive_metadata_searches": [
+    "sim_v1",
+    "sim (folder)"
+  ],
+  "drive_search_result_count": 0,
+  "GPU_training_performed": false,
+  "ONNX_export_performed": false,
+  "remote_git_operations_performed": false,
+  "remote_messages_sent": false,
+  "accepted": false,
+  "source_validation": "Actual 145-test CPU suite plus native oracle, CLI/HTTP, offline, cached-worker recovery, 30-second bounded-state stream and 10 ms PCM demo. File metadata warning wording and documentation were updated after the suite."
+}

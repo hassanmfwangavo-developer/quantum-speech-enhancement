@@ -1,3 +1,7 @@
+## Current boundary — December 4, 2026
+
+The five Quantum final clips remain locked and were not accessed. Use supplier sim_v1/dev for future optimization once its local path is available. The approved eight-clip public FLEURS diagnostic is preliminary; recordings and transcripts remain outside Git. See [current evaluation](../reports/WER_EVALUATION_REPORT.md) and [acceptance](../reports/MODEL_ACCEPTANCE_REPORT.md). Earlier collection-size statements below are historical.
+
 # Data governance
 
 The only bundled authentic speech is three English spoken-digit recordings by Jackson from Free Spoken Digit Dataset v1.0.10. License: CC BY-SA 4.0. Source URLs, sizes and SHA256 are recorded in `samples/manifest.json`; the upstream README is preserved. These upstream training-split examples are used here only as development checks, never for training. No claim of representative telephone conversations or Swahili evaluation is made.

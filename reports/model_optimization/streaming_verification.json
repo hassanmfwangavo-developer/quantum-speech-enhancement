@@ -1,0 +1,1187 @@
+{
+  "date": "2026-12-04",
+  "profile": "deepfilter_ft_v1_streaming",
+  "checkpoint_changed": false,
+  "caller_chunk_ms": 10,
+  "runtime": {
+    "python": "3.11.9",
+    "torch": "2.7.1+cpu",
+    "cuda": null,
+    "threads": 1,
+    "affinity": [
+      0
+    ],
+    "affinity_verified": true
+  },
+  "controlled_benchmark": {
+    "model": "deepfilter_ft_v1_streaming",
+    "model_metadata": {
+      "name": "deepfilter_ft_v1_streaming",
+      "version": "incremental-pytorch-v1",
+      "neural": true,
+      "sample_rate": 48000,
+      "frame_size": 480,
+      "algorithmic_delay_ms": 30.0,
+      "algorithmic_delay_status": "STFT overlap plus retained model lookahead; actual native alignment and causal output must be measured",
+      "streaming": true,
+      "source": {
+        "model_dir": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\models\\experiments\\ft_v1_la2",
+        "sr": 48000,
+        "fft": 960,
+        "hop": 480,
+        "lookahead_frames": 2,
+        "algorithmic_latency_ms": 40.0,
+        "params": 2135484,
+        "name": "deepfilter_ft_v1_experiment",
+        "neural": true,
+        "supplier_revision": "979f505426141ac60fca9138f305f91a63159237",
+        "config_sha256": "ed7b8465a7629e05b3342c74b320eab6240d565d9167f9b157781b82a2a849af",
+        "checkpoint_sha256": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32",
+        "parameters": 2135484,
+        "weights_changed": false,
+        "safe_loading": "torch.load(weights_only=True), CPU, no unrestricted retry",
+        "streaming": false,
+        "causal_latency_ms": null,
+        "accepted": false,
+        "latency_scope": "Supplier algorithmic formula only; file alignment is not live causal latency",
+        "attenuation": "dB>0:original_spectrum*10^(-dB/20)+enhanced_spectrum*(1-10^(-dB/20));0/None:unrestricted;raw:explicit bypass"
+      },
+      "lookahead_frames": 2,
+      "df_lookahead_frames": 2,
+      "analysis_window_ms": 20.0,
+      "attenuation_db": 10,
+      "supplier_algorithmic_estimate_ms": 40.0,
+      "backend": "torchscript",
+      "cpu_optimization": "Float32 vectorized grouped convolution/linear and pure one-frame TorchScript graph; no quantization",
+      "graph_state_contract": "Explicit bounded temporal tensor inputs/outputs; shared graph contains immutable weights only",
+      "state": {
+        "frames": 274,
+        "target_frames": 272,
+        "spectral_history_frames": 0,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": null,
+          "enc.df_conv0": null,
+          "enc.emb_gru": null,
+          "erb_dec.emb_gru": null,
+          "df_dec.df_convp": null,
+          "df_dec.df_gru": null
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      },
+      "development_only": true,
+      "accepted": false,
+      "commercial_approval": false,
+      "flush_policy": "Finite upstream tail, partial frame, two STFT zero hops, then normalized-zero lookahead features"
+    },
+    "audio_duration_seconds": 2.690625,
+    "repeats": 3,
+    "environment": {
+      "platform": "Windows-10-10.0.26200-SP0",
+      "python": "3.11.9",
+      "processor": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+      "logical_cpus": 12,
+      "affinity_verified": true,
+      "core": 0,
+      "thread_env": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "RAYON_NUM_THREADS": "1"
+      }
+    },
+    "file_processing_seconds_mean": 1.1806109666552704,
+    "real_time_factor": 0.438786886561773,
+    "throughput_x": 2.279010678363148,
+    "stream_call": {
+      "mean_ms": 3.763274569351824,
+      "min_ms": 0.14600000577047467,
+      "max_ms": 7.356199959758669,
+      "median_ms": 3.5592499771155417,
+      "p95_ms": 5.367770011071116,
+      "p99_ms": 5.837448036763817
+    },
+    "sustained_stream_throughput_x": 2.602679505205225,
+    "sustained_stream_rtf": 0.3842194161824579,
+    "inference_frame_ms_mean": 3.411028467539648,
+    "resampling_seconds_mean": 0.03828426660038531,
+    "latency_components": {
+      "frame_accumulation_max_ms": 10.0,
+      "model_delay_ms": 30.0,
+      "resampler_group_delay_ms": 2.5,
+      "fixed_signal_delay_ms": 32.5,
+      "worst_case_added_ms_excluding_compute": 42.5,
+      "legacy_bound_assumption": "Fixed signal delay + one frame interval, assuming frame-aligned input chunks; caller batching and scheduling excluded",
+      "arbitrary_chunk_bound_ms_excluding_compute": 52.5,
+      "hard_worst_case_guaranteed": false,
+      "status": "Derived signal/frame components; actual caller batching and output availability require timestamped measurement",
+      "caller_chunk_duration_ms_max": 10.0
+    },
+    "added_latency_bound_with_p95_compute_ms": 47.867770011071116,
+    "latency_target": "Not achieved",
+    "latency_criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+    "causal_latency": {
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 126.3263,
+      "clock": "controlled arrivals + measured serialized service time",
+      "latency_from_sample_capture": {
+        "min_ms": 35.289600000000064,
+        "mean_ms": 41.92503819379115,
+        "p50_ms": 41.66374999999999,
+        "p95_ms": 47.22465500000003,
+        "p99_ms": 56.39292900000002,
+        "max_ms": 62.771999999999935
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 32.789600000000064,
+        "mean_ms": 36.98401044214487,
+        "p50_ms": 34.425099999999986,
+        "p95_ms": 45.234700000000004,
+        "p99_ms": 50.396999999999935,
+        "max_ms": 60.396999999999935
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 25.911099999999806,
+        "mean_ms": 36.755824553151456,
+        "p50_ms": 34.37480000000005,
+        "p95_ms": 45.031499999999994,
+        "p99_ms": 49.641399999999976,
+        "max_ms": 60.396999999999935
+      },
+      "latency_including_eos": {
+        "min_ms": 22.227899999999863,
+        "mean_ms": 41.88567737514518,
+        "p50_ms": 41.652000000000044,
+        "p95_ms": 47.36288,
+        "p99_ms": 56.34952000000005,
+        "max_ms": 62.771999999999935
+      },
+      "processing": {
+        "min_ms": 0.2692,
+        "mean_ms": 4.216220370370371,
+        "p50_ms": 3.79845,
+        "p95_ms": 5.9975599999999964,
+        "p99_ms": 12.38631600000001,
+        "max_ms": 19.2779
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0,
+        "mean_ms": 0.23479555555555554,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 8.055049000000002,
+        "max_ms": 10.397
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "harness_between_calls": {
+        "min_ms": 0.0029,
+        "mean_ms": 0.017252592592592594,
+        "p50_ms": 0.0144,
+        "p95_ms": 0.024919999999999994,
+        "p99_ms": 0.035041,
+        "max_ms": 0.3805
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 43.3237,
+        "processing_ms": 3.3237,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40000000,
+        "return_relative_ns": 43323700,
+        "processing_duration_ns": 3323700,
+        "scheduler_lateness_ms": 0.0,
+        "sleep_requested_ms": 0.0,
+        "sleep_deadline_overshoot_ms": 0.0,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0163,
+        "adapter_service_ms": 2.98400002066046,
+        "resampling_ms": 0.12450001668184996,
+        "other_processing_ms": 0.21519996265769015,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    },
+    "estimate_status": "Fixed signal delay + maximum frame accumulation + measured P95 call compute; empirical estimate, not a hard worst-case bound",
+    "throughput_target": "Not achieved",
+    "sampled_rss_peak_bytes": 352686080,
+    "rss_note": "max sampled process RSS, not OS high-water mark; includes imports",
+    "cpu_process_percent": 97.95804295936291,
+    "method": "Warmup excluded; one-core affinity verified when supported; 10ms PCM calls. File initialization, sustained streaming and native frame inference reported separately. Controlled sample/chunk arrival timestamps plus measured serialized service time establish causal output availability; empirical maximum is not a hard guarantee. No device/network/load scheduling validation."
+  },
+  "causal_repeats": [
+    {
+      "repeat": 1,
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 115.1973,
+      "clock": "controlled arrivals + measured serialized service time",
+      "latency_from_sample_capture": {
+        "min_ms": 35.18809999999985,
+        "mean_ms": 40.500709877704615,
+        "p50_ms": 40.497049999999994,
+        "p95_ms": 44.99892000000004,
+        "p99_ms": 45.49053800000003,
+        "max_ms": 47.35979999999995
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 32.68809999999985,
+        "mean_ms": 35.55968212605833,
+        "p50_ms": 33.1105,
+        "p95_ms": 43.26479999999992,
+        "p99_ms": 43.49520000000007,
+        "max_ms": 44.98479999999995
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 32.68809999999985,
+        "mean_ms": 35.55968212605833,
+        "p50_ms": 33.1105,
+        "p95_ms": 43.26479999999992,
+        "p99_ms": 43.49520000000007,
+        "max_ms": 44.98479999999995
+      },
+      "latency_including_eos": {
+        "min_ms": 16.727100000000064,
+        "mean_ms": 40.41116253193961,
+        "p50_ms": 40.47019999999998,
+        "p95_ms": 45.01347999999998,
+        "p99_ms": 45.53037599999999,
+        "max_ms": 49.727100000000064
+      },
+      "processing": {
+        "min_ms": 0.1412,
+        "mean_ms": 3.038602222222222,
+        "p50_ms": 2.989,
+        "p95_ms": 3.4628599999999996,
+        "p99_ms": 3.9844790000000008,
+        "max_ms": 4.9848
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0,
+        "mean_ms": 0.008376666666666666,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 2.2617
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "harness_between_calls": {
+        "min_ms": 0.003,
+        "mean_ms": 0.01206925925925926,
+        "p50_ms": 0.0115,
+        "p95_ms": 0.015054999999999999,
+        "p99_ms": 0.02051800000000002,
+        "max_ms": 0.0545
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 43.1827,
+        "processing_ms": 3.1827,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40000000,
+        "return_relative_ns": 43182700,
+        "processing_duration_ns": 3182700,
+        "scheduler_lateness_ms": 0.0,
+        "sleep_requested_ms": 0.0,
+        "sleep_deadline_overshoot_ms": 0.0,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0122,
+        "adapter_service_ms": 2.883700013626367,
+        "resampling_ms": 0.11180003639310598,
+        "other_processing_ms": 0.18719994998052725,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    },
+    {
+      "repeat": 2,
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 112.3438,
+      "clock": "controlled arrivals + measured serialized service time",
+      "latency_from_sample_capture": {
+        "min_ms": 35.156600000000026,
+        "mean_ms": 40.38133038570084,
+        "p50_ms": 40.37850000000003,
+        "p95_ms": 44.88063499999999,
+        "p99_ms": 45.329523,
+        "max_ms": 46.927899999999994
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 32.656600000000026,
+        "mean_ms": 35.44030263405456,
+        "p50_ms": 32.9704999999999,
+        "p95_ms": 43.087800000000016,
+        "p99_ms": 43.389900000000125,
+        "max_ms": 44.552899999999994
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 32.656600000000026,
+        "mean_ms": 35.44030263405456,
+        "p50_ms": 32.9704999999999,
+        "p95_ms": 43.087800000000016,
+        "p99_ms": 43.389900000000125,
+        "max_ms": 44.552899999999994
+      },
+      "latency_including_eos": {
+        "min_ms": 16.447599999999966,
+        "mean_ms": 40.28981175377467,
+        "p50_ms": 40.35310000000001,
+        "p95_ms": 44.89366000000005,
+        "p99_ms": 45.361076000000054,
+        "max_ms": 49.447599999999966
+      },
+      "processing": {
+        "min_ms": 0.1472,
+        "mean_ms": 2.919820740740741,
+        "p50_ms": 2.8938,
+        "p95_ms": 3.34361,
+        "p99_ms": 3.6095550000000003,
+        "max_ms": 4.5529
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0,
+        "mean_ms": 0.008534444444444445,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 2.3043
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "harness_between_calls": {
+        "min_ms": 0.0023,
+        "mean_ms": 0.011288888888888888,
+        "p50_ms": 0.01095,
+        "p95_ms": 0.013809999999999996,
+        "p99_ms": 0.021196000000000003,
+        "max_ms": 0.0273
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 42.9767,
+        "processing_ms": 2.9767,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40000000,
+        "return_relative_ns": 42976700,
+        "processing_duration_ns": 2976700,
+        "scheduler_lateness_ms": 0.0,
+        "sleep_requested_ms": 0.0,
+        "sleep_deadline_overshoot_ms": 0.0,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0112,
+        "adapter_service_ms": 2.7089000213891268,
+        "resampling_ms": 0.09940000018104911,
+        "other_processing_ms": 0.16839997842982424,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    },
+    {
+      "repeat": 3,
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 112.2015,
+      "clock": "controlled arrivals + measured serialized service time",
+      "latency_from_sample_capture": {
+        "min_ms": 35.138600000000224,
+        "mean_ms": 40.41019529633113,
+        "p50_ms": 40.40930000000003,
+        "p95_ms": 44.91190499999995,
+        "p99_ms": 45.38564100000006,
+        "max_ms": 47.02800000000002
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 32.638600000000224,
+        "mean_ms": 35.46916754468485,
+        "p50_ms": 33.00199999999995,
+        "p95_ms": 43.090400000000045,
+        "p99_ms": 43.51369999999997,
+        "max_ms": 44.65300000000002
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 32.638600000000224,
+        "mean_ms": 35.46916754468485,
+        "p50_ms": 33.00199999999995,
+        "p95_ms": 43.090400000000045,
+        "p99_ms": 43.51369999999997,
+        "max_ms": 44.65300000000002
+      },
+      "latency_including_eos": {
+        "min_ms": 16.28879999999981,
+        "mean_ms": 40.316366271777,
+        "p50_ms": 40.3744999999999,
+        "p95_ms": 44.92137999999996,
+        "p99_ms": 45.41971599999986,
+        "max_ms": 49.28879999999981
+      },
+      "processing": {
+        "min_ms": 0.1823,
+        "mean_ms": 2.9483596296296297,
+        "p50_ms": 2.9139999999999997,
+        "p95_ms": 3.462224999999999,
+        "p99_ms": 4.145571,
+        "max_ms": 4.653
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0,
+        "mean_ms": 0.00854185185185185,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 2.3063
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.0,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 0.0
+      },
+      "harness_between_calls": {
+        "min_ms": 0.0032,
+        "mean_ms": 0.011675925925925926,
+        "p50_ms": 0.0111,
+        "p95_ms": 0.015809999999999998,
+        "p99_ms": 0.020068000000000006,
+        "max_ms": 0.0321
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 42.9437,
+        "processing_ms": 2.9437,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40000000,
+        "return_relative_ns": 42943700,
+        "processing_duration_ns": 2943700,
+        "scheduler_lateness_ms": 0.0,
+        "sleep_requested_ms": 0.0,
+        "sleep_deadline_overshoot_ms": 0.0,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0107,
+        "adapter_service_ms": 2.6898999931290746,
+        "resampling_ms": 0.09780004620552063,
+        "other_processing_ms": 0.155999960665405,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    },
+    {
+      "repeat": 1,
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 116.9175,
+      "clock": "real wall clock with scheduled arrivals",
+      "latency_from_sample_capture": {
+        "min_ms": 35.971900000000005,
+        "mean_ms": 41.63137836312324,
+        "p50_ms": 41.63220000000001,
+        "p95_ms": 46.13600999999996,
+        "p99_ms": 46.737156,
+        "max_ms": 49.009000000000015
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 33.471900000000005,
+        "mean_ms": 36.69035061147695,
+        "p50_ms": 34.32479999999998,
+        "p95_ms": 44.412900000000036,
+        "p99_ms": 44.835199999999986,
+        "max_ms": 46.634000000000015
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 32.85339999999999,
+        "mean_ms": 36.29750112888053,
+        "p50_ms": 33.92250000000013,
+        "p95_ms": 44.05970000000002,
+        "p99_ms": 44.547399999999925,
+        "max_ms": 46.391999999999825
+      },
+      "latency_including_eos": {
+        "min_ms": 27.36720000000014,
+        "mean_ms": 41.65890415795587,
+        "p50_ms": 41.63819999999998,
+        "p95_ms": 46.18738000000003,
+        "p99_ms": 46.95425599999995,
+        "max_ms": 60.36720000000014
+      },
+      "processing": {
+        "min_ms": 0.2164,
+        "mean_ms": 3.7684970370370374,
+        "p50_ms": 3.7169999999999996,
+        "p95_ms": 4.28031,
+        "p99_ms": 5.288813,
+        "max_ms": 6.2814
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0736,
+        "mean_ms": 0.40736444444444436,
+        "p50_ms": 0.38,
+        "p95_ms": 0.772705,
+        "p99_ms": 0.9376470000000001,
+        "max_ms": 4.6671
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.3868822222222222,
+        "p50_ms": 0.37685,
+        "p95_ms": 0.767455,
+        "p99_ms": 0.914047,
+        "max_ms": 0.9729
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.017194074074074077,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 4.6424
+      },
+      "harness_between_calls": {
+        "min_ms": 0.0031,
+        "mean_ms": 0.014129259259259258,
+        "p50_ms": 0.0135,
+        "p95_ms": 0.021934999999999972,
+        "p99_ms": 0.027131,
+        "max_ms": 0.039
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 44.5713,
+        "processing_ms": 3.9182,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40653100,
+        "return_relative_ns": 44571300,
+        "processing_duration_ns": 3918200,
+        "scheduler_lateness_ms": 0.6531,
+        "sleep_requested_ms": 5.4931,
+        "sleep_deadline_overshoot_ms": 0.6481,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0124,
+        "adapter_service_ms": 3.430899989325553,
+        "resampling_ms": 0.16680004773661494,
+        "other_processing_ms": 0.320499962937832,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    },
+    {
+      "repeat": 2,
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 226.0175,
+      "clock": "real wall clock with scheduled arrivals",
+      "latency_from_sample_capture": {
+        "min_ms": 35.8797,
+        "mean_ms": 41.78265606773284,
+        "p50_ms": 41.77584999999995,
+        "p95_ms": 46.30503499999984,
+        "p99_ms": 47.27824900000001,
+        "max_ms": 52.94540000000006
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 33.3797,
+        "mean_ms": 36.841628316086556,
+        "p50_ms": 34.37300000000005,
+        "p95_ms": 44.65509999999995,
+        "p99_ms": 45.36169999999993,
+        "max_ms": 50.57040000000006
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 29.54430000000002,
+        "mean_ms": 36.37945634995297,
+        "p50_ms": 34.0231,
+        "p95_ms": 44.29340000000002,
+        "p99_ms": 45.01499999999987,
+        "max_ms": 50.14249999999993
+      },
+      "latency_including_eos": {
+        "min_ms": 17.922900000000027,
+        "mean_ms": 41.69204815331011,
+        "p50_ms": 41.74860000000001,
+        "p95_ms": 46.31786000000015,
+        "p99_ms": 47.367552,
+        "max_ms": 52.94540000000006
+      },
+      "processing": {
+        "min_ms": 0.1561,
+        "mean_ms": 3.847595185185185,
+        "p50_ms": 3.76805,
+        "p95_ms": 4.832739999999999,
+        "p99_ms": 5.2075640000000005,
+        "max_ms": 5.8122
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0604,
+        "mean_ms": 0.47053333333333336,
+        "p50_ms": 0.40975,
+        "p95_ms": 0.86781,
+        "p99_ms": 2.8213030000000017,
+        "max_ms": 5.7392
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.45280777777777775,
+        "p50_ms": 0.40245,
+        "p95_ms": 0.8476099999999994,
+        "p99_ms": 1.7643590000000027,
+        "max_ms": 5.7321
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.014385925925925925,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 3.3138
+      },
+      "harness_between_calls": {
+        "min_ms": 0.003,
+        "mean_ms": 0.014508148148148148,
+        "p50_ms": 0.01395,
+        "p95_ms": 0.019555,
+        "p99_ms": 0.026862,
+        "max_ms": 0.0335
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 43.9371,
+        "processing_ms": 3.4366,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40500500,
+        "return_relative_ns": 43937100,
+        "processing_duration_ns": 3436600,
+        "scheduler_lateness_ms": 0.5005,
+        "sleep_requested_ms": 5.597,
+        "sleep_deadline_overshoot_ms": 0.4986,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0123,
+        "adapter_service_ms": 3.084900032263249,
+        "resampling_ms": 0.1246000174432993,
+        "other_processing_ms": 0.22709995029345142,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    },
+    {
+      "repeat": 3,
+      "chunk_ms": 10,
+      "input_samples": 21525,
+      "output_samples": 21525,
+      "session_initialization_ms": 113.6947,
+      "clock": "real wall clock with scheduled arrivals",
+      "latency_from_sample_capture": {
+        "min_ms": 35.96370000000002,
+        "mean_ms": 41.49963913452493,
+        "p50_ms": 41.5,
+        "p95_ms": 46.00352000000003,
+        "p99_ms": 46.512128000000004,
+        "max_ms": 47.2811999999999
+      },
+      "latency_from_source_chunk_ready": {
+        "min_ms": 33.46370000000002,
+        "mean_ms": 36.55861138287864,
+        "p50_ms": 34.14690000000019,
+        "p95_ms": 44.27590000000009,
+        "p99_ms": 44.59230000000002,
+        "max_ms": 44.9061999999999
+      },
+      "latency_from_actual_source_chunk_arrival": {
+        "min_ms": 32.52390000000014,
+        "mean_ms": 36.04987036688616,
+        "p50_ms": 33.66730000000007,
+        "p95_ms": 43.82520000000022,
+        "p99_ms": 44.27710000000002,
+        "max_ms": 44.47980000000007
+      },
+      "latency_including_eos": {
+        "min_ms": 17.072400000000016,
+        "mean_ms": 41.40204478513356,
+        "p50_ms": 41.469799999999964,
+        "p95_ms": 46.01122000000006,
+        "p99_ms": 46.534572000000026,
+        "max_ms": 50.072400000000016
+      },
+      "processing": {
+        "min_ms": 0.1625,
+        "mean_ms": 3.5242933333333335,
+        "p50_ms": 3.5159000000000002,
+        "p95_ms": 3.9666099999999997,
+        "p99_ms": 4.11188,
+        "max_ms": 4.2266
+      },
+      "scheduler_lateness": {
+        "min_ms": 0.0714,
+        "mean_ms": 0.5179651851851851,
+        "p50_ms": 0.5062500000000001,
+        "p95_ms": 0.8510099999999999,
+        "p99_ms": 1.038524,
+        "max_ms": 3.2484
+      },
+      "sleep_deadline_overshoot": {
+        "min_ms": 0.0,
+        "mean_ms": 0.5036518518518518,
+        "p50_ms": 0.5036,
+        "p95_ms": 0.8449149999999999,
+        "p99_ms": 1.001477,
+        "max_ms": 1.1034
+      },
+      "previous_return_backlog": {
+        "min_ms": 0.0,
+        "mean_ms": 0.011928518518518519,
+        "p50_ms": 0.0,
+        "p95_ms": 0.0,
+        "p99_ms": 0.0,
+        "max_ms": 3.2207
+      },
+      "harness_between_calls": {
+        "min_ms": 0.0024,
+        "mean_ms": 0.012675185185185185,
+        "p50_ms": 0.0124,
+        "p95_ms": 0.014909999999999996,
+        "p99_ms": 0.020029000000000016,
+        "max_ms": 0.0272
+      },
+      "gc_pauses": [],
+      "first_live_output_event": {
+        "input_ready_ms": 40.0,
+        "output_available_ms": 44.0433,
+        "processing_ms": 3.4042,
+        "source_output_start_sample": 0,
+        "output_samples": 60,
+        "flush": false,
+        "intended_arrival_relative_ns": 40000000,
+        "actual_arrival_relative_ns": 40639100,
+        "return_relative_ns": 44043300,
+        "processing_duration_ns": 3404200,
+        "scheduler_lateness_ms": 0.6391,
+        "sleep_requested_ms": 5.1631,
+        "sleep_deadline_overshoot_ms": 0.637,
+        "previous_return_backlog_ms": 0.0,
+        "harness_between_calls_ms": 0.0131,
+        "adapter_service_ms": 3.0594999552704394,
+        "resampling_ms": 0.12190005509182811,
+        "other_processing_ms": 0.2227999896377324,
+        "buffered_native_samples_after": 0
+      },
+      "measurement_version": "2: perf_counter_ns, absolute deadlines, raw events before post-run statistics",
+      "alignment": {
+        "residual_lag_samples": 0,
+        "normalized_peak": 0.9517540783893659,
+        "verified": true,
+        "method": "Whole-clip correlation after existing fixed-delay alignment; no extra shift applied"
+      },
+      "latency_target": "Not achieved",
+      "criterion": "Maximum observed live output availability minus source sample capture completion <30 ms",
+      "verification_scope": "This finite fixture/run only; no hard worst-case, device, network or production scheduling guarantee",
+      "timestamps": "Sample i capture completes at (i+1)/8000 s; chunk readiness at its last sample; output becomes available at process() return. EOS reported separately."
+    }
+  ],
+  "bounded_30_second_stream": {
+    "input_samples": 240000,
+    "output_samples": 240000,
+    "processing_seconds_excluding_load": 10.71805259998655,
+    "throughput_x_excluding_flush_and_load": 2.799015933177791,
+    "sampled_rss": [
+      {
+        "frames": 100,
+        "rss_bytes": 351088640
+      },
+      {
+        "frames": 1000,
+        "rss_bytes": 351129600
+      },
+      {
+        "frames": 3000,
+        "rss_bytes": 351129600
+      }
+    ],
+    "state_snapshots": [
+      {
+        "frames": 100,
+        "target_frames": 98,
+        "spectral_history_frames": 5,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": [
+            1,
+            1,
+            2,
+            32
+          ],
+          "enc.df_conv0": [
+            1,
+            2,
+            2,
+            96
+          ],
+          "enc.emb_gru": [
+            1,
+            1,
+            256
+          ],
+          "erb_dec.emb_gru": [
+            2,
+            1,
+            256
+          ],
+          "df_dec.df_convp": [
+            1,
+            64,
+            4,
+            96
+          ],
+          "df_dec.df_gru": [
+            2,
+            1,
+            256
+          ]
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      },
+      {
+        "frames": 1000,
+        "target_frames": 998,
+        "spectral_history_frames": 5,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": [
+            1,
+            1,
+            2,
+            32
+          ],
+          "enc.df_conv0": [
+            1,
+            2,
+            2,
+            96
+          ],
+          "enc.emb_gru": [
+            1,
+            1,
+            256
+          ],
+          "erb_dec.emb_gru": [
+            2,
+            1,
+            256
+          ],
+          "df_dec.df_convp": [
+            1,
+            64,
+            4,
+            96
+          ],
+          "df_dec.df_gru": [
+            2,
+            1,
+            256
+          ]
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      },
+      {
+        "frames": 3000,
+        "target_frames": 2998,
+        "spectral_history_frames": 5,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": [
+            1,
+            1,
+            2,
+            32
+          ],
+          "enc.df_conv0": [
+            1,
+            2,
+            2,
+            96
+          ],
+          "enc.emb_gru": [
+            1,
+            1,
+            256
+          ],
+          "erb_dec.emb_gru": [
+            2,
+            1,
+            256
+          ],
+          "df_dec.df_convp": [
+            1,
+            64,
+            4,
+            96
+          ],
+          "df_dec.df_gru": [
+            2,
+            1,
+            256
+          ]
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      }
+    ],
+    "flush_output_samples": 260,
+    "metadata": {
+      "model": {
+        "name": "deepfilter_ft_v1_streaming",
+        "version": "incremental-pytorch-v1",
+        "neural": true,
+        "sample_rate": 48000,
+        "frame_size": 480,
+        "algorithmic_delay_ms": 30.0,
+        "algorithmic_delay_status": "STFT overlap plus retained model lookahead; actual native alignment and causal output must be measured",
+        "streaming": true,
+        "source": {
+          "model_dir": "C:\\Users\\Public\\classtasks\\quantum-speech-enhancement\\models\\experiments\\ft_v1_la2",
+          "sr": 48000,
+          "fft": 960,
+          "hop": 480,
+          "lookahead_frames": 2,
+          "algorithmic_latency_ms": 40.0,
+          "params": 2135484,
+          "name": "deepfilter_ft_v1_experiment",
+          "neural": true,
+          "supplier_revision": "979f505426141ac60fca9138f305f91a63159237",
+          "config_sha256": "ed7b8465a7629e05b3342c74b320eab6240d565d9167f9b157781b82a2a849af",
+          "checkpoint_sha256": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32",
+          "parameters": 2135484,
+          "weights_changed": false,
+          "safe_loading": "torch.load(weights_only=True), CPU, no unrestricted retry",
+          "streaming": false,
+          "causal_latency_ms": null,
+          "accepted": false,
+          "latency_scope": "Supplier algorithmic formula only; file alignment is not live causal latency",
+          "attenuation": "dB>0:original_spectrum*10^(-dB/20)+enhanced_spectrum*(1-10^(-dB/20));0/None:unrestricted;raw:explicit bypass"
+        },
+        "lookahead_frames": 2,
+        "df_lookahead_frames": 2,
+        "analysis_window_ms": 20.0,
+        "attenuation_db": 10,
+        "supplier_algorithmic_estimate_ms": 40.0,
+        "backend": "torchscript",
+        "cpu_optimization": "Float32 vectorized grouped convolution/linear and pure one-frame TorchScript graph; no quantization",
+        "graph_state_contract": "Explicit bounded temporal tensor inputs/outputs; shared graph contains immutable weights only",
+        "state": {
+          "frames": 3005,
+          "target_frames": 3003,
+          "spectral_history_frames": 0,
+          "spectral_history_limit": 5,
+          "recurrent_and_conv_states": {
+            "enc.erb_conv0": null,
+            "enc.df_conv0": null,
+            "enc.emb_gru": null,
+            "erb_dec.emb_gru": null,
+            "df_dec.df_convp": null,
+            "df_dec.df_gru": null
+          },
+          "feature_normalization": {
+            "erb": 32,
+            "spec": 96
+          },
+          "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+          "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+        },
+        "development_only": true,
+        "accepted": false,
+        "commercial_approval": false,
+        "flush_policy": "Finite upstream tail, partial frame, two STFT zero hops, then normalized-zero lookahead features"
+      },
+      "input_samples": 240000,
+      "output_samples": 240000,
+      "fallback": false,
+      "warnings": [],
+      "frames": 3005,
+      "stream_lifetime_limit_seconds": null,
+      "timing_history_samples": 1024,
+      "warning_history_samples": 0,
+      "output_kind": "processed",
+      "processing_seconds": 10.721762698609382,
+      "inference_seconds": 9.705733701761346,
+      "resampling_seconds": 0.39973900077166036,
+      "inference_ms_per_frame": 3.229861464812428,
+      "inference_timing_status": "Measured denoiser process_frame adapter call, including its conversions; excludes passthrough fallback and postprocessing",
+      "other_processing_seconds": 0.6162899960763752,
+      "latency": {
+        "frame_accumulation_max_ms": 10.0,
+        "model_delay_ms": 30.0,
+        "resampler_group_delay_ms": 2.5,
+        "fixed_signal_delay_ms": 32.5,
+        "worst_case_added_ms_excluding_compute": 42.5,
+        "legacy_bound_assumption": "Fixed signal delay + one frame interval, assuming frame-aligned input chunks; caller batching and scheduling excluded",
+        "arbitrary_chunk_bound_ms_excluding_compute": 52.5,
+        "hard_worst_case_guaranteed": false,
+        "status": "Derived signal/frame components; actual caller batching and output availability require timestamped measurement",
+        "caller_chunk_duration_ms_max": 10.0
+      },
+      "buffered_native_samples": 0,
+      "alignment_removed_samples": 260
+    }
+  },
+  "scope": "Finite CPU evidence, no device/network jitter guarantee; synthetic endurance is not speech preservation or multilingual acceptance"
+}

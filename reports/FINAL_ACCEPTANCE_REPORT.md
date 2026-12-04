@@ -1,3 +1,9 @@
+## Current update — December 4, 2026
+
+Genuine unchanged-ft_v1 CPU streaming is now implemented as `deepfilter_ft_v1_streaming` in the isolated runtime. All 145 tests passed. Full stream throughput is 2.603×; dedicated controlled/paced maxima are 47.360/52.945 ms, with a separate 62.772 ms benchmark outlier. Under 30 ms and 5× full-stream targets remain unmet. RNNoise remains the default. Eight bounded FLEURS clips and local CPU ASR were obtained with approval; preliminary diagnostics do not establish representative acceptance. No final QI clip was accessed. Model/ASR binaries and downloaded recordings are excluded from Git/delivery. See the [current integration guide](../docs/STATEFUL_STREAMING_GUIDE.md) and its linked dated reports. Earlier phase claims below are historical, including older no-supplier/no-ASR statements and latency successes.
+
+<!-- CURRENT_STATEFUL_UPDATE_END -->
+
 # Final requirements traceability and acceptance
 
 This assesses Gloria’s originalFR 01–FR12 responsibilities and Phase 2/3 remediation/handoff requirements. No completion percentage is inferred from file counts. Independent functionality can be implemented while its external or measured acceptance gate remains unmet. Evidence paths below are project-relative; paths starting `final/` refer to `reports/final/`. Test totals:106 passed,0 failed/errors/skipped. Optional actual ASR/ONNX, representative speech and Linux execution are unavailable tasks, not silently skipped tests.

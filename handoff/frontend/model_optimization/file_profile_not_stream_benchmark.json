@@ -1,0 +1,16 @@
+{
+  "detail": [
+    {
+      "type": "literal_error",
+      "loc": [
+        "query",
+        "model"
+      ],
+      "msg": "Input should be 'rnnoise', 'rnnoise_legacy', 'passthrough' or 'dsp'",
+      "input": "deepfilter_ft_v1_experimental",
+      "ctx": {
+        "expected": "'rnnoise', 'rnnoise_legacy', 'passthrough' or 'dsp'"
+      }
+    }
+  ]
+}

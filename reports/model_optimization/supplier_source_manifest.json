@@ -1,0 +1,137 @@
+{
+  "source_revision": "979f505426141ac60fca9138f305f91a63159237",
+  "attribution": "Claverfred, supplier model-training branch",
+  "files": [
+    {
+      "path": "docs/HANDOVER_Gloria.md",
+      "sha256": "59d179ca642ed6d76dce7b64babbeae6875d5728ab80d6ab4f8bdf78c364b8f9",
+      "bytes": 2352
+    },
+    {
+      "path": "docs/PLAN_Claverfred_Model_Training.md",
+      "sha256": "748b140823622335c7023787cdb27732ab1af5ea50c75270a875f1890c165420",
+      "bytes": 19505
+    },
+    {
+      "path": "training/README.md",
+      "sha256": "777befe94fd6179b801a1e1b45ddfcd33c376dbe3ba328419b25d7426366344e",
+      "bytes": 8707
+    },
+    {
+      "path": "training/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "training/data/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "training/data/build_manifest.py",
+      "sha256": "71bb5106a0642aaa22c3898d96947133e190c4e33cb97a973d8067ee8e0370fa",
+      "bytes": 6905
+    },
+    {
+      "path": "training/data/download.py",
+      "sha256": "4fc534bdc7e198c10f8160ebbdfd1302141a5eac4ff1df5ee50ac4cc9594aeb7",
+      "bytes": 20015
+    },
+    {
+      "path": "training/data/report.py",
+      "sha256": "7a3522743a5e51b3aa2bf87d66a5b9a9a40fee060100b3f1a56d54b1e9351722",
+      "bytes": 8697
+    },
+    {
+      "path": "training/eval/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "training/eval/asr.py",
+      "sha256": "9bca5969d043d50be6248cc1069f81b2000ff62619c9b765d68b089f781c2a60",
+      "bytes": 2349
+    },
+    {
+      "path": "training/eval/draft_transcripts.py",
+      "sha256": "90ba35b076d836297a1d3452b57092622cdd27d96c7b85dc38a18dfbcbfd4d6c",
+      "bytes": 7469
+    },
+    {
+      "path": "training/eval/evaluate.py",
+      "sha256": "9ffdc21be881dac03b22192bb9a6494d495a58e6072e046efe41c6354e8607da",
+      "bytes": 16079
+    },
+    {
+      "path": "training/eval/metrics.py",
+      "sha256": "a44cb2c265637c4a292df84494501ddac39ac155e12399d58150ad4f9ab384b6",
+      "bytes": 3991
+    },
+    {
+      "path": "training/eval/systems.py",
+      "sha256": "53ce30e572c503f290a99062a354e367eb4d04e144c51a88c1973a356c2f55c9",
+      "bytes": 3690
+    },
+    {
+      "path": "training/finetune/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "training/finetune/colab_finetune.ipynb",
+      "sha256": "be32d8fb101265d6dd9a8ce1fc83c203955e7e70dd37c843177f0a3ab1cb6236",
+      "bytes": 19642
+    },
+    {
+      "path": "training/finetune/df_compat.py",
+      "sha256": "aa308ee6d7b2946592674d480730ae4f1d33b96287aeb697a6730673889f24aa",
+      "bytes": 1250
+    },
+    {
+      "path": "training/finetune/dfwrap.py",
+      "sha256": "7a8b401ca5da57944e7a3f80d5c5b240d5d2221b53501a672ce330921574ee29",
+      "bytes": 6387
+    },
+    {
+      "path": "training/finetune/make_colab_notebook.py",
+      "sha256": "6c6451cde98ee74cc498017dc8e702b356f1a03b06efab6a41424b6eec9a8252",
+      "bytes": 16574
+    },
+    {
+      "path": "training/finetune/spike_one_step.py",
+      "sha256": "c1cdabe77207338adde4ffecc62cef4a6316b9f376379ebc959816053853ca0b",
+      "bytes": 5342
+    },
+    {
+      "path": "training/finetune/train.py",
+      "sha256": "3fcdfcc1943cf5ba47ac5da7c690ab4a5888388687dcc7ce46628adf444a009d",
+      "bytes": 15532
+    },
+    {
+      "path": "training/requirements-train.txt",
+      "sha256": "9255f8924805e587432b577b3d42ff2088d1f0ed30c6ffab0383263a99bed541",
+      "bytes": 431
+    },
+    {
+      "path": "training/simulate/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "training/simulate/configs/sim_v1.yaml",
+      "sha256": "9e2e51171dd48fd0061cfccac730937ba23f59f6ffa803c1dbcf2d77be7d7b95",
+      "bytes": 1633
+    },
+    {
+      "path": "training/simulate/mix.py",
+      "sha256": "c47ed11a159e16c3394990bb36c1a314b81844f29b9f33263458fa5f710fa0c3",
+      "bytes": 10356
+    },
+    {
+      "path": "training/simulate/telephony.py",
+      "sha256": "e806ca3729ad55ea66cebe63732a03df8312c4b5e133ac605ff9d9d259cfd1fb",
+      "bytes": 9472
+    }
+  ],
+  "method": "Selective local Git object extraction; no merge/fetch/push"
+}

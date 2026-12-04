@@ -1,3 +1,9 @@
+## Current update — December 4, 2026
+
+Genuine unchanged-ft_v1 CPU streaming is now implemented as `deepfilter_ft_v1_streaming` in the isolated runtime. All 145 tests passed. Full stream throughput is 2.603×; dedicated controlled/paced maxima are 47.360/52.945 ms, with a separate 62.772 ms benchmark outlier. Under 30 ms and 5× full-stream targets remain unmet. RNNoise remains the default. Eight bounded FLEURS clips and local CPU ASR were obtained with approval; preliminary diagnostics do not establish representative acceptance. No final QI clip was accessed. Model/ASR binaries and downloaded recordings are excluded from Git/delivery. See the [current integration guide](../../docs/STATEFUL_STREAMING_GUIDE.md) and its linked dated reports. Earlier phase claims below are historical, including older no-supplier/no-ASR statements and latency successes.
+
+<!-- CURRENT_STATEFUL_UPDATE_END -->
+
 # Frontend integration for Hassani
 
 The backend has been verified over actual localhost HTTP with real RNNoise and DeepFilterNet inference. See [verified/http-verification.json](verified/http-verification.json). Files in `verified/` are captured responses using public English digit development audio. IDs are historical examples and expire; request new ones when integrating. [mocks.json](mocks.json) is deliberately separate and does not establish actual failure timing.

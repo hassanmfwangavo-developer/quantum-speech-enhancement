@@ -1,3 +1,7 @@
+## December 4 update
+
+Keep the five QI final clips separate and locked; never use them in this recording kit. Approved public FLEURS diagnostics now exist, but natural mixed speech, real soft speech and representative WER acceptance are still pending. The templates below remain a consented development collection guide, not authentic recordings or transcripts.
+
 # Consented local development recording kit
 
 No recordings or authentic transcripts are included in this kit. The prompt sheet contains invented practice text, never observations of an actual speaker. It is not a speech evaluation dataset until people consent, record and human reviewers transcribe what they actually said. Do not copy a prompt into the reference transcript without listening to the resulting recording.

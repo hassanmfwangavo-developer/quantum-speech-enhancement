@@ -1,0 +1,48 @@
+{
+  "id": "a41e033d-9bc7-4bdc-adf9-26dbcc94c50f",
+  "audio_url": "/api/audio/result/a41e033d-9bc7-4bdc-adf9-26dbcc94c50f",
+  "metrics_url": "/api/audio/metrics/a41e033d-9bc7-4bdc-adf9-26dbcc94c50f",
+  "metadata": {
+    "model": {
+      "name": "deepfilter_ft_v1_experimental",
+      "version": "ft_v1-inference-atten10-la2",
+      "neural": true,
+      "streaming": false,
+      "sample_rate": 8000,
+      "frame_size": null,
+      "checkpoint_sha256": "a03e501454f8cbf8b2c10a987a0b94ede2be217e2f9ccf52d20d121583cade32",
+      "supplier_revision": "979f505426141ac60fca9138f305f91a63159237",
+      "weights_changed": false,
+      "attenuation_db": 10,
+      "algorithmic_delay_ms": 40,
+      "algorithmic_delay_status": "Supplier estimate only, not actual capture-to-output measurement",
+      "causal_latency_ms": null,
+      "development_only": true,
+      "accepted": false,
+      "commercial_approval": false,
+      "selection": "Explicit experimental file profile; original supplier weights and modern default unchanged",
+      "warning": "No genuine supplier streaming or representative WER acceptance; offline alignment is not live latency"
+    },
+    "fallback": false,
+    "warnings": [],
+    "inference_seconds": 6.818649899971206,
+    "latency": {
+      "status": "file subprocess time includes launch, model load, resampling and I/O; streaming unavailable",
+      "worst_case_added_ms_excluding_compute": null
+    },
+    "status": "ok",
+    "input_sample_rate": 8000,
+    "output_sample_rate": 8000,
+    "input_samples": 21525,
+    "output_samples": 21525,
+    "duration_seconds": 2.690625,
+    "processing_seconds": 6.824237299966626,
+    "real_time_factor": 2.5363019001037403,
+    "throughput_x": 0.39427482980598555,
+    "output_channels": 1,
+    "output_bit_depth": 16,
+    "output_path": null,
+    "timing_status": "measured wall clock; initialization included"
+  },
+  "contract_version": "1.1"
+}

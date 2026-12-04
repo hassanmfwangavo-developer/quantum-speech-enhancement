@@ -1,3 +1,9 @@
+# Current presentation — December 8, 2026
+
+Use the updated [developer presentation guide](../DEVELOPER_PRESENTATION_GUIDE.md) for the final presentation. It covers current ft_v1 stateful inference, 145 tests, measured performance failures, preliminary FLEURS diagnostics and pending owner decisions. The earlier presentation text below is preserved as historical material.
+
+<!-- CURRENT_STATEFUL_UPDATE_END -->
+
 # Gloria's technical presentation guide
 
 ## Thirty-second introduction

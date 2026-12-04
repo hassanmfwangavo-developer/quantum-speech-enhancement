@@ -1,0 +1,25 @@
+{
+  "seed": 5,
+  "frames": 300,
+  "affinity": [
+    0
+  ],
+  "torch_threads": 1,
+  "comparisons": [
+    {
+      "backend": "eager",
+      "init_seconds": 0.6873285000328906,
+      "service_seconds": 2.8133047000155784,
+      "native_throughput_x": 1.0663615640294448
+    },
+    {
+      "backend": "torchscript",
+      "init_seconds": 1.480994199984707,
+      "service_seconds": 1.174071500019636,
+      "native_throughput_x": 2.555210649393862
+    }
+  ],
+  "max_waveform_error": 5.587935447692871e-09,
+  "speech_selection": false,
+  "notes": "Same float32 checkpoint; bounded grouped convolution/linear vectorization and explicit-state graph; no quantization, export or training"
+}

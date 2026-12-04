@@ -1,0 +1,121 @@
+{
+  "oracle": "Unmodified supplier weights and official DeepFilterNet 0.5.6 batched forward/enhance",
+  "seed": 412,
+  "cpu_affinity": [
+    0
+  ],
+  "results": [
+    {
+      "lookahead": 2,
+      "spectral_max_absolute_error": 6.507814426237601e-11,
+      "erb_feature_max_absolute_error": 2.086162567138672e-07,
+      "unit_feature_max_absolute_error": 1.666000493116826e-08,
+      "native_waveform_max_absolute_error": 7.450580596923828e-09,
+      "native_waveform_samples": 23040,
+      "state": {
+        "frames": 52,
+        "target_frames": 50,
+        "spectral_history_frames": 5,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": [
+            1,
+            1,
+            2,
+            32
+          ],
+          "enc.df_conv0": [
+            1,
+            2,
+            2,
+            96
+          ],
+          "enc.emb_gru": [
+            1,
+            1,
+            256
+          ],
+          "erb_dec.emb_gru": [
+            2,
+            1,
+            256
+          ],
+          "df_dec.df_convp": [
+            1,
+            64,
+            4,
+            96
+          ],
+          "df_dec.df_gru": [
+            2,
+            1,
+            256
+          ]
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      },
+      "passed": true
+    },
+    {
+      "lookahead": 0,
+      "spectral_max_absolute_error": 8.732600059735418e-11,
+      "erb_feature_max_absolute_error": 2.086162567138672e-07,
+      "unit_feature_max_absolute_error": 1.666000493116826e-08,
+      "native_waveform_max_absolute_error": 5.587935447692871e-09,
+      "native_waveform_samples": 23040,
+      "state": {
+        "frames": 50,
+        "target_frames": 50,
+        "spectral_history_frames": 5,
+        "spectral_history_limit": 5,
+        "recurrent_and_conv_states": {
+          "enc.erb_conv0": [
+            1,
+            1,
+            2,
+            32
+          ],
+          "enc.df_conv0": [
+            1,
+            2,
+            2,
+            96
+          ],
+          "enc.emb_gru": [
+            1,
+            1,
+            256
+          ],
+          "erb_dec.emb_gru": [
+            2,
+            1,
+            256
+          ],
+          "df_dec.df_convp": [
+            1,
+            64,
+            4,
+            96
+          ],
+          "df_dec.df_gru": [
+            2,
+            1,
+            256
+          ]
+        },
+        "feature_normalization": {
+          "erb": 32,
+          "spec": 96
+        },
+        "stft": "libDFanalysis(reset=False), synthesis(reset=False)",
+        "history_policy": "Fixed-size convolution, GRU, spectral and normalization state; never accumulated audio replay"
+      },
+      "passed": true
+    }
+  ]
+}

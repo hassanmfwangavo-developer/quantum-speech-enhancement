@@ -1,0 +1,865 @@
+{
+  "current_ft_v1_streaming": {
+    "accepted": false,
+    "status": "rejected",
+    "gates": {
+      "relative_wer_reduction_pct": {
+        "value": null,
+        "target": ">=20% on the same held-out development population",
+        "status": "pending"
+      },
+      "clean_wer_delta_pp": {
+        "value": null,
+        "target": "<=1pp",
+        "status": "pending"
+      },
+      "detail_gain_pp": {
+        "value": null,
+        "target": ">=15pp",
+        "status": "pending"
+      },
+      "causal_max_ms": {
+        "value": 62.771999999999935,
+        "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+        "status": "fail"
+      },
+      "single_core_throughput_x": {
+        "value": 2.602679505205225,
+        "target": ">=5x verified one-core",
+        "status": "fail"
+      },
+      "actual_neural_inference_verified": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "annotated_business_details_verified": {
+        "value": null,
+        "target": "verified true",
+        "status": "pending"
+      },
+      "genuine_streaming": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "one_core_verified": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "offline_verified": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "cpu_only_verified": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "telephone_format_verified": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "exact_duration_verified": {
+        "value": true,
+        "target": "verified true",
+        "status": "pass"
+      },
+      "speech_review_passed": {
+        "value": null,
+        "target": "verified true",
+        "status": "pending"
+      },
+      "model_rights_cleared": {
+        "value": null,
+        "target": "verified true",
+        "status": "pending"
+      },
+      "representative_heldout_verified": {
+        "value": false,
+        "target": "verified true",
+        "status": "fail"
+      },
+      "languages": {
+        "value": null,
+        "target": "Swahili, English and mixed speech evaluated",
+        "status": "pending"
+      }
+    },
+    "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+    "scope": "Development evidence only; official Quantum acceptance remains separate"
+  },
+  "diagnostic_file_profiles": {
+    "rnnoise": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": 10.000000000000012,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 0.0,
+          "target": "<=1pp",
+          "status": "pass"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 8.654427414188005,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "rnnoise_legacy": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": 5.0000000000000115,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 0.0,
+          "target": "<=1pp",
+          "status": "pass"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 29.665509392079723,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "deepfilter": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": 0.0,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 2.564102564102569,
+          "target": "<=1pp",
+          "status": "fail"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 5.604758876067649,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "ft_v1_la2_atten10": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": 0.0,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 0.0,
+          "target": "<=1pp",
+          "status": "pass"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 16.26721919276398,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "ft_v1_la2_atten12": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": 0.0,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 2.564102564102569,
+          "target": "<=1pp",
+          "status": "fail"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 13.61903532252502,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "ft_v1_la1_atten10": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": -5.000000000000002,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 2.564102564102569,
+          "target": "<=1pp",
+          "status": "fail"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 15.916378118496638,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "ft_v1_la0_atten10": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": -14.999999999999984,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 0.0,
+          "target": "<=1pp",
+          "status": "pass"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 15.354161645635168,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    },
+    "adaptive_quiet_only": {
+      "accepted": false,
+      "status": "rejected",
+      "gates": {
+        "relative_wer_reduction_pct": {
+          "value": 0.0,
+          "target": ">=20% on the same held-out development population",
+          "status": "fail"
+        },
+        "clean_wer_delta_pp": {
+          "value": 5.128205128205131,
+          "target": "<=1pp",
+          "status": "fail"
+        },
+        "detail_gain_pp": {
+          "value": null,
+          "target": ">=15pp",
+          "status": "pending"
+        },
+        "causal_max_ms": {
+          "value": null,
+          "target": "strictly<30ms capture-to-output, actual paced and controlled maxima",
+          "status": "pending"
+        },
+        "single_core_throughput_x": {
+          "value": 14.051454609501802,
+          "target": ">=5x verified one-core",
+          "status": "pass"
+        },
+        "actual_neural_inference_verified": {
+          "value": true,
+          "target": "verified true",
+          "status": "pass"
+        },
+        "annotated_business_details_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "genuine_streaming": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "one_core_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "offline_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "cpu_only_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "telephone_format_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "exact_duration_verified": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "speech_review_passed": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "model_rights_cleared": {
+          "value": null,
+          "target": "verified true",
+          "status": "pending"
+        },
+        "representative_heldout_verified": {
+          "value": false,
+          "target": "verified true",
+          "status": "fail"
+        },
+        "languages": {
+          "value": [
+            "sw",
+            "en"
+          ],
+          "target": "Swahili, English and mixed speech evaluated",
+          "status": "fail"
+        }
+      },
+      "wer_definition": "Uncapped ordinary corpus WER: total substitutions+deletions+insertions / total reference words",
+      "scope": "Development evidence only; official Quantum acceptance remains separate"
+    }
+  }
+}

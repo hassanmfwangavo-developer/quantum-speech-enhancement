@@ -1,0 +1,20 @@
+{
+  "source_manifest": "samples/manifest.json",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Free Spoken Digit Dataset v1.0.10, Jackson, Jakobovski and contributors",
+  "input": "development_noisy.wav",
+  "transformation": "Actual unchanged supplied ft_v1 LA2 offline inference, attenuation10or12 as filename; no extra alignment correction; diagnostic only, no representativeWER claim",
+  "private_or_official_audio": false,
+  "outputs": [
+    {
+      "path": "optimization_ft_v1_atten10.wav",
+      "sha256": "682108905751e00bbbac0165d1025156a8555e3cc48105800cfd1af64c4bdb4f",
+      "bytes": 43094
+    },
+    {
+      "path": "optimization_ft_v1_atten12.wav",
+      "sha256": "dcff211a66a4e36f7e8041c735f6e3796bc8604c84ee8ce5bcc0fc4460c8f69a",
+      "bytes": 43094
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "sw_ke": {
+    "metadata_accessible": false,
+    "error": "HTTPError:HTTP Error 422: Unprocessable Content"
+  },
+  "en_us": {
+    "metadata_accessible": false,
+    "error": "HTTPError:HTTP Error 422: Unprocessable Content"
+  }
+}

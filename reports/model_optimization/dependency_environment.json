@@ -1,0 +1,25 @@
+{
+  "versions": {
+    "torch": "2.7.1+cpu",
+    "torchaudio": "2.7.1+cpu",
+    "deepfilternet": "0.5.6",
+    "deepfilterlib": "0.5.6",
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.1",
+    "numpy": "1.26.4",
+    "scipy": "1.14.1",
+    "soundfile": "0.12.1",
+    "pystoi": "0.4.1",
+    "packaging": "23.2",
+    "onnxruntime": "1.32.0"
+  },
+  "cpu_only_pytorch": true,
+  "pip_install_report": "work/model-optimization/install-runtime.json",
+  "download_approval": "User approved option1 <=900MB cumulative",
+  "cached_download_bodies_bytes": 293979410,
+  "asr_artifacts_bytes": 486212372,
+  "model_artifacts": "Pinned ASR four files; original ft_v1 unchanged. Eight FLEURS clips approved separately and excluded from Git.",
+  "main_environment_modified": false,
+  "main_pip_check": "passed",
+  "isolated_pip_check": "passed"
+}

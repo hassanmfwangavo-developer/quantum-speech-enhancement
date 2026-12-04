@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-04",
+  "genuine_supplier_streaming_verified": true,
+  "profile": "deepfilter_ft_v1_streaming",
+  "evidence": [
+    "native_streaming_equivalence.json",
+    "streaming-tests.xml",
+    "streaming_verification.json",
+    "streaming_interface_verification.json"
+  ],
+  "previous_review": "pre_streaming_contract_review.json",
+  "onnx_export_status": "Not performed; coordinate with Claverfred",
+  "native_waveform_error_max": 7.450580596923828e-09,
+  "accepted": false
+}
