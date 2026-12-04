@@ -36,11 +36,11 @@ class GroupedFrameConv(nn.Module):
         patches=x.unfold(2,(kt-1)*dt+1,st).unfold(3,(kf-1)*df+1,sf)[...,::dt,::df]
         b,c,t,f,_,_=patches.shape
         patches=patches.reshape(b,self.groups,self.in_channels//self.groups,t,f,kt,kf)
-        weights=self.weight.reshape(self.groups,self.out_channels//self.groups,self.in_channels//self.groups,kt,kf)
-        if self.in_channels==self.out_channels==self.groups:
-            output=(patches[:, :, 0]*weights[:,0,0][None,:,None,None]).sum((-1,-2))
-        else:
-            output=torch.einsum('bgctfij,gocij->bgotf',patches,weights).reshape(b,self.out_channels,t,f)
+        # One batched matrix operation per grouped convolution. This avoids a
+        # broadcast product/reduction temporary and einsum dispatch per frame.
+        matrix=patches.permute(0,1,3,4,2,5,6).reshape(b,self.groups,t*f,-1)
+        kernel=self.weight.reshape(self.groups,self.out_channels//self.groups,-1).transpose(1,2)
+        output=torch.matmul(matrix,kernel).permute(0,1,3,2).reshape(b,self.out_channels,t,f)
         if self.bias is not None:output=output+self.bias[None,:,None,None]
         return output
 
