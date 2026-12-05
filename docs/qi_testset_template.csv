@@ -1,0 +1,4 @@
+id,noisy,clean,transcript,keywords,lang
+qi_001,noisy/qi_001.wav,clean/qi_001.wav,"Habari, naitwa Neema. Nataka kulipa shilingi elfu tano kwa M-Pesa.",Neema | elfu tano/5000/5 000 | M-Pesa/mpesa,sw
+qi_002,noisy/qi_002.wav,clean/qi_002.wav,"Please send the parcel to Arusha before Friday.",Arusha | Friday,en
+qi_003,noisy/qi_003.wav,,"Mzigo upelekwe Mwanza kesho asubuhi.",Mwanza | kesho,sw
