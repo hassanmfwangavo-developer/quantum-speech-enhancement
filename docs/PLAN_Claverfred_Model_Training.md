@@ -342,6 +342,12 @@ Share numbers with Hassani for the dashboard.
 
 ## Phase 6 — Export and handover (5–6 Dec)
 
+- **Done 4 Dec: ONNX export of ft_v1_la0** (`training/finetune/export_onnx.py`). One graph for the
+  network (8.7 MB, opset 17); STFT, features and inverse STFT stay in libdf. Runtime
+  `onnx_enhance.py` needs only numpy, scipy, onnxruntime and deepfilterlib (no torch).
+  Parity with PyTorch on the 8 kHz chain (atten 10): max difference 9e-8 (135 dB parity SNR) at
+  0.5, 3 and 10 s. RTF 0.020 on 1 CPU thread (PyTorch about 0.03). Tested for both the 20 ms and
+  40 ms configs (`tests/test_export_onnx.py`).
 - Export the winner to ONNX; check numerical match with PyTorch.
 - With Gloria: CPU real-time factor and per-chunk latency.
 - Model card: data, settings, metrics, known limits.

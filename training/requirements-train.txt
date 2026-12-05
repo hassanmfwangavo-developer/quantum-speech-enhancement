@@ -11,4 +11,7 @@ pesq
 pystoi
 faster-whisper
 pyrnnoise
+# Phase 6 ONNX export (runtime needs only onnxruntime + deepfilterlib, no torch)
+onnx
+onnxruntime
 # AMR-NB codec simulation needs system ffmpeg with libopencore_amrnb (Colab: apt install ffmpeg)

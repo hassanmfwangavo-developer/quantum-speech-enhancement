@@ -35,6 +35,24 @@ out_8k = enhance_8k(model, st, audio_8k, atten_lim_db=10)
 - `enhance_8k` runs on the model's device; keep it on CPU (`model.to("cpu")`).
 - Check: `info["algorithmic_latency_ms"]` must be 20.0. If it's 40.0, you loaded the old folder.
 
+## ONNX version (recommended for the pipeline: no torch)
+```
+onnx/ft_v1_la0/
+  model.onnx      # the network, 8.7 MB
+  config.ini      # STFT / feature settings, read by the runtime
+  export.json     # source checkpoint (model_131), sha256, parity check result
+```
+```python
+from training.finetune.onnx_enhance import OnnxEnhancer   # numpy, scipy, onnxruntime, deepfilterlib
+
+enh = OnnxEnhancer("path/to/onnx/ft_v1_la0", threads=1)
+out_8k = enh.enhance_8k(audio_8k, atten_lim_db=10)       # same input/output as enhance_8k above
+assert enh.latency_ms == 20.0
+```
+- Same output as the PyTorch model (max difference 9e-8), and faster: RTF 0.020 on 1 thread.
+- Install: `pip install onnxruntime deepfilterlib numpy scipy`. No torch or DeepFilterNet needed.
+- `onnx_enhance.py` is one standalone file; you can copy it into the pipeline repo.
+
 ## Numbers
 | | ft_v1_la0 + atten10 |
 |---|---|
@@ -58,5 +76,5 @@ is within noise.
 ## Not ready yet
 | item | status |
 |---|---|
-| ONNX export + numerical match | Phase 6 (5–6 Dec) |
+| ONNX export + numerical match | **done 4 Dec** (see above) |
 | Streaming (chunk-by-chunk) use | `enhance_8k` takes a whole clip; live calls need per-chunk calls that keep model state. Chunk size to agree. |
