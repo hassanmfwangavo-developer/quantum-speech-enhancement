@@ -1,0 +1,6 @@
+- [x] Update upload affordance and accepted recording formats.
+- [x] Require selected audio, highlight samples, and provide removable file badges.
+- [x] Add and verify the five-second instant comparison preview.
+- [x] Convert recordings and samples to 8 kHz mono PCM WAV.
+- [x] Connect Contract 1.1 enhancement, controls, cancellation, status, and URL cleanup.
+- [x] Verify controlled Contract 1.1 responses and browser fallback on desktop and mobile; the real local FastAPI server is unavailable in this environment.
