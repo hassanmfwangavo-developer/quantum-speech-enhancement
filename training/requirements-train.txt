@@ -1,0 +1,17 @@
+# Training / simulation / evaluation (Claverfred). Runtime pipeline has its own requirements.
+numpy
+scipy
+soundfile>=0.12   # libsndfile >=1.1 reads Common Voice MP3
+pyyaml
+pytest
+# Phase 0 spike + fine-tuning (on Colab: torch is preinstalled, install the rest)
+deepfilternet
+# Phase 3 evaluation
+pesq
+pystoi
+faster-whisper
+pyrnnoise
+# Phase 6 ONNX export (runtime needs only onnxruntime + deepfilterlib, no torch)
+onnx
+onnxruntime
+# AMR-NB codec simulation needs system ffmpeg with libopencore_amrnb (Colab: apt install ffmpeg)
