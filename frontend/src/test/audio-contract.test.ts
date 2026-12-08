@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { API_BASE_URL, checkBackendHealth, enhanceAudio } from "@/lib/audio-api";
+import { API_BASE_URL, checkBackendHealth, defaultWetFor, enhanceAudio, fetchReadyModels, isAudioModel, defaultTimeoutFor } from "@/lib/audio-api";
 import { toBackendWav } from "@/lib/audio-upload";
 
 afterEach(() => vi.unstubAllGlobals());
@@ -53,7 +53,7 @@ describe("FastAPI Contract 1.1", () => {
     vi.stubGlobal("fetch", fetchMock);
     const result = await enhanceAudio(wav);
     const firstCall = fetchMock.mock.calls[0];
-    expect(firstCall?.[0]).toBe("http://127.0.0.1:8000/api/audio/enhance?model=rnnoise_legacy&wet=0.8");
+    expect(firstCall?.[0]).toBe("http://127.0.0.1:8000/api/audio/enhance?model=deepfilter_runb&wet=1");
     const request = firstCall?.[1] as RequestInit;
     expect(request.method).toBe("POST");
     expect(request.headers).toBeUndefined();
@@ -95,5 +95,47 @@ describe("FastAPI Contract 1.1", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Unreachable")));
     expect(await checkBackendHealth(new AbortController().signal)).toBe(false);
     expect(fetch).toHaveBeenCalledWith("http://127.0.0.1:8000/api/health", expect.anything());
+  });
+});
+describe("Fine-tuned DeepFilterNet profile", () => {
+  it("is a selectable model whose evaluated wetness is 1.0", () => {
+    expect(isAudioModel("deepfilter_runb")).toBe(true);
+    expect(isAudioModel("deepfilter")).toBe(false);
+    expect(defaultWetFor("deepfilter_runb")).toBe(1);
+    expect(defaultWetFor("rnnoise_legacy")).toBe(0.8);
+  });
+  it("posts the streaming profile with wet=1", async () => {
+    const fetchMock = vi.fn()
+      .mockResolvedValueOnce(Response.json({ contract_version: "1.1", audio_url: "/r", metrics_url: "/m", metadata: {} }))
+      .mockResolvedValueOnce(new Response("PCM"))
+      .mockResolvedValueOnce(Response.json({}));
+    vi.stubGlobal("fetch", fetchMock);
+    await enhanceAudio(new Blob(["PCM"], { type: "audio/wav" }), { model: "deepfilter_runb", wet: 1 });
+    expect(fetchMock.mock.calls[0]?.[0]).toBe("http://127.0.0.1:8000/api/audio/enhance?model=deepfilter_runb&wet=1");
+  });
+});
+
+describe("Model inventory", () => {
+  it("keeps only dashboard models the backend marks ready", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ models: [
+      { name: "rnnoise", ready: true }, { name: "rnnoise_legacy", ready: false },
+      { name: "deepfilter_runb", ready: true }, { name: "dsp", ready: true },
+    ] })));
+    expect(await fetchReadyModels(new AbortController().signal)).toEqual(["rnnoise", "deepfilter_runb"]);
+  });
+  it("returns null when the backend can't be reached", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("offline")));
+    expect(await fetchReadyModels(new AbortController().signal)).toBeNull();
+  });
+});
+
+describe("Timeouts and backend errors", () => {
+  it("scales the default timeout with clip length", () => {
+    expect(defaultTimeoutFor("deepfilter_runb", 100)).toBe(230000);
+    expect(defaultTimeoutFor("rnnoise", 0)).toBe(8000);
+  });
+  it("surfaces the backend's detail as a BackendError", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(Response.json({ detail: "Empty WAV or declared duration/size exceeds limit" }, { status: 422 })));
+    await expect(enhanceAudio(new Blob(["PCM"]))).rejects.toMatchObject({ name: "BackendError", status: 422, message: "Empty WAV or declared duration/size exceeds limit" });
   });
 });

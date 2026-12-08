@@ -5,3 +5,5 @@ starlette==1.10.0
 uvicorn==0.54.0
 python-multipart==0.0.34
 h11==0.16.0
+# /api/audio/convert: FFmpeg decoders (AMR, 3GP, GSM, WMA, ...) for uploads the browser cannot decode
+av==17.1.0

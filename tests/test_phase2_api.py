@@ -62,7 +62,7 @@ def test_timeout_retains_slot_until_worker_stops_and_drops_result():
         release.wait(1)  # emulate an uninterruptible native call, without CPU load
         return AudioPipeline(PipelineConfig(model='passthrough')).process_array(x)
     async def run():
-        app=create_app(processor=processor,processing_timeout=.02)
+        app=create_app(processor=processor,processing_timeout=.02,deadline_per_audio_second=0)
         try:
             async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app),base_url='http://test') as client:
                 first=await client.post('/api/audio/enhance',files={'file':('x.wav',PAYLOAD)})

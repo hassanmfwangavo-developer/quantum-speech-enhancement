@@ -66,10 +66,11 @@ class JobManager:
     @property
     def busy(self):return self.slot.locked()
 
-    async def execute(self, function, request=None):
+    async def execute(self, function, request=None, timeout=None):
+        """timeout: per-job deadline in seconds (e.g. scaled to the clip length); default self.timeout."""
         if self.slot.locked():raise HTTPException(429,'Processing slot busy; retry later')
         await self.slot.acquire()
-        control=ProcessingControl(self.timeout)
+        control=ProcessingControl(self.timeout if timeout is None else timeout)
         task=asyncio.create_task(asyncio.to_thread(function,control))
         self.jobs[task]=control
         def completed(done):

@@ -1,22 +1,11 @@
 // Browser-only audio helpers: synthetic samples, demo filter pass, WAV encoding.
 export type PresetId = "market" | "traffic" | "wind";
 
-export const PRESETS: Record<PresetId, { label: string; before: string; after: string }> = {
-  market: {
-    label: "Market Noise",
-    before: "“[inaudible]... habari ya... *honk* ...soko leo... [static] ...order for tomorrow...”",
-    after: "“Habari ya asubuhi, I’m calling to confirm the order for tomorrow morning.”",
-  },
-  traffic: {
-    label: "Roadside Traffic",
-    before: "“Niko... *engine* ...daladala... [inaudible] ...nitachelewa... minutes...”",
-    after: "“Niko kwenye daladala sasa, nitachelewa kama dakika kumi — about ten minutes.”",
-  },
-  wind: {
-    label: "Street Wind",
-    before: "“[wind]... tafadhali... *crackle* ...payment... M-Pesa... [static]...”",
-    after: "“Tafadhali tuma payment kupitia M-Pesa leo jioni, asante sana.”",
-  },
+// Synthetic noise scenarios: tone-based "speech" with no real words, so they have no transcript.
+export const PRESETS: Record<PresetId, { label: string }> = {
+  market: { label: "Market Noise" },
+  traffic: { label: "Roadside Traffic" },
+  wind: { label: "Street Wind" },
 };
 
 const SR = 16000;

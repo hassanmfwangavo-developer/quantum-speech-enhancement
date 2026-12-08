@@ -20,7 +20,7 @@ class PipelineConfig:
     model_path: str | None = None
 
     def __post_init__(self):
-        if self.model not in {"auto", "rnnoise", "rnnoise_legacy", "deepfilter", "deepfilter_ft_v1_experimental", "deepfilter_ft_v1_streaming", "onnx", "passthrough", "dsp"}:
+        if self.model not in {"auto", "rnnoise", "rnnoise_legacy", "deepfilter", "deepfilter_ft_v1_experimental", "deepfilter_ft_v1_streaming", "deepfilter_runb", "onnx", "passthrough", "dsp"}:
             raise AudioError("Unknown model")
         for name in ("wet", "gain_db", "highpass_hz", "max_seconds"):
             if not math.isfinite(getattr(self, name)):

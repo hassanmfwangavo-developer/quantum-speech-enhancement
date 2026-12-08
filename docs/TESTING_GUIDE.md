@@ -54,3 +54,20 @@ work/latency-rescue/venv/Scripts/python.exe -m pip check
 The main venv intentionally has no ORT. A missing optional dependency is not neural acceptance, and skipped cases are not verified inference. To reproduce the isolated environment, create a Python 3.11 venv under ignored work and install main/API/test requirements plus `requirements-latency-rescue.txt`. This session reused unchanged main packages through an isolated `.pth`, adding only ORT/flatbuffers/protobuf. Environment evidence is in `reports/latency_rescue/dependency_checks.json`.
 
 Provision legacy using `docs/LEGACY_RNNOISE_BUILD.md`; fetch the small pinned ONNX models explicitly with `scripts/fetch_neural_candidate.py`. Benchmark using `scripts/benchmark_latency_rescue.py` and `--output-dir work/rescue-recheck` to preserve delivered evidence. It defaults to three short repeats per clock/chunk. `scripts/compare_rescue_quality.py` includes the actual DeepFilterNet file baseline, not streaming acceptance. The report retains the intermediate wrong-environment failure and states current verification scope.
+
+## Live pipeline WER and demo machine timing — 2026-12-07
+
+Both scripts talk to the running service (`scripts/run.ps1`, with the `QUANTUM_ASR_MODEL` you will use), so they measure what the dashboard does, not an offline re-implementation. Results go to `results/` (gitignored); only aggregate scores are written, never transcripts.
+
+**Live pipeline WER** — every clip goes enhance → download → transcribe before & after through HTTP. A clip where the service fell back to unprocessed audio is counted and makes the run exit with code 2. QI and official evaluation folders are refused (development data only).
+
+```
+python scripts/measure_live_wer.py --demo-samples --safety --language en      # smoke check, public clip
+python scripts/measure_live_wer.py --data data/sim_v1/dev --safety --limit 100  # real measurement
+```
+
+**Demo machine timing** — run on the demo laptop itself, plugged in. Records CPU/RAM/power (no hostname or user name), times each engine in process (10 ms call P50/P95/P99, file and stream speed, maximum observed latency) and the service over HTTP (enhance on the demo clip and a 30 s clip, transcribe before & after), then checks latency < 30 ms, RTF ≤ 0.2 and transcription well inside the 90 s service timeout.
+
+```
+python scripts/measure_demo_machine.py --label demo-laptop
+```

@@ -25,7 +25,7 @@ class StreamingSession:
             self.engine=self.factory(self.config)
         except ModelUnavailable as exc:
             # DeepFilterNet must never quietly pretend to be a streaming engine.
-            if not self.config.fail_safe or self.config.model in ('deepfilter','deepfilter_ft_v1_streaming'): raise
+            if not self.config.fail_safe or self.config.model in ('deepfilter','deepfilter_ft_v1_streaming','deepfilter_runb'): raise
             self.engine=Passthrough(); self.fallback=True
             self.warnings.append(f"NEURAL UNAVAILABLE: explicit passthrough fallback: {exc}"[:500])
         self.pre=Preprocessor(self.config)
