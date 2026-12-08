@@ -33,6 +33,21 @@ LANGUAGES = ("auto", "sw", "en")
 SETTINGS = {"vad_filter": False, "condition_on_previous_text": False, "temperature": [0.0, 0.2, 0.4]}
 
 
+def pick_language(model, x16: np.ndarray) -> tuple[str, float]:
+    """Auto-detect restricted to the languages the app supports (Swahili, English).
+
+    Whisper's own detection chooses among ~100 languages and, on noisy 8 kHz calls, often
+    picks a wrong one (e.g. Persian or Yoruba for Swahili). Here only sw and en compete;
+    the returned probability is sw's or en's share of their combined score."""
+    _, _, scores = model.detect_language(x16)
+    scores = dict(scores)
+    sw, en = float(scores.get("sw", 0.0)), float(scores.get("en", 0.0))
+    total = sw + en
+    if total <= 0:
+        return "sw", 0.5
+    return ("sw", sw / total) if sw >= en else ("en", en / total)
+
+
 def default_threads() -> int:
     return max(1, min(8, (os.cpu_count() or 4) - 2))
 
@@ -88,8 +103,10 @@ class Transcriber:
         model = self._load()
         x16 = resample_poly(np.asarray(samples, dtype=np.float32), WHISPER_RATE // SAMPLE_RATE, 1).astype(np.float32)
         start = time.perf_counter()
-        segments, info = model.transcribe(x16, language=None if language == "auto" else language,
-                                          beam_size=self.beam_size, **SETTINGS)
+        probability = None
+        if language == "auto":
+            language, probability = pick_language(model, x16)
+        segments, info = model.transcribe(x16, language=language, beam_size=self.beam_size, **SETTINGS)
         parts = []
         for segment in segments:  # decoding happens lazily, segment by segment
             if control is not None:
@@ -97,6 +114,6 @@ class Transcriber:
             parts.append(segment.text.strip())
         return {"text": " ".join(p for p in parts if p).strip(),
                 "language": info.language,
-                "language_probability": round(float(info.language_probability), 3),
+                "language_probability": round(float(info.language_probability if probability is None else probability), 3),
                 "duration_s": round(len(samples) / SAMPLE_RATE, 2), "audio_seconds": round(len(samples) / SAMPLE_RATE, 2),
                 "model": self.model_name, "seconds": round(time.perf_counter() - start, 2)}

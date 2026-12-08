@@ -278,7 +278,7 @@ export function Index() {
               <label className="flex items-center gap-1.5">Language
                 <select aria-label="Transcript language" value={asrLanguage} disabled={asr.status === "running"} onChange={(e) => { setAsrLanguage(e.target.value as AsrLanguage); setAsr({ status: "idle" }); }}
                   className="h-8 rounded-md border border-studio-border bg-card/70 px-2 text-xs">
-                  <option value="auto">Auto-detect</option><option value="sw">Swahili</option><option value="en">English</option>
+                  <option value="auto">Auto (Swahili / English)</option><option value="sw">Swahili</option><option value="en">English</option>
                 </select>
               </label>
               <Button variant="outline" size="sm" onClick={() => void transcribeBoth()} disabled={asr.status === "running"} className="h-8 rounded-lg border-studio-border bg-card text-xs font-semibold">

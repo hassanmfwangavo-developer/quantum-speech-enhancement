@@ -76,3 +76,18 @@ def test_single_file_mode_for_the_dashboard():
         both = {'file': ('a.wav', wav(800)), 'before': ('b.wav', wav(800))}
         assert client.post('/api/audio/transcribe', files=both).status_code == 422
         assert client.get('/api/asr').json()['ready'] is True
+
+
+def test_auto_language_only_chooses_swahili_or_english():
+    import numpy as np
+    from api.asr import pick_language
+
+    class FakeModel:
+        def __init__(self, scores): self.scores = scores
+        def detect_language(self, audio): return self.scores[0][0], self.scores[0][1], self.scores
+
+    # Whisper's top guess is Persian; the app must still answer Swahili or English
+    lang, p = pick_language(FakeModel([("fa", 0.37), ("sw", 0.30), ("en", 0.10)]), np.zeros(16000, np.float32))
+    assert lang == "sw" and abs(p - 0.75) < 1e-9
+    lang, p = pick_language(FakeModel([("yo", 0.5), ("en", 0.3), ("sw", 0.1)]), np.zeros(16000, np.float32))
+    assert lang == "en" and abs(p - 0.75) < 1e-9
